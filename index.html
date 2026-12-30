@@ -2,65 +2,113 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Buy Cloud — ETHUSDC Dashboard</title>
-<meta name="description" content="Pantau EA cloud Auto Buy ETHUSDC mode paper: grid jarak 6, lot 0.1, maksimal 20 entry, basket TP.">
+<title>Auto Buy Cloud — ETHUSDC Terminal</title>
+<meta name="description" content="Terminal pantau EA cloud Auto Buy ETHUSDC mode paper.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e6edf3;padding:36px 20px 64px;max-width:880px;margin:auto}
-.mark{letter-spacing:.25em;font-size:11px;color:#8b98a5;text-transform:uppercase}
-h1{font-weight:700;font-size:clamp(30px,6vw,44px);margin:12px 0 6px}
-.sub{color:#8b98a5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:30px 0}
-.card{border:1px solid #1f2a36;border-radius:14px;padding:18px;background:#121a23}
-.card small{color:#8b98a5;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-.card b{display:block;font-size:27px;font-weight:700;margin-top:8px}
+body{font-family:system-ui,sans-serif;background:#0d1117;color:#d6deeb;min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#12181f;border-bottom:1px solid #1f2a36;flex-wrap:wrap}
+.topbar .sym{font-weight:800;font-size:18px}
+.topbar .pair{color:#8b98a5;font-size:13px}
+.live{color:#3fb950;font-size:12px;letter-spacing:.12em}
+.main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:0;min-height:0}
+.chartwrap{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ohlc{color:#8b98a5;font-size:13px}
+.ohlc b{color:#58a6ff;font-weight:600}
+canvas#chart{width:100%;height:380px;background:#0d1117;border:1px solid #1f2a36;border-radius:8px}
+.panel{background:#12181f;border-left:1px solid #1f2a36;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:16px}
+.sellbuy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sell,.buy{border-radius:8px;padding:12px;border:1px solid}
+.sell{border-color:#f85149;color:#f85149;background:rgba(248,81,73,.06)}
+.buy{border-color:#58a6ff;color:#58a6ff;background:rgba(88,166,255,.06)}
+.sell small,.buy small{display:block;font-size:12px;opacity:.8}
+.sell b,.buy b{font-size:19px}
+.field label{display:block;color:#8b98a5;font-size:12px;margin-bottom:6px;letter-spacing:.06em}
+.field .box{border:1px solid #2a3644;border-radius:8px;padding:11px 12px;background:#0d1117;display:flex;justify-content:space-between}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #1f2a36;padding:0 4px}
+.tabs span{padding:10px 2px;color:#8b98a5;font-size:14px}
+.tabs span.active{color:#fff;border-bottom:2px solid #58a6ff}
+.badge{background:#2a3644;border-radius:10px;padding:1px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 6px;border-bottom:1px solid #1a232e;text-align:left}
+th{color:#8b98a5;font-weight:400}
 .pos{color:#3fb950}.neg{color:#f85149}
-canvas{width:100%;height:230px;border:1px solid #1f2a36;border-radius:14px;background:#121a23}
-.note{color:#8b98a5;font-size:14px;margin-top:18px;line-height:1.7}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
-td,th{padding:9px 6px;border-bottom:1px solid #1f2a36;text-align:left}
-th{color:#8b98a5;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-a{color:#3fb950}
+.empty{text-align:center;color:#8b98a5;padding:28px 0}
+.footer{display:flex;gap:26px;flex-wrap:wrap;padding:11px 16px;background:#12181f;border-top:1px solid #1f2a36;font-size:13px;color:#8b98a5}
+.footer b{color:#d6deeb;font-weight:600}
+.note{padding:0 16px 14px;color:#67707c;font-size:12px;background:#12181f}
+@media(max-width:900px){
+  .main{grid-template-columns:1fr}
+  .panel{border-left:none;border-top:1px solid #1f2a36}
+  canvas#chart{height:300px}
+}
+@media(max-width:520px){
+  canvas#chart{height:240px}
+  .sell b,.buy b{font-size:16px}
+  .footer{gap:14px;font-size:12px}
+  table{font-size:12px}
+}
 </style>
 </head>
 <body>
-<div class="mark">Auto Buy Cloud • Paper Trading &nbsp;<span style="color:#3fb950">● LIVE</span></div>
-<h1>ETHUSDC Grid Dashboard</h1>
-<p class="sub" id="status">Memuat data ETH…</p>
-<div class="grid">
-  <div class="card"><small>Harga ETH</small><b id="price">-</b></div>
-  <div class="card"><small>Balance simulasi</small><b id="balance">-</b></div>
-  <div class="card"><small>Equity</small><b id="equity">-</b></div>
-  <div class="card"><small>Floating P/L</small><b id="profit">-</b></div>
-  <div class="card"><small>Posisi / Limit</small><b id="counts">-</b></div>
-  <div class="card"><small>Setting</small><b style="font-size:17px">Grid 6 · Lot 0.1 · Max 20</b></div>
+<div class="topbar">
+  <span class="sym">◆ ETH</span>
+  <span class="pair">Ethereum vs US Dollar · ETHUSDC · Auto Buy Cloud</span>
+  <span class="live">● PAPER LIVE</span>
 </div>
-<canvas id="chart" width="840" height="230"></canvas>
-<div id="positions"></div>
-<div id="trades"></div>
-<p class="note">Mode paper (simulasi) saldo virtual $1.000. Strategi Auto Buy: entry awal, buy limit berjenjang
-tiap turun 6, lot 0.1, maksimal 20 entry, TP $1 per posisi, basket TP 4 posisi profit menutup posisi
-teratas minus terbesar lalu entry lagi. Halaman menghitung ulang simulasi dari candle 1 jam Kraken dan
-memperbarui tiap 60 detik. Bukan saran keuangan, bukan klaim profit.</p>
-<p class="note">Figuring Existence · <a href="https://www.instagram.com/figuringexistence">Instagram</a> ·
-<a href="https://github.com/figuringexistence">GitHub</a></p>
+<div class="main">
+  <div class="chartwrap">
+    <div class="ohlc" id="ohlc">Memuat data ETH…</div>
+    <canvas id="chart" width="900" height="380"></canvas>
+    <div class="tabs">
+      <span class="active">Open <span class="badge" id="openCount">0</span></span>
+      <span>Pending <span class="badge" id="pendingCount">0</span></span>
+      <span>Closed <span class="badge" id="closedCount">0</span></span>
+    </div>
+    <div id="positions"><div class="empty">Memuat posisi simulasi…</div></div>
+  </div>
+  <aside class="panel">
+    <h2>◆ ETH</h2>
+    <div class="sellbuy">
+      <div class="sell"><small>Sell</small><b id="sellPrice">-</b></div>
+      <div class="buy"><small>Buy</small><b id="buyPrice">-</b></div>
+    </div>
+    <div class="field"><label>Volume</label><div class="box"><span>0.10</span><span>Lots</span></div></div>
+    <div class="field"><label>Grid</label><div class="box"><span>Jarak 6</span><span>Max 20 entry</span></div></div>
+    <div class="field"><label>Take Profit</label><div class="box"><span>$1 / posisi</span><span>Basket 4</span></div></div>
+    <div class="field"><label>Stop Loss</label><div class="box"><span>Not set</span><span>—</span></div></div>
+    <div class="field"><label>Status EA</label><div class="box"><span id="eaStatus">-</span><span>Cloud</span></div></div>
+  </aside>
+</div>
+<div class="footer">
+  <span>Equity: <b id="equity">-</b></span>
+  <span>Balance: <b id="balance">-</b></span>
+  <span>Floating: <b id="floating">-</b></span>
+  <span>Free Margin: <b id="freeMargin">-</b></span>
+</div>
+<p class="note">Mode paper saldo virtual $1.000, data Kraken ETH/USD diperbarui tiap 30 detik.
+Simulasi grid dihitung dari candle 1 jam. Bukan saran keuangan, bukan klaim profit. Figuring Existence.</p>
 <script>
 const DIST=6,LOT=0.1,MAX=20,TP=1,BASKET=4;
-const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 async function load(){
   try{
-    const res=await fetch('https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=60');
-    const data=await res.json();
-    const key=Object.keys(data.result).find(k=>k!=='last');
-    const candles=data.result[key];
+    const [hourRes,minRes]=await Promise.all([
+      fetch('https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=60'),
+      fetch('https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=1')
+    ]);
+    const hourData=await hourRes.json(),minData=await minRes.json();
+    const hk=Object.keys(hourData.result).find(k=>k!=='last');
+    const mk=Object.keys(minData.result).find(k=>k!=='last');
+    const candles=hourData.result[hk],mins=minData.result[mk].slice(-90);
     const closes=candles.map(c=>parseFloat(c[4]));
-    const times=candles.map(c=>c[0]*1000);
-    let balance=1000,positions=[{entry:closes[0],when:new Date(times[0])}],limits=[],closed=[],curve=[];
+    let balance=1000,positions=[{entry:closes[0]}],limits=[],closed=[];
     const pnl=(p,price)=>(price-p.entry)*LOT;
     for(let i=1;i<closes.length;i++){
       const price=closes[i];
       limits=limits.filter(l=>{
-        if(price<=l){positions.push({entry:l,when:new Date(times[i])});return false;}
+        if(price<=l){positions.push({entry:l});return false;}
         return true;
       });
       const profits=positions.filter(p=>pnl(p,price)>0).sort((a,b)=>pnl(b,price)-pnl(a,price));
@@ -70,57 +118,67 @@ async function load(){
         const top4=profits.slice(0,BASKET);
         if(top4.reduce((s,p)=>s+pnl(p,price),0)+pnl(worst,price)>=0){
           [...top4,worst].forEach(p=>{
-            balance+=pnl(p,price);
-            closed.push({...p,exit:price,pnl:pnl(p,price),when:new Date(times[i]),reason:'basket'});
+            balance+=pnl(p,price);closed.push(p);
             positions=positions.filter(x=>x!==p);
           });
         }
       }
       positions=positions.filter(p=>{
-        if(pnl(p,price)>=TP){
-          balance+=pnl(p,price);
-          closed.push({...p,exit:price,pnl:pnl(p,price),when:new Date(times[i]),reason:'tp'});
-          return false;
-        }
+        if(pnl(p,price)>=TP){balance+=pnl(p,price);closed.push(p);return false;}
         return true;
       });
       while(positions.length&&positions.length+limits.length<MAX){
         const lowest=Math.min(...positions.map(p=>p.entry),...limits);
         limits.push(Math.round((lowest-DIST)*100)/100);
       }
-      curve.push(balance+positions.reduce((s,p)=>s+pnl(p,price),0));
     }
     const price=closes[closes.length-1];
     const floating=positions.reduce((s,p)=>s+pnl(p,price),0);
-    document.getElementById('status').textContent='Mode paper · update '+new Date().toLocaleTimeString('id-ID')+' · data Kraken ETH/USD';
-    document.getElementById('price').textContent=fmt(price);
-    document.getElementById('balance').textContent=fmt(balance);
-    document.getElementById('equity').textContent=fmt(balance+floating);
-    const pf=document.getElementById('profit');
-    pf.textContent=(floating>=0?'+':'')+fmt(floating);pf.className=floating>=0?'pos':'neg';
-    document.getElementById('counts').textContent=positions.length+' / '+limits.length;
-    const c=document.getElementById('chart'),x=c.getContext('2d');
-    x.clearRect(0,0,c.width,c.height);
-    const min=Math.min(...curve),max=Math.max(...curve),rg=(max-min)||1;
-    x.beginPath();x.strokeStyle='#3fb950';x.lineWidth=2;
-    curve.forEach((v,i)=>{
-      const px=i/(curve.length-1)*(c.width-20)+10;
-      const py=c.height-15-((v-min)/rg)*(c.height-30);
-      i?x.lineTo(px,py):x.moveTo(px,py);
-    });x.stroke();
+    const last=mins[mins.length-1];
+    document.getElementById('ohlc').innerHTML=
+      'Ethereum vs US Dollar · 1m &nbsp; O <b>'+fmt(parseFloat(last[1]))+'</b> H <b>'+fmt(parseFloat(last[2]))+
+      '</b> L <b>'+fmt(parseFloat(last[3]))+'</b> C <b>'+fmt(parseFloat(last[4]))+'</b>';
+    document.getElementById('sellPrice').textContent=fmt(price);
+    document.getElementById('buyPrice').textContent=fmt(price+1);
+    document.getElementById('equity').textContent=fmt(balance+floating)+' USC';
+    document.getElementById('balance').textContent=fmt(balance)+' USC';
+    document.getElementById('freeMargin').textContent=fmt(balance+floating)+' USC';
+    const fl=document.getElementById('floating');
+    fl.textContent=(floating>=0?'+':'')+fmt(floating)+' USC';
+    fl.className=floating>=0?'pos':'neg';
+    document.getElementById('openCount').textContent=positions.length;
+    document.getElementById('pendingCount').textContent=limits.length;
+    document.getElementById('closedCount').textContent=closed.length;
+    document.getElementById('eaStatus').textContent=positions.length?'Grid aktif':'Menunggu entry';
     document.getElementById('positions').innerHTML=positions.length?
-      '<table><tr><th>Posisi terbuka</th><th>Entry</th><th>P/L</th></tr>'+
-      [...positions].sort((a,b)=>b.entry-a.entry).map(p=>'<tr><td>BUY 0.1</td><td>'+fmt(p.entry)+'</td><td class="'+(pnl(p,price)>=0?'pos':'neg')+'">'+(pnl(p,price)>=0?'+':'')+fmt(pnl(p,price))+'</td></tr>').join('')+'</table>'
-      :'<p class="note">Tidak ada posisi terbuka.</p>';
-    document.getElementById('trades').innerHTML=closed.length?
-      '<table><tr><th>Tutup</th><th>Alasan</th><th>Entry</th><th>Exit</th><th>P/L</th></tr>'+
-      closed.slice(-8).reverse().map(t=>'<tr><td>'+t.when.toLocaleDateString('id-ID')+'</td><td>'+t.reason+'</td><td>'+fmt(t.entry)+'</td><td>'+fmt(t.exit)+'</td><td class="'+(t.pnl>=0?'pos':'neg')+'">'+(t.pnl>=0?'+':'')+fmt(t.pnl)+'</td></tr>').join('')+'</table>'
-      :'<p class="note">Belum ada trade tertutup.</p>';
+      '<table><tr><th>Posisi</th><th>Entry</th><th>Harga</th><th>P/L</th></tr>'+
+      [...positions].sort((a,b)=>b.entry-a.entry).map(p=>'<tr><td>BUY 0.10</td><td>'+fmt(p.entry)+'</td><td>'+fmt(price)+'</td><td class="'+(pnl(p,price)>=0?'pos':'neg')+'">'+(pnl(p,price)>=0?'+':'')+fmt(pnl(p,price))+'</td></tr>').join('')+'</table>'
+      :'<div class="empty">No open positions</div>';
+    const c=document.getElementById('chart'),x=c.getContext('2d');
+    const W=c.width=c.clientWidth*2,H=c.height=c.clientHeight*2;
+    x.clearRect(0,0,W,H);
+    const highs=mins.map(m=>parseFloat(m[2])),lows=mins.map(m=>parseFloat(m[3]));
+    const max=Math.max(...highs),min=Math.min(...lows),rg=(max-min)||1;
+    const bw=W/mins.length;
+    x.strokeStyle='#1a232e';x.lineWidth=1;
+    for(let g=1;g<5;g++){x.beginPath();x.moveTo(0,H*g/5);x.lineTo(W,H*g/5);x.stroke();}
+    mins.forEach((m,i)=>{
+      const o=parseFloat(m[1]),h=parseFloat(m[2]),l=parseFloat(m[3]),cl=parseFloat(m[4]);
+      const y=v=>H-20-((v-min)/rg)*(H-40);
+      const up=cl>=o,col=up?'#58a6ff':'#f85149';
+      x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2;
+      x.beginPath();x.moveTo(i*bw+bw/2,y(h));x.lineTo(i*bw+bw/2,y(l));x.stroke();
+      const top=y(Math.max(o,cl)),bot=y(Math.min(o,cl));
+      x.fillRect(i*bw+1,top,Math.max(bw-2,2),Math.max(bot-top,2));
+    });
+    x.fillStyle='#8b98a5';x.font='22px system-ui';
+    x.fillText(fmt(max),W-150,30);x.fillText(fmt(min),W-150,H-24);
   }catch(e){
-    document.getElementById('status').textContent='Data harga belum bisa diambil. Coba muat ulang.';
+    document.getElementById('ohlc').textContent='Data harga belum bisa diambil. Coba muat ulang.';
   }
 }
-load();setInterval(load,60000);
+load();setInterval(load,30000);
+window.addEventListener('resize',load);
 </script>
 </body>
 </html>
