@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FE Work — Ruang Kerja Tim</title>
+<meta name="description" content="Ruang kerja tim Figuring Existence: lima peran, satu papan tugas.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f4f9;color:#1f1f1f}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:600}.logo span{color:#0b57d0}
+nav.top{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:#0b57d0;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:#e9eef6}
+nav.top a:hover{background:#c2e7ff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.hero{background:#fff;border-radius:16px;padding:28px 24px;margin-bottom:20px}
+.hero h1{font-size:28px;font-weight:600}
+.hero h1 span{color:#0b57d0}
+.hero p{color:#5f6368;margin-top:8px;font-size:15px;line-height:1.55;max-width:640px}
+h2{font-size:18px;font-weight:600;margin:24px 0 12px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.role{background:#fff;border-radius:16px;padding:18px}
+.role .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
+.role h3{font-size:15px;font-weight:600}
+.role .who{font-size:12px;color:#0b57d0;font-weight:600;margin:2px 0 8px}
+.role p{font-size:13px;color:#444746;line-height:1.5}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+.col{background:#e9eef6;border-radius:16px;padding:14px}
+.col h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#444746;margin-bottom:10px}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card b{font-size:14px;font-weight:600;display:block}
+.card p{font-size:13px;color:#5f6368;line-height:1.5;margin-top:4px}
+.tag{display:inline-block;font-size:11px;background:#e9eef6;border-radius:999px;padding:2px 9px;margin-top:8px;color:#444746}
+.empty{font-size:13px;color:#80868b;padding:4px 2px}
+.note{margin-top:24px;font-size:13px;color:#5f6368;line-height:1.6;background:#fff;border-radius:16px;padding:16px 20px}
+footer{margin-top:20px;font-size:13px;color:#80868b;text-align:center}
+footer a{color:#0b57d0;text-decoration:none}
+@media(max-width:560px){.hero h1{font-size:23px}header{padding:12px 16px}.wrap{padding:0 14px 32px}}
+</style></head>
+<body>
+<header>
+  <div class="logo">FE <span>Work</span></div>
+  <nav class="top">
+    <a href="../">FE Files</a>
+    <a href="https://github.com/figuringexistence/fe-projects">Repo GitHub</a>
+  </nav>
+</header>
+<div class="wrap">
+  <section class="hero">
+    <h1>Ruang Kerja <span>Tim</span></h1>
+    <p>Lima peran, satu tujuan: mengerjakan tugas sampai selesai dan terverifikasi. Perencana menentukan arah, empat peran AI mengeksekusi dan melaporkan hasilnya.</p>
+  </section>
+
+  <h2>Tim 5 Peran</h2>
+  <section class="roles">
+    <div class="role"><div class="ic" style="background:#0b57d0">1</div><h3>Perencana</h3><div class="who">Yudi</div><p>Menentukan tugas, arah, dan keputusan akhir. Semua pekerjaan dimulai dan disetujui di sini.</p></div>
+    <div class="role"><div class="ic" style="background:#188038">2</div><h3>Peneliti</h3><div class="who">AI</div><p>Mencari data dan referensi, memeriksa fakta, dan menyiapkan bahan sebelum pengerjaan.</p></div>
+    <div class="role"><div class="ic" style="background:#9334e6">3</div><h3>Pembuat</h3><div class="who">AI</div><p>Mengerjakan isi tugas: aplikasi, halaman web, dokumen, dan desain.</p></div>
+    <div class="role"><div class="ic" style="background:#e37400">4</div><h3>Pemeriksa</h3><div class="who">AI</div><p>Menguji hasil, mencari kesalahan, dan memastikan semuanya sesuai permintaan Perencana.</p></div>
+    <div class="role"><div class="ic" style="background:#c5221f">5</div><h3>Penulis Laporan</h3><div class="who">AI</div><p>Merangkum hasil akhir jadi laporan ringkas yang siap dibaca Perencana.</p></div>
+  </section>
+
+  <h2>Papan Tugas</h2>
+  <section class="board">
+    <div class="col"><h3>Rencana</h3>
+      <div class="card"><b>Blok Poin: ID AdMob asli</b><p>Menunggu unit iklan baru khusus Blok Poin dari Perencana, lalu APK release dibangun.</p><span class="tag">Menunggu Perencana</span></div>
+      <div class="card"><b>Kurs Cal: akun seller Samsung</b><p>Upload Galaxy Store menunggu persetujuan Corporate Commercial Seller.</p><span class="tag">Menunggu pihak luar</span></div>
+    </div>
+    <div class="col"><h3>Dikerjakan</h3>
+      <div class="empty">Belum ada tugas berjalan. Menunggu arahan Perencana.</div>
+    </div>
+    <div class="col"><h3>Diperiksa</h3>
+      <div class="card"><b>Kurs Cal: peninjauan AdMob</b><p>Aplikasi AdMob Kurs Cal sedang ditinjau Google; APK release sudah berisi ID asli.</p><span class="tag">Peninjauan Google</span></div>
+    </div>
+    <div class="col"><h3>Selesai</h3>
+      <div class="card"><b>FE Files live</b><p>Halaman utama fe-projects berisi daftar APK/EXE final dengan tombol download.</p><span class="tag">Terverifikasi live</span></div>
+      <div class="card"><b>Dompetku masuk FE Files</b><p>Dompetku Release v1.0.1 terupload dan hasil download terverifikasi identik.</p><span class="tag">Terverifikasi live</span></div>
+      <div class="card"><b>FE Work dibuat</b><p>Halaman ruang kerja tim ini, /work/, sebagai papan pantau bersama.</p><span class="tag">Baru</span></div>
+    </div>
+  </section>
+
+  <div class="note">Catatan: halaman ini papan pantau publik untuk melihat peran tim dan status tugas. Koordinasi tugas sebenarnya berjalan lewat chat Muse, bukan dari halaman ini.</div>
+  <footer>Figuring Existence — <a href="../">FE Files</a> · <a href="https://github.com/figuringexistence/fe-projects">GitHub</a></footer>
+</div>
+</body></html>
