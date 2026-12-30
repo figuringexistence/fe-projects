@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FiguringEA — Dashboard Pantau</title>
-<meta name="description" content="Pantau bot trading cloud FiguringEA mode paper: balance, equity, posisi, RSI, dan grafik.">
+<title>Auto Buy Cloud — ETHUSDC Dashboard</title>
+<meta name="description" content="Pantau EA cloud Auto Buy ETHUSDC mode paper: grid jarak 6, lot 0.1, maksimal 20 entry, basket TP.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e6edf3;padding:36px 20px 64px;max-width:880px;margin:auto}
@@ -12,75 +12,93 @@ h1{font-weight:700;font-size:clamp(30px,6vw,44px);margin:12px 0 6px}
 .sub{color:#8b98a5}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:30px 0}
 .card{border:1px solid #1f2a36;border-radius:14px;padding:18px;background:#121a23}
-.card small{color:#9a958a;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-.card b{display:block;font-size:27px;font-weight:400;margin-top:8px}
+.card small{color:#8b98a5;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.card b{display:block;font-size:27px;font-weight:700;margin-top:8px}
 .pos{color:#3fb950}.neg{color:#f85149}
 canvas{width:100%;height:230px;border:1px solid #1f2a36;border-radius:14px;background:#121a23}
-.note{color:#9a958a;font-size:14px;margin-top:18px;line-height:1.7}
+.note{color:#8b98a5;font-size:14px;margin-top:18px;line-height:1.7}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
-td,th{padding:9px 6px;border-bottom:1px solid #2a2a2a;text-align:left}
-th{color:#9a958a;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+td,th{padding:9px 6px;border-bottom:1px solid #1f2a36;text-align:left}
+th{color:#8b98a5;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+a{color:#3fb950}
 </style>
 </head>
 <body>
-<div class="mark">FiguringEA • Paper Trading &nbsp;<span style="color:#3fb950">● LIVE</span></div>
-<h1>AI Trading Dashboard</h1>
-<p class="sub" id="status">Memuat data BTC/USD…</p>
+<div class="mark">Auto Buy Cloud • Paper Trading &nbsp;<span style="color:#3fb950">● LIVE</span></div>
+<h1>ETHUSDC Grid Dashboard</h1>
+<p class="sub" id="status">Memuat data ETH…</p>
 <div class="grid">
-  <div class="card"><small>Harga BTC/USD</small><b id="price">-</b></div>
+  <div class="card"><small>Harga ETH</small><b id="price">-</b></div>
   <div class="card"><small>Balance simulasi</small><b id="balance">-</b></div>
   <div class="card"><small>Equity</small><b id="equity">-</b></div>
   <div class="card"><small>Floating P/L</small><b id="profit">-</b></div>
-  <div class="card"><small>Posisi</small><b id="position">-</b></div>
-  <div class="card"><small>RSI / EMA</small><b id="indicators" style="font-size:19px">-</b></div>
+  <div class="card"><small>Posisi / Limit</small><b id="counts">-</b></div>
+  <div class="card"><small>Setting</small><b style="font-size:17px">Grid 6 · Lot 0.1 · Max 20</b></div>
 </div>
 <canvas id="chart" width="840" height="230"></canvas>
+<div id="positions"></div>
 <div id="trades"></div>
-<p class="note">Mode paper (simulasi) — saldo virtual $1.000, strategi EMA 20/50 crossover + filter RSI,
-risiko 0,5% per trade, stop loss 1,5%, take profit 2,25%. Halaman ini menghitung ulang simulasi
-dari data candle 1 jam Kraken setiap dibuka dan memperbarui tiap 60 detik. Bukan saran keuangan.</p>
+<p class="note">Mode paper (simulasi) saldo virtual $1.000. Strategi Auto Buy: entry awal, buy limit berjenjang
+tiap turun 6, lot 0.1, maksimal 20 entry, TP $1 per posisi, basket TP 4 posisi profit menutup posisi
+teratas minus terbesar lalu entry lagi. Halaman menghitung ulang simulasi dari candle 1 jam Kraken dan
+memperbarui tiap 60 detik. Bukan saran keuangan, bukan klaim profit.</p>
+<p class="note">Figuring Existence · <a href="https://www.instagram.com/figuringexistence">Instagram</a> ·
+<a href="https://github.com/figuringexistence">GitHub</a></p>
 <script>
+const DIST=6,LOT=0.1,MAX=20,TP=1,BASKET=4;
 const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function ema(v,p){const k=2/(p+1),o=[v[0]];for(let i=1;i<v.length;i++)o.push(v[i]*k+o[i-1]*(1-k));return o;}
-function rsiAt(v,end,p=14){let g=0,l=0;for(let i=end-p+1;i<=end;i++){const d=v[i]-v[i-1];g+=Math.max(d,0);l+=Math.max(-d,0);}g/=p;l/=p;return l===0?100:100-100/(1+g/l);}
 async function load(){
   try{
-    const res=await fetch('https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60');
+    const res=await fetch('https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=60');
     const data=await res.json();
     const key=Object.keys(data.result).find(k=>k!=='last');
     const candles=data.result[key];
     const closes=candles.map(c=>parseFloat(c[4]));
     const times=candles.map(c=>c[0]*1000);
-    const fast=ema(closes,20),slow=ema(closes,50);
-    let balance=1000,pos=null;const trades=[],curve=[];
-    for(let i=55;i<closes.length;i++){
+    let balance=1000,positions=[{entry:closes[0],when:new Date(times[0])}],limits=[],closed=[],curve=[];
+    const pnl=(p,price)=>(price-p.entry)*LOT;
+    for(let i=1;i<closes.length;i++){
       const price=closes[i];
-      if(pos){
-        const ch=(price-pos.entry)/pos.entry*100;
-        if(ch<=-1.5||ch>=2.25){
-          const pnl=pos.size*ch/100;balance+=pnl;
-          trades.push({...pos,exit:price,pnl,when:new Date(times[i])});
-          pos=null;
+      limits=limits.filter(l=>{
+        if(price<=l){positions.push({entry:l,when:new Date(times[i])});return false;}
+        return true;
+      });
+      const profits=positions.filter(p=>pnl(p,price)>0).sort((a,b)=>pnl(b,price)-pnl(a,price));
+      const negatives=positions.filter(p=>pnl(p,price)<0);
+      if(negatives.length&&profits.length>=BASKET){
+        const worst=negatives.reduce((a,b)=>b.entry>a.entry?b:a);
+        const top4=profits.slice(0,BASKET);
+        if(top4.reduce((s,p)=>s+pnl(p,price),0)+pnl(worst,price)>=0){
+          [...top4,worst].forEach(p=>{
+            balance+=pnl(p,price);
+            closed.push({...p,exit:price,pnl:pnl(p,price),when:new Date(times[i]),reason:'basket'});
+            positions=positions.filter(x=>x!==p);
+          });
         }
-      }else if(fast[i-1]<=slow[i-1]&&fast[i]>slow[i]&&rsiAt(closes,i)<70){
-        const size=Math.min(balance*0.005/0.015,balance);
-        pos={entry:price,size,when:new Date(times[i])};
       }
-      const floating=pos?pos.size*(price-pos.entry)/pos.entry:0;
-      curve.push(balance+floating);
+      positions=positions.filter(p=>{
+        if(pnl(p,price)>=TP){
+          balance+=pnl(p,price);
+          closed.push({...p,exit:price,pnl:pnl(p,price),when:new Date(times[i]),reason:'tp'});
+          return false;
+        }
+        return true;
+      });
+      while(positions.length&&positions.length+limits.length<MAX){
+        const lowest=Math.min(...positions.map(p=>p.entry),...limits);
+        limits.push(Math.round((lowest-DIST)*100)/100);
+      }
+      curve.push(balance+positions.reduce((s,p)=>s+pnl(p,price),0));
     }
     const price=closes[closes.length-1];
-    const floating=pos?pos.size*(price-pos.entry)/pos.entry:0;
-    const equity=balance+floating;
-    document.getElementById('status').textContent='Mode paper · update '+new Date().toLocaleTimeString('id-ID')+' · data Kraken';
+    const floating=positions.reduce((s,p)=>s+pnl(p,price),0);
+    document.getElementById('status').textContent='Mode paper · update '+new Date().toLocaleTimeString('id-ID')+' · data Kraken ETH/USD';
     document.getElementById('price').textContent=fmt(price);
     document.getElementById('balance').textContent=fmt(balance);
-    document.getElementById('equity').textContent=fmt(equity);
-    const p=document.getElementById('profit');
-    p.textContent=(floating>=0?'+':'')+fmt(floating);p.className=floating>=0?'pos':'neg';
-    document.getElementById('position').textContent=pos?'LONG @ '+fmt(pos.entry):'Tidak ada';
-    document.getElementById('indicators').textContent=
-      'RSI '+rsiAt(closes,closes.length-1).toFixed(1)+' · EMA20 '+fmt(fast[fast.length-1])+' · EMA50 '+fmt(slow[slow.length-1]);
+    document.getElementById('equity').textContent=fmt(balance+floating);
+    const pf=document.getElementById('profit');
+    pf.textContent=(floating>=0?'+':'')+fmt(floating);pf.className=floating>=0?'pos':'neg';
+    document.getElementById('counts').textContent=positions.length+' / '+limits.length;
     const c=document.getElementById('chart'),x=c.getContext('2d');
     x.clearRect(0,0,c.width,c.height);
     const min=Math.min(...curve),max=Math.max(...curve),rg=(max-min)||1;
@@ -90,16 +108,19 @@ async function load(){
       const py=c.height-15-((v-min)/rg)*(c.height-30);
       i?x.lineTo(px,py):x.moveTo(px,py);
     });x.stroke();
-    document.getElementById('trades').innerHTML=trades.length?
-      '<table><tr><th>Tutup</th><th>Entry</th><th>Exit</th><th>P/L</th></tr>'+
-      trades.slice(-8).reverse().map(t=>'<tr><td>'+t.when.toLocaleDateString('id-ID')+'</td><td>'+fmt(t.entry)+'</td><td>'+fmt(t.exit)+'</td><td class="'+(t.pnl>=0?'pos':'neg')+'">'+(t.pnl>=0?'+':'')+fmt(t.pnl)+'</td></tr>').join('')+'</table>'
-      :'<p class="note">Belum ada trade tertutup dalam periode simulasi ini.</p>';
+    document.getElementById('positions').innerHTML=positions.length?
+      '<table><tr><th>Posisi terbuka</th><th>Entry</th><th>P/L</th></tr>'+
+      [...positions].sort((a,b)=>b.entry-a.entry).map(p=>'<tr><td>BUY 0.1</td><td>'+fmt(p.entry)+'</td><td class="'+(pnl(p,price)>=0?'pos':'neg')+'">'+(pnl(p,price)>=0?'+':'')+fmt(pnl(p,price))+'</td></tr>').join('')+'</table>'
+      :'<p class="note">Tidak ada posisi terbuka.</p>';
+    document.getElementById('trades').innerHTML=closed.length?
+      '<table><tr><th>Tutup</th><th>Alasan</th><th>Entry</th><th>Exit</th><th>P/L</th></tr>'+
+      closed.slice(-8).reverse().map(t=>'<tr><td>'+t.when.toLocaleDateString('id-ID')+'</td><td>'+t.reason+'</td><td>'+fmt(t.entry)+'</td><td>'+fmt(t.exit)+'</td><td class="'+(t.pnl>=0?'pos':'neg')+'">'+(t.pnl>=0?'+':'')+fmt(t.pnl)+'</td></tr>').join('')+'</table>'
+      :'<p class="note">Belum ada trade tertutup.</p>';
   }catch(e){
     document.getElementById('status').textContent='Data harga belum bisa diambil. Coba muat ulang.';
   }
 }
 load();setInterval(load,60000);
 </script>
-<p class="note">Figuring Existence · <a href="https://www.instagram.com/figuringexistence" style="color:#3fb950">Instagram</a> · <a href="https://github.com/figuringexistence" style="color:#3fb950">GitHub</a></p>
 </body>
 </html>
