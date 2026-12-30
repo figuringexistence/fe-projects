@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FE Projects — Figuring Existence</title>
+<meta name="description" content="Web and Android projects by Figuring Existence — learning how to exist without a manual.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #faf9f6;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12vh 24px 64px;
+  }
+  .mark { font-size: 13px; letter-spacing: 0.35em; text-transform: uppercase; color: #8a8578; }
+  h1 { font-size: clamp(40px, 8vw, 72px); font-weight: 400; margin: 24px 0 12px; text-align: center; }
+  .tagline { font-style: italic; color: #5c584e; font-size: clamp(16px, 2.5vw, 20px); text-align: center; }
+  .rule { width: 48px; height: 1px; background: #1a1a1a; margin: 56px 0; }
+  .projects { width: 100%; max-width: 640px; }
+  .project {
+    display: flex; align-items: baseline; gap: 20px;
+    padding: 22px 4px; border-bottom: 1px solid #e4e0d6;
+    text-decoration: none; color: inherit;
+  }
+  .project:first-child { border-top: 1px solid #e4e0d6; }
+  .num { font-size: 13px; color: #8a8578; letter-spacing: 0.1em; }
+  .project h2 { font-size: 24px; font-weight: 400; }
+  .project p { color: #5c584e; font-size: 15px; margin-top: 4px; }
+  .project .arrow { margin-left: auto; color: #8a8578; transition: transform 0.2s ease; }
+  .project:hover .arrow { transform: translateX(4px); color: #1a1a1a; }
+  footer { margin-top: 64px; font-size: 14px; color: #8a8578; text-align: center; }
+  footer a { color: #1a1a1a; text-decoration: none; border-bottom: 1px solid #c9c3b4; }
+</style>
+</head>
+<body>
+  <div class="mark">Figuring Existence</div>
+  <h1>FE Projects</h1>
+  <p class="tagline">Learning how to exist without a manual.</p>
+
+  <div class="rule"></div>
+
+  <main class="projects">
+    <a class="project" href="https://figuringexistence.github.io/">
+      <span class="num">01</span>
+      <span>
+        <h2>Portfolio</h2>
+        <p>Web &amp; Android developer — Gombong, Kebumen.</p>
+      </span>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <div class="project">
+      <span class="num">02</span>
+      <span>
+        <h2>Kurs Cal</h2>
+        <p>Konverter kurs mata uang dan crypto untuk Android.</p>
+      </span>
+    </div>
+    <div class="project">
+      <span class="num">03</span>
+      <span>
+        <h2>Browserku</h2>
+        <p>Browser Android native yang ringan dan minimalis.</p>
+      </span>
+    </div>
+    <div class="project">
+      <span class="num">04</span>
+      <span>
+        <h2>Kerajaan Koin</h2>
+        <p>Game RPG aksi/idle top-down untuk Android.</p>
+      </span>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/figuringexistence">GitHub</a> &middot;
+    <a href="https://www.instagram.com/figuringexistence">Instagram</a>
+  </footer>
+</body>
+</html>
