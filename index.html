@@ -88,6 +88,20 @@ new TradingView.widget({
     <div class="field"><label>Take Profit</label><div class="box"><span>$1 / posisi</span><span>Basket 4</span></div></div>
     <div class="field"><label>Stop Loss</label><div class="box"><span>Not set</span><span>—</span></div></div>
     <div class="field"><label>Status EA</label><div class="box"><span id="eaStatus">-</span><span>Cloud</span></div></div>
+    <div class="field"><label>Akun asli Exness (input manual)</label>
+      <div style="display:grid;gap:8px">
+        <input id="mBalance" type="number" step="0.01" placeholder="Balance (USC)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2a3644;background:#0d1117;color:#d6deeb">
+        <input id="mEquity" type="number" step="0.01" placeholder="Equity (USC)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2a3644;background:#0d1117;color:#d6deeb">
+        <input id="mFloating" type="number" step="0.01" placeholder="Floating P/L (USC)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2a3644;background:#0d1117;color:#d6deeb">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input id="mOpen" type="number" min="0" placeholder="Open" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2a3644;background:#0d1117;color:#d6deeb">
+          <input id="mPending" type="number" min="0" placeholder="Pending" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2a3644;background:#0d1117;color:#d6deeb">
+        </div>
+        <button id="mSave" style="padding:12px;border:none;border-radius:8px;background:#238636;color:#fff;font-weight:700;cursor:pointer">Simpan &amp; Tampilkan</button>
+        <button id="mClear" style="padding:10px;border:1px solid #2a3644;border-radius:8px;background:transparent;color:#8b98a5;cursor:pointer">Kembali ke simulasi</button>
+        <small id="mInfo" style="color:#67707c">Data tersimpan hanya di browser ini, tidak dikirim ke mana pun.</small>
+      </div>
+    </div>
   </aside>
 </div>
 <div class="footer">
@@ -167,7 +181,46 @@ async function load(){
     document.getElementById('ohlc').textContent='Data harga belum bisa diambil. Coba muat ulang.';
   }
 }
-load();setInterval(load,30000);
+function applyManual(){
+  const raw=localStorage.getItem('exnessManual');
+  if(!raw) return false;
+  const m=JSON.parse(raw);
+  if(m.balance!=='')document.getElementById('balance').textContent=fmt(parseFloat(m.balance))+' USC';
+  if(m.equity!==''){document.getElementById('equity').textContent=fmt(parseFloat(m.equity))+' USC';
+    document.getElementById('freeMargin').textContent=fmt(parseFloat(m.equity))+' USC';}
+  if(m.floating!==''){const fl=document.getElementById('floating');
+    const v=parseFloat(m.floating);
+    fl.textContent=(v>=0?'+':'')+fmt(v)+' USC';fl.className=v>=0?'pos':'neg';}
+  if(m.open!=='')document.getElementById('openCount').textContent=m.open;
+  if(m.pending!=='')document.getElementById('pendingCount').textContent=m.pending;
+  document.getElementById('mInfo').textContent='Menampilkan data akun asli (manual), diperbarui '+m.updated;
+  return true;
+}
+function fillManual(){
+  const raw=localStorage.getItem('exnessManual'); if(!raw) return;
+  const m=JSON.parse(raw);
+  document.getElementById('mBalance').value=m.balance;
+  document.getElementById('mEquity').value=m.equity;
+  document.getElementById('mFloating').value=m.floating;
+  document.getElementById('mOpen').value=m.open;
+  document.getElementById('mPending').value=m.pending;
+}
+document.getElementById('mSave').addEventListener('click',()=>{
+  const m={balance:document.getElementById('mBalance').value,
+    equity:document.getElementById('mEquity').value,
+    floating:document.getElementById('mFloating').value,
+    open:document.getElementById('mOpen').value,
+    pending:document.getElementById('mPending').value,
+    updated:new Date().toLocaleString('id-ID')};
+  localStorage.setItem('exnessManual',JSON.stringify(m));
+  applyManual();
+});
+document.getElementById('mClear').addEventListener('click',()=>{
+  localStorage.removeItem('exnessManual'); load();
+});
+fillManual();
+load().then(applyManual);
+setInterval(()=>load().then(applyManual),30000);
 window.addEventListener('resize',load);
 </script>
 </body>
