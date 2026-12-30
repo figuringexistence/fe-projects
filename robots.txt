@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://figuringexistence.github.io/fe-projects/sitemap.xml
