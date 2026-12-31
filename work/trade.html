@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FE Trade — Pratinjau</title>
-<meta name="description" content="FE Trade: aplikasi trading mirip MT5 dengan AI analisa indikator dan bridge MT5 Exness lewat Firebase.">
+<meta name="description" content="FE Trade: aplikasi trading mirip MT5 untuk akun Exness Standard Cent dengan AI analisa indikator dan fitur entry massal di dalam aplikasi.">
 <style>
 :root{--bg:#0b1220;--bg2:#0f1930;--card:#131f38;--card2:#182747;--line:#24365c;--text:#eef3ff;--muted:#93a5c9;--accent:#2f7bff;--green:#18c37e;--red:#ff4d67;--amber:#ffb020;--chip:#1b2c4f;--shadow:0 10px 30px rgba(0,0,0,.35)}
 html[data-theme="light"]{--bg:#eef2f9;--bg2:#e2eaf6;--card:#ffffff;--card2:#f4f7fd;--line:#d3deef;--text:#12203c;--muted:#5d6f8f;--accent:#1f66e5;--green:#0a9d63;--red:#e5324d;--amber:#c47f00;--chip:#e7eefb;--shadow:0 10px 30px rgba(30,60,120,.14)}
@@ -81,7 +81,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <div class="logo">FE</div>
   <div><h1>FE Trade</h1><div class="sub">Pratinjau • mirip MT5 • Figuring Existence</div></div>
   <div class="spacer"></div>
-  <span class="pill"><span class="dot"></span><span id="bridgePill">Bridge belum terhubung</span></span>
+  <span class="pill"><span class="dot"></span><span id="bridgePill">Akun belum terhubung</span></span>
   <button class="iconbtn" id="themeBtn" title="Ganti tema gelap/terang" aria-label="Ganti tema">◐</button>
 </header>
 
@@ -89,7 +89,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <!-- QUOTES -->
   <section class="view active" id="view-quotes">
     <div class="card">
-      <div class="row between wrap"><div><div class="bold" style="font-size:17px">Quotes</div><div class="muted">Pair akun <b>Exness Standard Cent</b> (akhiran c, mata uang USC). Harga, chart, dan candle AI dikirim EA bridge dari MT5 kamu — bukan dari bursa lain.</div></div>
+      <div class="row between wrap"><div><div class="bold" style="font-size:17px">Quotes</div><div class="muted">Pair akun <b>Exness Standard Cent</b> (akhiran c, mata uang USC). Harga, chart, dan candle AI dari akun Exness Cent kamu setelah terhubung — bukan dari bursa lain.</div></div>
       <button class="btn ghost" id="refreshQuotes">↻ Refresh</button></div>
       <div style="height:10px"></div>
       <input type="text" id="quoteSearch" placeholder="Cari pair cent… contoh ETHUSDc, XAUUSDc, EURUSDc">
@@ -151,7 +151,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
 
     <div class="card">
       <div class="bold" style="font-size:16px">Rencana Level (berbasis ATR)</div>
-      <div class="muted">Hanya bahan pertimbangan. Order asli tetap butuh konfirmasi kamu dan bridge MT5 terhubung.</div>
+      <div class="muted">Hanya bahan pertimbangan. Order asli tetap butuh konfirmasi kamu dan akun terhubung.</div>
       <div style="height:10px"></div>
       <div class="grid4" id="aiPlan"></div>
       <div style="height:12px"></div>
@@ -163,7 +163,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-trade">
     <div class="card">
       <div class="row between wrap"><div class="bold" style="font-size:17px">Akun Exness Standard Cent (USC)</div><span class="tag neutral" id="tradeStatus">Belum terhubung</span></div>
-      <div class="muted">Balance, equity, dan posisi dalam USC hanya tampil dari data asli bridge MT5. Tidak ada saldo karangan.</div>
+      <div class="muted">Balance, equity, dan posisi dalam USC hanya tampil dari data asli akun Exness. Tidak ada saldo karangan.</div>
       <div style="height:10px"></div>
       <div class="grid4">
         <div class="stat"><div class="muted">Balance</div><div class="v" id="stBalance">—</div></div>
@@ -175,7 +175,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
 
     <div class="card" id="orderCard">
       <div class="bold" style="font-size:17px">Panel Order</div>
-      <div class="muted">Perintah dikirim ke Firebase → EA bridge di MT5 → Exness. Selama bridge belum terhubung, order tidak dikirim.</div>
+      <div class="muted">Order dikirim dari aplikasi ke akun Exness Cent kamu. Selama akun belum terhubung, order tidak dikirim.</div>
       <div style="height:12px"></div>
       <div class="grid2">
         <div><label>Pair</label><select id="ordSym"></select></div>
@@ -192,38 +192,25 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
 
     <div class="card">
       <div class="bold" style="font-size:17px">Posisi Terbuka</div>
-      <div id="posList"><div class="empty"><div class="big">📭</div>Belum ada data posisi.<br>Hubungkan bridge MT5 untuk melihat posisi asli akun Exness.</div></div>
+      <div id="posList"><div class="empty"><div class="big">📭</div>Belum ada data posisi.<br>Hubungkan akun Exness untuk melihat posisi asli.</div></div>
     </div>
 
     <div class="card">
-      <div class="bold" style="font-size:17px">Koneksi Bridge Firebase</div>
+      <div class="bold" style="font-size:17px">Hubungkan Akun Exness</div>
       <div style="height:8px"></div>
-      <div class="flow"><b>FE Trade HP</b> → <b>Firebase</b> → <b>EA Bridge MT5 PC/VPS</b> → <b>Exness</b></div>
-      <div style="height:12px"></div>
-      <label>URL Firebase Realtime Database khusus FE Trade</label>
-      <input type="text" id="fbUrl" placeholder="https://fe-trade-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app">
-      <div class="muted" style="margin-top:6px">Wajib proyek/node terpisah dan terkunci. Jangan pakai database Chatroom FE Hub yang rules-nya terbuka, dan jangan pernah isi password MT5 di sini.</div>
-      <div style="height:12px"></div>
-      <label>Kode pairing rahasia (dimasukkan ke EA bridge di MT5)</label>
-      <div class="row"><input type="text" id="pairCode" readonly><button class="btn ghost" id="copyPair">Salin</button><button class="btn ghost" id="newPair">Baru</button></div>
-      <div style="height:12px"></div>
-      <button class="btn" id="saveBridge" style="width:100%">Simpan Pengaturan Bridge</button>
-      <div class="muted" id="bridgeInfo" style="margin-top:8px">Status: belum terhubung • Sinkron terakhir: —</div>
+      <div class="flow"><b>FE Trade di HP</b> → <b>akun Exness Standard Cent</b> • tanpa EA MT5, tanpa VPS</div>
       <div style="height:12px"></div>
       <div class="grid2">
-        <a class="btn ghost" href="FETradeBridge.mq5" download style="text-align:center;text-decoration:none">⬇ Unduh EA Bridge (.mq5)</a>
-        <button class="btn ghost" id="copyRules">Salin Rules Firebase</button>
+        <div><label>Server MT5</label><input type="text" id="accServer" placeholder="Contoh: Exness-MT5Real8"></div>
+        <div><label>Nomor akun (login)</label><input type="text" id="accLogin" inputmode="numeric" placeholder="Nomor akun cent kamu"></div>
       </div>
-      <ol class="small" style="line-height:1.7;padding-left:18px">
-        <li>Buat proyek Firebase baru khusus FE Trade (jangan pakai proyek Chatroom FE Hub), lalu buat <b>Realtime Database</b> lokasi Singapore (asia-southeast1), mulai dalam mode terkunci.</li>
-        <li>Di tab <b>Rules</b> database, tempel rules dari tombol <b>Salin Rules Firebase</b> di atas, lalu Publish.</li>
-        <li>Salin URL database-nya ke kolom di atas, tekan <b>Simpan Pengaturan Bridge</b>.</li>
-        <li>Unduh <b>FETradeBridge.mq5</b>, salin ke folder <b>MQL5/Experts</b> MT5 PC/VPS kamu, buka di MetaEditor lalu Compile.</li>
-        <li>Di MT5: <b>Tools → Options → Expert Advisors</b>, centang <b>Allow WebRequest for listed URL</b>, tambahkan URL Firebase yang sama.</li>
-        <li>Login MT5 ke akun Exness Standard Cent, pasang EA FETradeBridge di chart mana saja, isi <b>FirebaseURL</b> dan <b>PairCode</b> sama persis dengan di sini.</li>
-        <li>Nyalakan tombol <b>Algo Trading</b>. Dalam beberapa detik status di atas berubah jadi <b>Terhubung</b> dan balance USC, quotes, chart, serta AI terisi data asli.</li>
-      </ol>
-      <div class="muted">Password MT5 tidak pernah dimasukkan ke FE Trade atau Firebase. Kode pairing adalah kunci rahasia — jangan bagikan ke siapa pun.</div>
+      <div class="muted" style="margin-top:8px">Password akun <b>tidak diisi di pratinjau web ini</b>. Di APK final password hanya disimpan terenkripsi di HP kamu dan dipakai untuk login ke layanan koneksi MT5 cloud.</div>
+      <div style="height:12px"></div>
+      <button class="btn" id="connectAcc" style="width:100%">Hubungkan Akun</button>
+      <div class="muted" id="bridgeInfo" style="margin-top:8px">Status: akun belum terhubung</div>
+      <div class="muted" style="margin-top:10px;line-height:1.7">
+        Kenapa tetap butuh layanan cloud? Exness tidak menyediakan API publik, jadi aplikasi buatan sendiri tidak bisa login langsung seperti MT5 resmi. Tanpa EA dan tanpa VPS, yang menjalankan koneksi MT5-nya adalah layanan cloud (sekitar US$7–12/bulan). Fitur Entry Massal-nya sendiri tetap di dalam APK: kamu atur jarak dan lot, aplikasi yang memasang semua entry-nya.
+      </div>
     </div>
   </section>
 
@@ -231,7 +218,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-history">
     <div class="card">
       <div class="bold" style="font-size:17px">History</div>
-      <div id="histList"><div class="empty"><div class="big">🧾</div>Belum ada riwayat.<br>Riwayat asli akan dikirim EA bridge dari MT5 setelah terhubung.</div></div>
+      <div id="histList"><div class="empty"><div class="big">🧾</div>Belum ada riwayat.<br>Riwayat asli tampil setelah akun Exness terhubung.</div></div>
     </div>
   </section>
 
@@ -239,7 +226,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-ea">
     <div class="card">
       <div class="row between">
-        <div><div class="bold" style="font-size:18px">EA Auto Buy — Entry Massal</div><div class="muted">Alat pasang banyak entry sekaligus: kamu tentukan pair, arah, harga awal, jarak, lot, dan jumlah entry. Eksekusi di MT5 lewat bridge.</div></div>
+        <div><div class="bold" style="font-size:18px">Entry Massal</div><div class="muted">Fitur di dalam aplikasi untuk pasang banyak entry sekaligus: kamu tentukan pair, arah, harga awal, jarak, lot, dan jumlah entry. Bukan EA MT5 dan tidak butuh VPS.</div></div>
       </div>
       <div style="height:12px"></div>
       <div class="grid2">
@@ -256,11 +243,11 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
       <div class="grid2"><button class="btn ghost" id="saveEA">Simpan Setting</button><button class="btn buy" id="placeMass">Pasang Entry Massal</button></div>
       <div style="height:10px"></div>
       <button class="btn ghost" id="cancelMass" style="width:100%">Hapus Semua Pending Entry Massal</button>
-      <div class="muted" style="margin-top:8px">Setting tersimpan di perangkat ini. Pasang/hapus entry massal terkunci sampai bridge MT5 terhubung — tidak ada order karangan.</div>
+      <div class="muted" style="margin-top:8px">Setting tersimpan di perangkat ini. Pasang/hapus entry massal aktif setelah akun Exness terhubung — tidak ada order karangan.</div>
     </div>
     <div class="card">
       <div class="row between wrap"><div class="bold" style="font-size:16px">Pratinjau Entry Massal</div><span class="muted" id="gridBase">Harga dasar —</span></div>
-      <div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu untuk melihat level grid. Setelah bridge terhubung, harga ini terisi otomatis dari Exness. Ini pratinjau level, bukan order.</div>
+      <div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu untuk melihat level grid. Setelah akun terhubung, harga ini terisi otomatis dari Exness. Ini pratinjau level, bukan order.</div>
       <div style="height:10px"></div>
       <label>Harga entry awal ETHUSDc (dari MT5)</label>
       <input type="number" id="eaBase" step="any" min="0" placeholder="Contoh: 1500">
@@ -277,7 +264,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <button data-view="ai"><span class="ic">🤖</span>AI</button>
   <button data-view="trade"><span class="ic">⇄</span>Trade</button>
   <button data-view="history"><span class="ic">🧾</span>History</button>
-  <button data-view="ea"><span class="ic">⚙️</span>EA</button>
+  <button data-view="ea"><span class="ic">⚡</span>Entry Massal</button>
 </nav>
 
 <div class="modalwrap" id="modalWrap"><div class="modal">
@@ -325,7 +312,7 @@ function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.t
 
 /* ---------- Quotes ---------- */
 function loadQuotes(){
-  $("quoteTime").textContent="Harga bid/ask asli Exness Cent tampil setelah EA bridge MT5 terhubung lewat Firebase.";
+  $("quoteTime").textContent="Harga bid/ask asli Exness Cent tampil setelah akun terhubung.";
   renderQuotes();updateChartHeader();renderGrid();
 }
 function renderQuotes(){
@@ -337,14 +324,14 @@ function renderQuotes(){
     html+='<div class="muted bold" style="margin:12px 2px 7px;text-transform:uppercase;letter-spacing:.5px">'+group+'</div>';
     list.forEach(sym=>{
       const d=quotes[sym];
-      html+='<button class="quote'+(sym===symbol?" sel":"")+'" data-sym="'+sym+'"><div style="flex:1"><div class="sym">'+sym+'</div><div class="muted">Exness Standard Cent • USC</div></div><div><div class="price">'+(d?fmt(d.bid):"—")+'</div><div class="small muted" style="text-align:right">'+(d?"ask "+fmt(d.ask):"menunggu bridge")+'</div></div></button>';
+      html+='<button class="quote'+(sym===symbol?" sel":"")+'" data-sym="'+sym+'"><div style="flex:1"><div class="sym">'+sym+'</div><div class="muted">Exness Standard Cent • USC</div></div><div><div class="price">'+(d?fmt(d.bid):"—")+'</div><div class="small muted" style="text-align:right">'+(d?"ask "+fmt(d.ask):"menunggu akun")+'</div></div></button>';
     });
   });
   $("quoteList").innerHTML=html||'<div class="card empty">Pair cent tidak ditemukan.</div>';
   document.querySelectorAll("[data-sym]").forEach(b=>b.onclick=()=>selectSymbol(b.dataset.sym,true));
 }
 $("quoteSearch").addEventListener("input",renderQuotes);
-$("refreshQuotes").onclick=()=>{loadQuotes();toast("Menunggu data bridge MT5 — harga Exness Cent belum terhubung")};
+$("refreshQuotes").onclick=()=>{loadQuotes();toast("Akun Exness belum terhubung — harga belum tampil")};
 function selectSymbol(s,goChart){symbol=s;store.set("feTradeSymbol",s);$("ordSym").value=s;renderQuotes();updateChartHeader();loadCandles();if(goChart)showView("chart")}
 
 /* ---------- Chart ---------- */
@@ -356,8 +343,7 @@ function renderIndChips(){$("indRow").innerHTML=IND_DEFS.map(d=>'<button class="
 renderIndChips();
 
 function loadCandles(){
-  // Candle hanya dari EA bridge MT5 (CopyRates akun Exness Cent) lewat Firebase.
-  sendBridgeRequest();
+  // Candle dari akun Exness Cent setelah akun terhubung lewat layanan cloud.
   if(bridgeCandles&&bridgeCandles.symbol===symbol&&bridgeCandles.tf===tf&&Array.isArray(bridgeCandles.rows)){
     candles=bridgeCandles.rows.map(r=>({t:r[0],o:r[1],h:r[2],l:r[3],c:r[4],v:r[5]||0}));
   }else candles=[];
@@ -368,7 +354,7 @@ function updateChartHeader(){
   $("chartSym").textContent=symbol;$("aiSym").textContent=symbol;$("aiTf").textContent=tfLabel(tf);
   const d=quotes[symbol],last=candles.length?candles[candles.length-1].c:(d?d.bid:null);
   $("chartPrice").textContent=fmt(last);
-  $("chartChange").innerHTML=d?'<span class="muted">bid '+fmt(d.bid)+" • ask "+fmt(d.ask)+"</span>":"menunggu bridge";
+  $("chartChange").innerHTML=d?'<span class="muted">bid '+fmt(d.bid)+" • ask "+fmt(d.ask)+"</span>":"menunggu akun";
   if(candles.length)$("chartInfo").textContent=tfLabel(tf)+" • "+candles.length+" candle • data MT5 Exness Cent";else $("chartInfo").textContent=tfLabel(tf)+" • menunggu candle "+symbol+" dari bridge MT5";
 }
 function emaSeries(vals,p){const k=2/(p+1);let out=[],prev=null;vals.forEach((v,i)=>{prev=prev===null?v:v*k+prev*(1-k);out.push(i<p-1?null:prev)});return out}
@@ -551,7 +537,7 @@ function analyse(cs){
 }
 function signalClass(s){return s.includes("BUY")?"buy":s.includes("SELL")?"sell":"neutral"}
 async function runAI(force){
-  if(!candles.length){$("aiReasons").innerHTML="<li>Menunggu candle <b>"+symbol+"</b> dari EA bridge MT5 akun Exness Cent. Begitu bridge terhubung, AI langsung menghitung EMA, RSI, MACD, Bollinger, Stochastic, ATR, ADX, volume, dan support/resistance dari data Exness asli.</li>";$("indTable").innerHTML="<tr><td colspan=\"4\" class=\"muted\">Indikator terisi otomatis setelah candle MT5 masuk.</td></tr>";$("mtfTable").innerHTML="<tr><td colspan=\"5\" class=\"muted\">Multi-timeframe menunggu data bridge MT5.</td></tr>";$("aiPlan").innerHTML="";return}
+  if(!candles.length){$("aiReasons").innerHTML="<li>Menunggu candle <b>"+symbol+"</b> dari akun Exness Cent. Begitu akun terhubung, AI langsung menghitung EMA, RSI, MACD, Bollinger, Stochastic, ATR, ADX, volume, dan support/resistance dari data Exness asli.</li>";$("indTable").innerHTML="<tr><td colspan=\"4\" class=\"muted\">Indikator terisi otomatis setelah candle MT5 masuk.</td></tr>";$("mtfTable").innerHTML="<tr><td colspan=\"5\" class=\"muted\">Multi-timeframe menunggu data akun.</td></tr>";$("aiPlan").innerHTML="";return}
   const a=analyse(candles);if(!a)return;lastAnalysis=a;
   $("aiSym").textContent=symbol;$("aiTf").textContent=tfLabel(tf);
   $("aiMeta").textContent="Mesin analisa indikator otomatis • "+new Date().toLocaleTimeString("id-ID")+" WIB • bukan jaminan profit";
@@ -589,7 +575,7 @@ async function loadMTF(){
   }
   $("mtfTable").innerHTML=html;
 }
-$("aiRefresh").onclick=()=>{if(!candles.length){modal("AI menunggu data Exness","Candle <b>"+symbol+"</b> belum masuk karena EA bridge MT5 belum terhubung. AI tidak memakai data bursa lain — analisanya murni dari candle akun Exness Cent kamu.","Mengerti");return}runAI(true)};
+$("aiRefresh").onclick=()=>{if(!candles.length){modal("AI menunggu data Exness","Candle <b>"+symbol+"</b> belum masuk karena akun belum terhubung. AI tidak memakai data bursa lain — analisanya murni dari candle akun Exness Cent kamu.","Mengerti");return}runAI(true)};
 $("aiUsePlan").onclick=()=>{
   if(!lastAnalysis||!lastAnalysis.plan){toast("Jalankan analisa dulu");return}
   $("ordSym").value=symbol;
@@ -599,7 +585,7 @@ $("aiUsePlan").onclick=()=>{
   toast("Level AI "+lastAnalysis.plan.side+" dipasang ke panel order. Cek lagi sebelum order.");
 };
 
-/* ---------- Order (terkunci sampai bridge terhubung) ---------- */
+/* ---------- Order ---------- */
 $("ordSym").innerHTML=CENT_PAIRS.map(s=>'<option value="'+s+'"'+(s===symbol?" selected":"")+">"+s+"</option>").join("");
 $("ordSym").onchange=e=>selectSymbol(e.target.value,false);
 document.querySelectorAll("[data-order]").forEach(b=>b.onclick=()=>{
@@ -607,165 +593,46 @@ document.querySelectorAll("[data-order]").forEach(b=>b.onclick=()=>{
   const sl=+$("ordSL").value||0,tp=+$("ordTP").value||0;
   const detail="Lot cent <b>"+lot.toFixed(2)+"</b>"+(sl?" • SL <b>"+fmt(sl)+"</b>":" • tanpa SL")+(tp?" • TP <b>"+fmt(tp)+"</b>":" • tanpa TP");
   if(!bridgeConnected){
-    modal("Konfirmasi "+side+" "+sym,detail+"<br><br>⚠️ <b>Bridge MT5 belum terhubung</b>, jadi perintah ini <b>tidak dikirim</b> ke Exness. Hubungkan dulu lewat panel Koneksi Bridge Firebase di menu Trade.","Saya Mengerti");
+    modal("Konfirmasi "+side+" "+sym,detail+"<br><br>⚠️ <b>Akun Exness belum terhubung</b>, jadi perintah ini <b>tidak dikirim</b> ke Exness. Hubungkan dulu akun di menu Trade.","Saya Mengerti");
     return;
   }
-  modal("Konfirmasi Order Asli "+side+" "+sym,detail+"<br><br>Perintah ini akan dieksekusi EA bridge ke <b>akun Exness Standard Cent asli</b> kamu. Lanjutkan?","Kirim Order",
+  modal("Konfirmasi Order Asli "+side+" "+sym,detail+"<br><br>Perintah ini akan dieksekusi aplikasi ke <b>akun Exness Standard Cent asli</b> kamu. Lanjutkan?","Kirim Order",
     ()=>sendCommand({type:"order",symbol:sym,side:side,lot:lot,sl:sl,tp:tp}));
 });
 
-/* ---------- Bridge Firebase ---------- */
-function genPair(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="FE-";const arr=new Uint32Array(20);crypto.getRandomValues(arr);arr.forEach(n=>s+=chars[n%chars.length]);return s}
-let pairCode=store.get("feTradePair","");
-if(!pairCode){pairCode=genPair();store.set("feTradePair",pairCode)}
-$("pairCode").value=pairCode;
-$("fbUrl").value=store.get("feTradeFbUrl","");
-$("newPair").onclick=()=>modal("Buat kode pairing baru?","Kode lama tidak akan bisa dipakai EA bridge lagi. Kamu harus memasukkan kode baru ke EA bridge di MT5.","Buat Baru",()=>{pairCode=genPair();store.set("feTradePair",pairCode);$("pairCode").value=pairCode;toast("Kode pairing baru dibuat")});
-$("copyPair").onclick=async()=>{try{await navigator.clipboard.writeText($("pairCode").value);toast("Kode pairing disalin")}catch(e){$("pairCode").select();document.execCommand("copy");toast("Kode pairing disalin")}};
-$("saveBridge").onclick=()=>{
-  const url=$("fbUrl").value.trim();
-  if(url&&!/^https:\/\/[a-z0-9-]+\.firebasedatabase\.app\/?$/i.test(url)&&!/^https:\/\/[a-z0-9-]+\.firebaseio\.com\/?$/i.test(url)){
-    modal("URL Firebase belum valid","Formatnya seperti:<br><b>https://fe-trade-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app</b><br><br>Ambil dari Firebase Console → Realtime Database proyek khusus FE Trade.","Mengerti");return;
-  }
-  store.set("feTradeFbUrl",url);
-  $("bridgeInfo").textContent=url?"Status: URL tersimpan, menunggu EA bridge MT5 menyala dan pairing • Sinkron terakhir: —":"Status: belum terhubung • Sinkron terakhir: —";
-  toast(url?"Pengaturan bridge tersimpan":"URL Firebase dikosongkan");startBridgePolling();sendBridgeRequest();
+/* ---------- Koneksi akun (tanpa EA/VPS) ---------- */
+function sendCommand(cmd){
+  modal("Akun belum terhubung","Perintah <b>tidak dikirim</b> ke Exness. Akun harus terhubung dulu lewat layanan koneksi MT5 cloud — tanpa EA dan tanpa VPS.","Saya Mengerti");
+}
+$("connectAcc").onclick=()=>{
+  const server=$("accServer").value.trim(),login=$("accLogin").value.trim();
+  if(!server||!login){modal("Isi server dan nomor akun","Server MT5 dan nomor akun cent bisa dilihat di aplikasi MT5 / Personal Area Exness kamu.","Mengerti");return}
+  store.set("feTradeAccServer",server);store.set("feTradeAccLogin",login);
+  modal("Satu langkah lagi: layanan cloud","Server <b>"+server+"</b> dan akun <b>"+login+"</b> tersimpan di perangkat ini.<br><br>Supaya APK bisa login dan memasang entry massal tanpa EA/VPS, akun ini perlu didaftarkan ke layanan koneksi MT5 cloud (sekitar US$7–12/bulan). Setelah itu tombol Hubungkan Akun di APK final akan login memakai password yang kamu isi di HP.","Mengerti");
 };
-if($("fbUrl").value)$("bridgeInfo").textContent="Status: URL tersimpan, menunggu EA bridge MT5 menyala dan pairing • Sinkron terakhir: —";
-$("copyRules").onclick=async()=>{
-  const rules=JSON.stringify({rules:{".read":false,".write":false,feTrade:{"$code":{".read":"$code.length >= 16",".write":"$code.length >= 16"}}}},null,2);
-  try{await navigator.clipboard.writeText(rules);toast("Rules Firebase disalin — tempel di tab Rules lalu Publish")}
-  catch(e){modal("Rules Firebase","<pre style='white-space:pre-wrap'>"+rules+"</pre>","Mengerti")}
-};
-function bridgeBase(){
-  const url=($("fbUrl").value||"").trim().replace(/\/+$/,"");
-  if(!url||!pairCode)return null;
-  return url+"/feTrade/"+encodeURIComponent(pairCode);
-}
-async function fbGet(path){
-  const base=bridgeBase();if(!base)return null;
-  const r=await fetch(base+path);
-  if(!r.ok)throw new Error("Firebase "+r.status);
-  return r.json();
-}
-async function fbPut(path,data){
-  const base=bridgeBase();if(!base)throw new Error("URL Firebase / kode pairing belum diisi");
-  const r=await fetch(base+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-  if(!r.ok)throw new Error("Firebase "+r.status);
-  return r.json();
-}
-function sendBridgeRequest(){
-  if(!bridgeBase())return;
-  fbPut("/request.json",{symbol:symbol,tf:tf,ts:Math.floor(Date.now()/1000)}).catch(()=>{});
-}
-async function sendCommand(cmd){
-  cmd.id="cmd-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
-  cmd.ts=Math.floor(Date.now()/1000);
-  toast("Mengirim perintah ke EA bridge…");
-  try{
-    await fbPut("/command.json",cmd);
-    for(let i=0;i<15;i++){
-      await new Promise(r=>setTimeout(r,1500));
-      const res=await fbGet("/result.json").catch(()=>null);
-      if(res&&res.id===cmd.id){
-        modal(res.ok?"✅ Berhasil":"⚠️ Gagal",res.message||"","Mengerti");
-        pollBridgeState();
-        return;
-      }
-    }
-    modal("Belum ada jawaban EA bridge","Perintah sudah terkirim ke Firebase, tapi EA bridge belum menjawab. Pastikan MT5 menyala, EA FETradeBridge terpasang, dan Algo Trading aktif. Cek posisi di MT5 sebelum mengirim ulang agar tidak dobel.","Mengerti");
-  }catch(e){
-    modal("Gagal mengirim perintah","Firebase tidak bisa dijangkau ("+e.message+"). Cek URL database dan rules-nya.","Mengerti");
-  }
-}
-function setBridgeStatus(connected,info){
-  bridgeConnected=connected;
-  $("bridgePill").textContent=connected?"Bridge terhubung":"Bridge belum terhubung";
-  document.querySelector(".dot").style.background=connected?"var(--green)":"var(--amber)";
-  const ts=$("tradeStatus");
-  ts.textContent=connected?"Terhubung • "+(bridgeState&&bridgeState.account?bridgeState.account.login+" "+bridgeState.account.currency:""):"Belum terhubung";
-  ts.className="tag "+(connected?"buy":"neutral");
-  if(info)$("bridgeInfo").textContent=info;
-}
-async function pollBridgeState(){
-  if(!bridgeBase()){setBridgeStatus(false);return}
-  try{
-    const st=await fbGet("/state.json");
-    if(!st||!st.ts){setBridgeStatus(false,"Status: URL tersimpan, menunggu EA bridge MT5 menyala dan pairing • Sinkron terakhir: —");return}
-    const age=Math.floor(Date.now()/1000)-st.ts;
-    bridgeState=st;lastSync=new Date();
-    if(age>20){setBridgeStatus(false,"Status: data terakhir "+age+" detik lalu — MT5/EA bridge mungkin mati • Sinkron terakhir: "+lastSync.toLocaleTimeString("id-ID"));return}
-    setBridgeStatus(true,"Status: terhubung ke MT5 akun "+st.account.login+" ("+st.account.server+") • Sinkron terakhir: "+lastSync.toLocaleTimeString("id-ID"));
-    $("stBalance").textContent=fmt(st.account.balance)+" USC";
-    $("stEquity").textContent=fmt(st.account.equity)+" USC";
-    const fl=$("stFloating");fl.textContent=(st.account.floating>=0?"+":"")+fmt(st.account.floating)+" USC";fl.className="v "+(st.account.floating>=0?"green":"red");
-    $("stMargin").textContent=fmt(st.account.marginFree)+" USC";
-    if(st.quotes){quotes=st.quotes;renderQuotes();updateChartHeader();renderGrid()}
-    renderPositions(st);renderHistory(st);
-  }catch(e){
-    setBridgeStatus(false,"Status: Firebase tidak bisa dibaca ("+e.message+") — cek URL dan rules • Sinkron terakhir: —");
-  }
-}
-async function pollBridgeCandles(){
-  if(!bridgeBase())return;
-  try{
-    const c=await fbGet("/candles.json");
-    if(!c||!c.rows)return;
-    const changed=!bridgeCandles||bridgeCandles.ts!==c.ts||bridgeCandles.symbol!==c.symbol||bridgeCandles.tf!==c.tf;
-    bridgeCandles=c;mtfData=c.mtf||null;
-    if(changed&&c.symbol===symbol)loadCandles();
-  }catch(e){}
-}
-function renderPositions(st){
-  const pos=st.positions||[],pend=st.pendings||[];
-  if(!pos.length&&!pend.length){$("posList").innerHTML='<div class="empty"><div class="big">📭</div>Tidak ada posisi terbuka dan pending order.</div>';return}
-  let html="";
-  pos.forEach(x=>{
-    html+='<div class="level"><span><b class="'+(x.type==="BUY"?"green":"red")+'">'+x.type+"</b> "+x.symbol+" "+Number(x.lot).toFixed(2)+" lot<br><span class='muted'>"+fmt(x.open)+" → "+fmt(x.current)+(x.tp?" • TP "+fmt(x.tp):"")+(x.sl?" • SL "+fmt(x.sl):"")+'</span></span><span style="text-align:right"><b class="'+(x.profit>=0?"green":"red")+'">'+(x.profit>=0?"+":"")+fmt(x.profit)+' USC</b><br><button class="chip" data-close="'+x.ticket+'">Tutup</button></span></div>';
-  });
-  pend.forEach(x=>{
-    html+='<div class="level"><span><b>'+x.type+"</b> "+x.symbol+" "+Number(x.lot).toFixed(2)+' lot<br><span class="muted">pending di '+fmt(x.open)+(x.tp?" • TP "+fmt(x.tp):"")+'</span></span><span class="tag neutral">PENDING</span></div>';
-  });
-  $("posList").innerHTML=html;
-  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{
-    const ticket=+b.dataset.close;
-    modal("Tutup posisi #"+ticket+"?","Posisi ini akan ditutup EA bridge di akun Exness Cent asli kamu.","Tutup Posisi",()=>sendCommand({type:"close",ticket:ticket}));
-  });
-}
-function renderHistory(st){
-  const h=st.history||[];
-  if(!h.length){$("histList").innerHTML='<div class="empty"><div class="big">🧾</div>Belum ada riwayat 7 hari terakhir.</div>';return}
-  $("histList").innerHTML=h.map(x=>'<div class="level"><span><b class="'+(x.type==="BUY"?"green":"red")+'">'+x.type+"</b> "+x.symbol+" "+Number(x.lot).toFixed(2)+' lot<br><span class="muted">'+new Date(x.time*1000).toLocaleString("id-ID")+" • harga "+fmt(x.price)+'</span></span><b class="'+(x.profit>=0?"green":"red")+'">'+(x.profit>=0?"+":"")+fmt(x.profit)+" USC</b></div>").join("");
-}
-let bridgeTimer=null,candleTimer=null;
-function startBridgePolling(){
-  if(bridgeTimer)clearInterval(bridgeTimer);
-  if(candleTimer)clearInterval(candleTimer);
-  pollBridgeState();pollBridgeCandles();
-  bridgeTimer=setInterval(pollBridgeState,3000);
-  candleTimer=setInterval(pollBridgeCandles,10000);
-}
+$("accServer").value=store.get("feTradeAccServer","");
+$("accLogin").value=store.get("feTradeAccLogin","");
 
-/* ---------- EA Auto Buy ---------- */
+/* ---------- Entry Massal ---------- */
 const eaSaved=store.get("feTradeEA",null);
 if(eaSaved){$("eaSym").value=(eaSaved.sym==="ETHUSDC"?"ETHUSDc":eaSaved.sym);if(eaSaved.dir)$("eaDir").value=eaSaved.dir;if(eaSaved.firstMarket!==undefined)$("eaFirst").value=eaSaved.firstMarket?"market":"pending";$("eaGrid").value=eaSaved.grid;$("eaLot").value=eaSaved.lot;$("eaMax").value=eaSaved.max;$("eaTP").value=(eaSaved.tp===1?100:eaSaved.tp);$("eaSL").value=eaSaved.sl}
 function eaSettings(){return{sym:$("eaSym").value.trim()||"ETHUSDc",dir:$("eaDir").value,firstMarket:$("eaFirst").value==="market",grid:+$("eaGrid").value||6,lot:+$("eaLot").value||0.1,max:Math.max(1,Math.min(100,+$("eaMax").value||20)),tp:+$("eaTP").value||100,sl:$("eaSL").value}}
-$("saveEA").onclick=()=>{store.set("feTradeEA",eaSettings());renderGrid();toast("Setting EA Auto Buy tersimpan")};
+$("saveEA").onclick=()=>{store.set("feTradeEA",eaSettings());renderGrid();toast("Setting Entry Massal tersimpan")};
 ["eaGrid","eaLot","eaMax","eaTP","eaSym"].forEach(id=>$(id).addEventListener("input",renderGrid));
 $("eaDir").addEventListener("change",renderGrid);
 $("placeMass").onclick=()=>{
   const s=eaSettings(),base=+$("eaBase").value||0;
   const detail=s.max+" entry "+s.dir+" "+s.sym+" • lot cent "+s.lot.toFixed(2)+" tiap entry • jarak "+s.grid+" • TP "+s.tp+" USC per posisi"+(base?" • mulai harga "+fmt(base):" • mulai harga pasar saat ini")+" • entry pertama "+(s.firstMarket?"market":"pending limit");
   if(!bridgeConnected){
-    modal("Pasang Entry Massal "+s.dir+" "+s.sym,detail+"<br><br>⚠️ <b>Bridge MT5 belum terhubung</b>, jadi entry massal ini <b>tidak dipasang</b> ke Exness. Hubungkan dulu lewat panel Koneksi Bridge Firebase di menu Trade.","Saya Mengerti");
+    modal("Pasang Entry Massal "+s.dir+" "+s.sym,detail+"<br><br>⚠️ <b>Akun Exness belum terhubung</b>, jadi entry massal ini <b>tidak dipasang</b> ke Exness. Hubungkan dulu akun di menu Trade.","Saya Mengerti");
     return;
   }
-  modal("Konfirmasi Entry Massal Asli",detail+"<br><br>Semua entry akan dipasang EA bridge ke <b>akun Exness Standard Cent asli</b> kamu. Lanjutkan?","Pasang Sekarang",
+  modal("Konfirmasi Entry Massal Asli",detail+"<br><br>Semua entry akan dipasang aplikasi ke <b>akun Exness Standard Cent asli</b> kamu. Lanjutkan?","Pasang Sekarang",
     ()=>sendCommand({type:"mass",symbol:s.sym,side:s.dir,lot:s.lot,grid:s.grid,count:s.max,tpUSC:s.tp,basePrice:base,firstMarket:s.firstMarket}));
 };
 $("cancelMass").onclick=()=>{
-  if(!bridgeConnected){modal("Hapus Pending Entry Massal","⚠️ <b>Bridge MT5 belum terhubung</b>, jadi tidak ada pending order yang dihapus.","Saya Mengerti");return}
-  modal("Hapus Pending Entry Massal?","Semua pending entry massal dari EA ini akan dihapus di MT5. Posisi yang sudah terbuka tidak ditutup.","Hapus Pending",
+  if(!bridgeConnected){modal("Hapus Pending Entry Massal","⚠️ <b>Akun Exness belum terhubung</b>, jadi tidak ada pending order yang dihapus.","Saya Mengerti");return}
+  modal("Hapus Pending Entry Massal?","Semua pending entry massal dari fitur ini akan dihapus di akun kamu. Posisi yang sudah terbuka tidak ditutup.","Hapus Pending",
     ()=>sendCommand({type:"cancelMass"}));
 };
 function renderGrid(){
@@ -778,7 +645,7 @@ function renderGrid(){
     '<div class="stat"><div class="muted">Total lot cent</div><div class="v">'+totalLot.toFixed(2)+'</div></div>'+
     '<div class="stat"><div class="muted">Rentang harga</div><div class="v">'+fmt(range)+'</div></div>'+
     '<div class="stat"><div class="muted">Total TP jika semua kena</div><div class="v">'+fmt(totalTP)+' USC</div></div>';
-  $("gridBase").textContent=base?("Harga awal "+s.sym+" "+fmt(base)+(bridgePrice?" (bridge MT5)":" (input manual)")):"Harga awal — isi harga entry awal";
+  $("gridBase").textContent=base?("Harga awal "+s.sym+" "+fmt(base)+(bridgePrice?" (harga akun)":" (input manual)")):"Harga awal — isi harga entry awal";
   if(!base){$("gridLevels").innerHTML='<div class="muted">Isi harga entry awal '+s.sym+' dari MT5 kamu, semua level entry massal langsung terhitung di sini.</div>';return}
   const sign=s.dir==="SELL"?1:-1,type=s.dir==="SELL"?"Sell Limit":"Buy Limit";
   let html="";
@@ -792,7 +659,7 @@ $("eaBase").addEventListener("input",renderGrid);
 
 /* ---------- Mulai ---------- */
 applyTheme();
-loadQuotes();loadCandles();startBridgePolling();
+loadQuotes();loadCandles();
 
 </script>
 </body>
