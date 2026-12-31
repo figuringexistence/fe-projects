@@ -19,7 +19,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:#444746;font-weight:500;padding:10px 8px;border-bottom:1px solid #e1e5ea;cursor:pointer;white-space:nowrap}
 td{padding:11px 8px;border-bottom:1px solid #eef1f4;vertical-align:middle}
 tr:hover td{background:#f8fafd}
-.name{font-weight:500;display:flex;align-items:center;gap:12px}
+.name{font-weight:500;display:flex;align-items:center;gap:12px}.fdate{display:none;color:#5f6368;font-size:12px;font-weight:400;margin-top:2px}@media(max-width:820px){.fdate{display:block}}
 .ic{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
 .apk{background:#188038}.exe{background:#0b57d0}
 .badge{font-size:12px;background:#e9eef6;border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -34,10 +34,10 @@ footer{padding:0 20px 26px;color:#5f6368;font-size:13px}
 <div class="layout">
 <div class="side"><nav id="menu"></nav><div class="storage">Total 47,4 MB<div class="bar"><i style="width:40%"></i></div>10 file · 8 proyek</div></div>
 <main><h1>File aplikasi</h1><div class="sub">Versi terbaru tiap aplikasi — link download tetap, file diganti setiap ada update.</div>
-<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide">Tanggal build</th><th data-s="size">Ukuran ↕</th><th></th></tr></thead>
+<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide">Tanggal &amp; jam upload</th><th data-s="size">Ukuran ↕</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table>
 <p id="empty" class="sub" hidden>Tidak ada file yang cocok.</p></main></div>
-<footer>Figuring Existence · File APK/EXE final, diperbarui otomatis setiap aplikasi selesai dibuat/diupdate.</footer>
+<footer>Figuring Existence · File APK/EXE final, diperbarui otomatis setiap aplikasi selesai dibuat/diupdate, lengkap dengan tanggal dan jam upload (WIB).</footer>
 <script>
 const FILES=[
 {name:"FEHub.apk",parts:8,project:"FE Hub",type:"apk",status:"v1.0.4",date:"31 Des 2026",size:480830},
@@ -61,7 +61,7 @@ function render(){
  let list=FILES.filter(f=>(filter==="all"||f.type===filter)&&(f.name+" "+f.project).toLowerCase().includes(q));
  list.sort((a,b)=>asc?(a[sortKey]>b[sortKey]?1:-1):(a[sortKey]<b[sortKey]?1:-1));
  document.getElementById("rows").innerHTML=list.map(f=>`<tr>
- <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span>${f.name}</div></td>
+ <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span><span>${f.name}<span class="fdate">${f.date}</span></span></div></td>
  <td class="hide">${f.project}</td><td class="hide"><span class="badge">${f.status}</span></td>
  <td class="hide">${f.date}</td><td>${fmt(f.size)}</td>
  <td><a class="dl" href="files/${f.name}.part001" data-dl="${f.name}" data-parts="${f.parts}">Download</a></td></tr>`).join("");
