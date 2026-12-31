@@ -370,7 +370,7 @@ try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.get
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
-function accountCard(a,i){return `<div class="acc" data-acc="${i}" role="button" tabindex="0"><button class="editBtn" data-edit="${i}" aria-label="Ganti icon dan nama ${esc(a.name)}">✎ ${tr('Edit','Edit')}</button><div class="accTop"><span class="ava" data-edit="${i}" title="${tr('Klik untuk ganti icon','Tap to change icon')}" style="background:${a.color}">${avaInner(a)}</span><span class="accName">${esc(a.name)}</span></div><div class="role">${esc(a.role)}</div><div class="active">● ${esc(a.last)}</div><div class="token">${tr('Sisa token','Tokens left')} —</div></div>`}
+function accountCard(a,i){return `<div class="acc" data-acc="${i}" role="button" tabindex="0"><button class="editBtn" data-edit="${i}" aria-label="Ganti icon dan nama ${esc(a.name)}">✎ ${tr('Edit','Edit')}</button><div class="accTop"><span class="ava" data-edit="${i}" title="${tr('Klik untuk ganti icon','Tap to change icon')}" style="background:${a.color}">${avaInner(a)}</span><span class="accName" data-edit="${i}" title="${tr('Klik untuk rename akun','Tap to rename account')}">${esc(a.name)}</span></div><div class="role">${esc(a.role)}</div><div class="active">● ${esc(a.last)}</div><div class="token">${tr('Sisa token','Tokens left')} —</div></div>`}
 function editModal(){
  if(state.editing===null)return '';
  const a=state.accounts[state.editing];
@@ -379,14 +379,14 @@ function editModal(){
  return `<div class="modalBack" id="modalBack"><div class="modal">
   <h3>Ganti Icon & Nama Akun</h3><div class="muted">Nama ini hanya label slot di aplikasi, tidak mengubah nama akun AI aslinya.</div>
   <div class="editPreview"><span class="ava" style="background:${state.editColor}">${state.editCustom?`<img src="${state.editCustom}" alt="">`:(state.editAvatar!==null?`<img src="${AVATARS[state.editAvatar]}" alt="">`:esc(state.editIcon))}</span><div><b>${esc(state.editName||a.name)}</b><div class="muted">${esc(a.role)}</div></div></div>
+  <label>Nama akun</label><input type="text" id="editName" value="${esc(state.editName)}" maxlength="32" placeholder="Contoh: Pekerja 1">
+  <label>${tr('Role / pekerjaan akun','Account role / job')}</label><input type="text" id="editRole" value="${esc(state.editRole||a.role||'')}" maxlength="60" placeholder="Pekerja AI 1"><div class="muted" style="margin-top:7px">${tr('Role terisi otomatis saat akun ditambah dan bisa kamu ubah di sini.','The role is filled automatically when the account is added and can be changed here.')}</div><label>${tr('Alamat login (custom)','Login address (custom)')}</label><input type="text" id="editLoginUrl" value="${esc(state.editLoginUrl)}" placeholder="https://muse.ai"><div class="muted" style="margin-top:7px">${tr('Bawaan: https://muse.ai — bisa diganti alamat lain untuk slot akun ini.','Default: https://muse.ai — can be changed for this account slot.')}</div>
   <label>${tr('AVATAR','AVATAR')} ${esc((state.editName||a.name).toUpperCase())}</label>
   <div class="muted">${state.editCustom||state.editAvatar!==null?tr('Slot ini memakai custom avatar. Avatar otomatis akun tidak akan menimpanya.','This slot uses a custom avatar. The automatic account avatar will not overwrite it.'):tr('Pilih avatar karakter 3D untuk slot akun ini.','Choose a 3D character avatar for this account slot.')}</div>
   <div class="avatarGrid">${AVATARS.map((src,i)=>`<button class="avatarPick ${state.editAvatar===i&&!state.editCustom?'sel':''}" data-avatar="${i}"><img src="${src}" alt="Avatar ${i+1}"></button>`).join('')}</div>
   <input type="file" id="avatarFile" accept="image/*" style="display:none">
   <button class="galleryBtn" id="galleryBtn">${tr('Ganti dari Galeri','Change from Gallery')}</button>
   <button class="sheetBtn" id="deleteAvatar">🗑 ${tr('Hapus Custom Avatar','Delete Custom Avatar')}</button>
-<label>Nama akun</label><input type="text" id="editName" value="${esc(state.editName)}" maxlength="32" placeholder="Contoh: Pekerja 1">
-  <label>${tr('Role / pekerjaan akun','Account role / job')}</label><input type="text" id="editRole" value="${esc(state.editRole||a.role||'')}" maxlength="60" placeholder="Pekerja AI 1"><div class="muted" style="margin-top:7px">${tr('Role terisi otomatis saat akun ditambah dan bisa kamu ubah di sini.','The role is filled automatically when the account is added and can be changed here.')}</div><label>${tr('Alamat login (custom)','Login address (custom)')}</label><input type="text" id="editLoginUrl" value="${esc(state.editLoginUrl)}" placeholder="https://muse.ai"><div class="muted" style="margin-top:7px">${tr('Bawaan: https://muse.ai — bisa diganti alamat lain untuk slot akun ini.','Default: https://muse.ai — can be changed for this account slot.')}</div>
   <div class="chips">${[['muse.ai','https://muse.ai'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai']].map(p=>`<button class="chip" data-login-preset="${p[1]}">${p[0]}</button>`).join('')}</div>
   <label>Pilih icon</label><div class="iconGrid">${icons.map(x=>`<button class="iconPick ${state.editIcon===x?'sel':''}" data-icon="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <label>Warna icon</label><div class="colorGrid">${colors.map(c=>`<button class="colorPick ${state.editColor===c?'sel':''}" data-color="${c}" style="background:${c}" aria-label="Warna ${c}"></button>`).join('')}</div>
@@ -425,6 +425,8 @@ function render(){
  const _same=_key===_lastRenderKey;
  const _near=true;
  const _st=_b0?_b0.scrollTop:0;
+ const _modal0=document.querySelector('.modal');
+ const _mst=_modal0?_modal0.scrollTop:null;
  applyTheme();savePrefs();
  const tabs=[['accounts','👤',tr('Akun','Accounts')],['talk','💬','AI Talk'],['monitor','📈','Monitor'],['sessions','▦',tr('Sesi','Sessions')],['settings','⚙',tr('Pengaturan','Settings')]];
  const activeTab=state.screen==='worker'?'accounts':state.screen;
@@ -445,7 +447,7 @@ function render(){
   <div class="notice">${tr('Klik kartu untuk login/chat akun itu di dalam halaman ini. Klik icon akun atau tombol Edit untuk ganti icon dan rename.','Tap a card to log in/chat with that account inside this page. Tap the account icon or Edit button to change its icon and name.')}</div>${editModal()}`;
   $('goTalk').onclick=()=>{state.screen='talk';render()};
   document.querySelectorAll('[data-acc]').forEach(x=>x.onclick=()=>{state.worker=+x.dataset.acc;const a=state.accounts[state.worker];markOpened(a);state.loginView={url:a.loginUrl||'https://muse.ai',name:a.name};state.screen='worker';render()});
-  document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=e=>{e.stopPropagation();const i=+x.dataset.edit,a=state.accounts[i];state.editing=i;state.editName=a.name;state.editRole=a.role||'';state.editIcon=a.icon||initials(a.name);state.editColor=a.color;state.editAvatar=(typeof a.avatar==='number'?a.avatar:null);state.editCustom=a.customAvatar||null;state.editLoginUrl=a.loginUrl||'https://muse.ai';render()});
+  document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=e=>{e.stopPropagation();const i=+x.dataset.edit,a=state.accounts[i];state.editing=i;state.editName=a.name;state.editRole=a.role||'';state.editIcon=a.icon||initials(a.name);state.editColor=a.color;state.editAvatar=(typeof a.avatar==='number'?a.avatar:null);state.editCustom=a.customAvatar||null;state.editLoginUrl=a.loginUrl||'https://muse.ai';state._focusEdit=true;render()});
   const nameInp=$('editName');
   if(nameInp){nameInp.oninput=()=>{state.editName=nameInp.value;const prev=document.querySelector('.editPreview b');if(prev)prev.textContent=state.editName||'Tanpa nama'};
    document.querySelectorAll('[data-icon]').forEach(x=>x.onclick=()=>{state.editName=nameInp.value;state.editLoginUrl=$('editLoginUrl').value;state.editIcon=x.dataset.icon;render()});
@@ -548,10 +550,11 @@ function render(){
   if(a==='approve'){state.autoApprove=!state.autoApprove;render()}
   if(a==='talk'){state.switcher=false;state.screen='talk';render()}
   if(a==='apikey'){state.apiBank=!state.apiBank;render()}});
- if(!_same){b.scrollTop=0}
- else if(_near){b.scrollTop=_st}
- else{b.scrollTop=_st;
-}
+ if(!_same&&state.editing===null){b.scrollTop=0}
+ else{b.scrollTop=_st}
+ const _restoreScroll=()=>{if(_same||state.editing!==null)b.scrollTop=_st;const _m=document.querySelector('.modal');if(_m&&_mst!==null)_m.scrollTop=_mst};
+ _restoreScroll();requestAnimationFrame(_restoreScroll);
+ if(state._focusEdit){state._focusEdit=false;const _ni=$('editName');if(_ni){_ni.focus({preventScroll:true});_ni.select()}}
  _lastRenderKey=_key;
 }
 const _fs=$('fsBtn');if(_fs)_fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
