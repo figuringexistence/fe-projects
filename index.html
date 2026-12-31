@@ -83,7 +83,7 @@ document.addEventListener("click",async e=>{
   a.textContent="Menyiapkan file…";
   const bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  const url=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));
+  const url=URL.createObjectURL(new Blob([bytes],{type:name.toLowerCase().endsWith(".apk")?"application/vnd.android.package-archive":name.toLowerCase().endsWith(".exe")?"application/x-msdownload":"application/octet-stream"}));
   const t=document.createElement("a");t.href=url;t.download=name;document.body.appendChild(t);t.click();t.remove();
   setTimeout(()=>URL.revokeObjectURL(url),4000);a.textContent=old;
  }catch(err){a.textContent="Gagal, coba lagi";setTimeout(()=>a.textContent=old,2500);}
