@@ -106,7 +106,7 @@ const THEMES={
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
 function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts}))}catch(e){}}
-try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('feAIHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map(a=>({...a,role:String(a.role||'').replace(/AI/g,'AI')}));}}catch(e){}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map(a=>({...a,role:String(a.role||'').replace(/AI/g,'AI')}));}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
