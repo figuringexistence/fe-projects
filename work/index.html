@@ -301,6 +301,20 @@ button,input,textarea,select{max-width:100%;font:inherit}
  .workWrap{margin:-12px -20px -24px;padding:14px 20px 20px}
 }
 @media (min-width:1920px){.body>*{max-width:1440px}.app{grid-template-columns:300px minmax(0,1fr)}}
+
+/* v1.0.13 anti-ghosting + fab clearance */
+.fab{animation:none!important}
+.workNav{position:static!important;box-shadow:none!important}
+.workHead{flex-wrap:wrap;row-gap:6px}
+.workHead>div:first-child{min-width:0;flex:1 1 220px}
+.workTitle,.workOnline{overflow-wrap:anywhere}
+.composerWrap{background:#070b18!important}
+.wrow{padding-right:72px}
+.wrow.wme{padding-right:72px}
+.wbub,.planCard,.ideaCard,.reportCard{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.planCard,.ideaCard,.reportCard{max-width:100%}
+@media(min-width:1024px){.wrow{padding-right:76px}}
+.choiceRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding-right:72px}.choiceBtn{border:1.5px solid var(--accent);background:transparent;color:var(--text);border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer}.choiceBtn.primary{background:var(--accent);color:var(--onAccent)}
 </style></head><body>
 <div class="app">
  <div class="top"><div class="brand">FE HUB</div></div>
@@ -386,7 +400,110 @@ function switcherSheet(){
 }
 
 //IDEA-START
+
+const nowTime=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
+const _gcd=(a,b)=>b?_gcd(b,a%b):Math.abs(a);
+const _frac=(a,b)=>{if(b<0){a=-a;b=-b}const g=_gcd(a,b)||1;a/=g;b/=g;return b===1?String(a):a+'/'+b};
+const _coef=(c,v)=>c===1?v:c===-1?'-'+v:c+v;
+function mathProblems(text){
+ const low=text.toLowerCase();
+ const m=low.match(/(\d+)\s*(soal|pertanyaan)/);let n=m?parseInt(m[1],10):5;n=Math.max(1,Math.min(20,n));
+ const anti=/anti\s*turunan|integral|∫/.test(low), deriv=!anti&&/turunan|diferensial|d\/dx/.test(low);
+ const trig=/trigonometri|sin|cos|tan/.test(low)&&!anti&&!deriv;
+ const alg=/aljabar|persamaan|kuadrat|variabel/.test(low)&&!anti&&!deriv;
+ const out=[];
+ for(let i=0;i<n;i++){
+  const a=2+(i%5), b=3+(i%4), k=2+(i%3), p=2+(i%4);
+  if(anti){
+   const t=i%10;
+   if(t===0){const c=a*(p+1);out.push([`∫ ${c}x^${p} dx`,`${a}x^${p+1} + C`,`∫x^n dx = x^(n+1)/(n+1) + C`])}
+   else if(t===1)out.push([`∫ (${a}x + ${b}) dx`,`${_frac(a,2)}x² + ${b}x + C`,`Integralkan suku demi suku`]);
+   else if(t===2)out.push([`∫ ${a*k} sin(${k}x) dx`,`-${a} cos(${k}x) + C`,`∫sin(kx) dx = -cos(kx)/k + C`]);
+   else if(t===3)out.push([`∫ ${a*k} cos(${k}x) dx`,`${a} sin(${k}x) + C`,`∫cos(kx) dx = sin(kx)/k + C`]);
+   else if(t===4)out.push([`∫ ${a*k}e^(${k}x) dx`,`${a}e^(${k}x) + C`,`∫e^(kx) dx = e^(kx)/k + C`]);
+   else if(t===5)out.push([`∫ ${a}/x dx`,`${a} ln|x| + C`,`∫1/x dx = ln|x| + C`]);
+   else if(t===6)out.push([`∫ ${3*a}√x dx`,`${2*a}x√x + C`,`√x = x^(1/2), lalu aturan pangkat`]);
+   else if(t===7){const c=a*(p+1),d=b*2;out.push([`∫ (${c}x^${p} + ${d}x) dx`,`${a}x^${p+1} + ${b}x² + C`,`Integralkan suku demi suku`])}
+   else if(t===8)out.push([`∫ ${a*k} sec²(${k}x) dx`,`${a} tan(${k}x) + C`,`∫sec²(kx) dx = tan(kx)/k + C`]);
+   else out.push([`∫ ${a}/(x + ${b}) dx`,`${a} ln|x + ${b}| + C`,`Substitusi u = x + ${b}`]);
+  }else if(deriv){
+   const t=i%6;
+   if(t===0)out.push([`d/dx (${a}x^${p})`,`${a*p}x^${p-1}`,`Aturan pangkat: d/dx x^n = nx^(n-1)`]);
+   else if(t===1)out.push([`d/dx (${a}x² + ${b}x + ${k})`,`${2*a}x + ${b}`,`Turunkan suku demi suku, konstanta hilang`]);
+   else if(t===2)out.push([`d/dx (${a} sin(${k}x))`,`${a*k} cos(${k}x)`,`Aturan rantai`]);
+   else if(t===3)out.push([`d/dx (${a} cos(${k}x))`,`-${a*k} sin(${k}x)`,`Aturan rantai`]);
+   else if(t===4)out.push([`d/dx (${a}e^(${k}x))`,`${a*k}e^(${k}x)`,`Aturan rantai`]);
+   else out.push([`d/dx (${a} ln x)`,`${a}/x`,`d/dx ln x = 1/x`]);
+  }else if(trig){
+   const vals=[['sin 30°','1/2'],['cos 60°','1/2'],['tan 45°','1'],['sin 90°','1'],['cos 0°','1'],['sin²x + cos²x','1'],['tan 30°','1/√3'],['cos 90°','0']];
+   const v=vals[i%vals.length];out.push([`Nilai dari ${v[0]} = ...`,v[1],`Sudut istimewa / identitas trigonometri`]);
+  }else if(alg){
+   if(i%2===0){const x=a+b;out.push([`Selesaikan ${a}x + ${b} = ${a*x+b}`,`x = ${x}`,`Kurangi ${b}, lalu bagi ${a}`])}
+   else out.push([`Faktorkan x² + ${a+b}x + ${a*b}`,`(x + ${a})(x + ${b})`,`Cari dua bilangan berjumlah ${a+b} dan berkalian ${a*b}`]);
+  }else{
+   const t=i%4;
+   if(t===0)out.push([`${a*7} + ${b*9} = ...`,String(a*7+b*9),`Penjumlahan`]);
+   else if(t===1)out.push([`${a+6} × ${b+4} = ...`,String((a+6)*(b+4)),`Perkalian`]);
+   else if(t===2)out.push([`Suku berikutnya: ${a}, ${a+b}, ${a+2*b}, ${a+3*b}, ...`,String(a+4*b),`Barisan aritmetika beda ${b}`]);
+   else out.push([`${(a+b)*k} ÷ ${k} = ...`,String(a+b),`Pembagian`]);
+  }
+ }
+ const judul=anti?'Anti turunan (integral tak tentu)':deriv?'Turunan':trig?'Trigonometri':alg?'Aljabar':'Matematika';
+ return `Siap, Bos. Ini ${n} soal ${judul} beserta jawabannya:\n\n`+out.map((q,i)=>`${i+1}. ${q[0]}\n   Jawaban: ${q[1]}\n   Cara singkat: ${q[2]}`).join('\n\n');
+}
+function directResult(text){
+ const low=text.toLowerCase();
+ if(/soal|matematika|anti\s*turunan|integral|turunan|hitung(kan)?\b.*(soal|nilai|hasil)/.test(low)&&/(soal|matematika|turunan|integral|trigonometri|aljabar)/.test(low))return mathProblems(text);
+ if(/buatkan|tuliskan|tulis\b/.test(low)&&/(puisi)/.test(low)){const t=text.replace(/.*puisi( tentang)?/i,'').trim()||'harapan';return `Ini puisinya, Bos:\n\nDi antara ${t}, pagi membuka mata,\nlangkah kecil berani menyapa dunia.\nBukan tentang siapa paling cepat tiba,\nmelainkan siapa tetap berjalan saat lelah terasa.\n\nMaka simpan nyalanya, jangan padamkan,\nsebab mimpi tumbuh dari keberanian.`}
+ if(/buatkan|tuliskan|tulis\b/.test(low)&&/(cerita|dongeng)/.test(low)){const t=text.replace(/.*(cerita|dongeng)( tentang)?/i,'').trim()||'seorang penjelajah muda';return `Ini ceritanya, Bos:\n\nSuatu pagi, ${t} memulai perjalanan dengan bekal sederhana dan rasa penasaran besar. Di tengah jalan ia menemukan masalah yang tidak bisa diselesaikan sendirian, lalu belajar meminta bantuan dan membagi tugas. Berkat keberanian mencoba lagi, masalah itu teratasi — dan ia pulang membawa pelajaran: langkah kecil yang konsisten mengalahkan rencana besar yang hanya dibicarakan.`}
+ if(/buatkan|tuliskan|buat\b/.test(low)&&/(daftar|list)/.test(low)){const t=text.replace(/.*(daftar|list)( tentang)?/i,'').trim()||'hal yang perlu disiapkan';return `Ini daftarnya, Bos — ${t}:\n1. Tentukan tujuan akhirnya\n2. Siapkan bahan/alat yang dibutuhkan\n3. Kerjakan langkah paling mudah dulu\n4. Periksa hasil dan perbaiki yang kurang\n5. Simpan/catatan untuk pengulangan berikutnya\n\nKalau mau daftar yang lebih spesifik, sebutkan topik dan jumlah itemnya.`}
+ if(/terjemahkan|translate/.test(low))return 'Siap, Bos. Tulis kalimat persis yang mau diterjemahkan dan bahasa tujuannya (mis. “terjemahkan ‘selamat pagi’ ke Inggris”), nanti langsung kuterjemahkan di sini.';
+ if(/^(jelaskan|apa itu|apa arti|mengapa|kenapa|bagaimana cara)\b/.test(low)&&!/peran|kalian/.test(low))return `Soal “${text.trim()}”: intinya, pahami dulu definisinya, lalu cara kerjanya, baru contohnya. Kalau kamu sebutkan topiknya lebih spesifik (mis. “jelaskan anti turunan”), kujelaskan langsung dengan contoh dan langkahnya di sini — tanpa laporan proyek.`;
+ return null;
+}
+
 const IDEA_CATS=[
+ {k:/catur|chess/,label:'game catur',target:'pemain catur pemula sampai menengah yang mau main cepat di HP, sendiri lawan AI atau berdua',
+  aria:t=>`Untuk ${t}, nuansanya papan elegan dengan bidak jelas terbaca: raja, ratu, benteng, gajah, kuda, pion langsung dikenali, plus sorotan langkah legal dan tanda skak.`,
+  orion:t=>`Inti ${t}: papan 8x8, aturan gerak semua bidak, rokade, en passant, promosi pion, deteksi skak dan skakmat/remis. Lawan AI bertingkat (mudah/sedang/sulit) memakai pencarian langkah minimax dengan penilaian material dan posisi.`,
+  lyra:t=>`Tampilan ${t}: papan 8x8 besar, ketuk bidak untuk melihat titik langkah legal, bidak tertangkap di sisi papan, tombol undo dan riwayat langkah mudah dijangkau.`,
+  atlas:t=>`Ukur pertandingan selesai, level AI yang paling sering dipilih, dan pemakaian undo; pemain yang kalah terus di level mudah akan cepat berhenti.`,
+  arah:t=>`Game catur lengkap untuk ${t}: papan 8x8, aturan resmi, lawan AI 3 tingkat kesulitan, mode 2 pemain satu HP, riwayat langkah + undo.`,
+  risiko:'Aturan khusus (rokade, en passant, promosi, remis) gampang terlewat; AI terlalu kuat/lemah membuat bosan. Uji dengan posisi catur nyata.',
+  ukur:'Pertandingan selesai, level AI terpilih, pemain kembali main keesokan harinya.'},
+ {k:/puzzle blok|blok puzzle|block puzzle|tetris/,label:'puzzle blok',target:'pemain kasual puzzle santai 3-5 menit',
+  aria:t=>`Tema ${t} menenangkan, blok terasa memuaskan saat baris/kolom meledak.`,
+  orion:t=>`Inti ${t}: papan grid, seret 3 blok acak yang adil, ledakkan baris/kolom penuh, skor dan kombo.`,
+  lyra:t=>`Blok besar mudah diseret, bayangan posisi jelas, animasi ledakan singkat.`,
+  atlas:t=>`Ukur skor rata-rata dan lama sesi; blok acak yang terasa curang membunuh retensi.`,
+  arah:t=>`Puzzle blok untuk ${t}: papan grid, 3 blok seret, ledakan baris/kolom, skor terbaik.`,
+  risiko:'Blok acak terasa tidak adil; pembangkit blok harus memberi peluang wajar.',
+  ukur:'Pemain mengulang untuk memecahkan skor terbaik.'},
+ {k:/rpg|role playing/,label:'game RPG',target:'pemain yang suka naik level dan item',
+  aria:t=>`Dunia dan karakter ${t} berciri khas sejak layar pertama.`,
+  orion:t=>`Inti ${t}: gerak, serangan, musuh, HP, naik level, item, peta area bertahap.`,
+  lyra:t=>`Joystick dan tombol serangan nyaman, bar HP/EXP terbaca.`,
+  atlas:t=>`Ukur level tercapai dan titik berhenti; kurva level jangan curam.`,
+  arah:t=>`RPG aksi ringan untuk ${t}: bertarung, naik level, item, area baru.`,
+  risiko:'Konten melebar sebelum loop bertarung seru.',
+  ukur:'Pemain naik level dan kembali melanjutkan progres.'},
+ {k:/balap|racing/,label:'game balap',target:'pemain suka kecepatan dan rekor waktu',
+  aria:t=>`Sensasi kecepatan ${t} terasa dari lintasan dan suara.`,
+  orion:t=>`Inti ${t}: kendaraan, lintasan, tabrakan, waktu putaran, lawan, rekor.`,
+  lyra:t=>`Kontrol responsif, speedometer jelas.`,
+  atlas:t=>`Ukur waktu putaran dan lintasan terlaris.`,
+  arah:t=>`Game balap untuk ${t}: lintasan, rekor waktu, upgrade kendaraan.`,
+  risiko:'Kontrol kaku membuat menyerah; uji di HP asli.',
+  ukur:'Pemain mengulang lintasan memperbaiki waktu.'},
+ {k:/platformer|lompat/,label:'game platformer',target:'pemain tantangan lompat level pendek',
+  aria:t=>`Karakter ${t} berciri, tiap level ada kejutan.`,
+  orion:t=>`Inti ${t}: lari, lompat fisika enak, musuh, koin, level bertahap.`,
+  lyra:t=>`Tombol kiri/kanan/lompat besar.`,
+  atlas:t=>`Ukur level paling sering gagal.`,
+  arah:t=>`Platformer untuk ${t}: lompat responsif, koin, rintangan bertahap.`,
+  risiko:'Fisika lompat tidak enak terasa sejak awal.',
+  ukur:'Pemain menyelesaikan level dan mencoba lagi.'},
+
  {k:/minum|sehat|olahraga|tidur|diet|stres|mata|peregangan/,label:'kesehatan & kebiasaan harian',target:'pekerja remote dan mahasiswa yang sering lupa merawat diri saat fokus',
   aria:t=>`Beri persona “teman santai” untuk ${t}: pengingatnya terasa menyemangati, bukan memerintah, dengan nama dan bahasa yang hangat.`,
   orion:t=>`Bangun ${t} offline-first: jadwal dan riwayat tersimpan di perangkat, tanpa login, ringan di baterai; sinkronisasi jadi opsi belakangan.`,
@@ -549,19 +666,19 @@ function render(){
   let inner='';
   if(state.workTab==='chat'){
    let label,disabled=false,status;
-   if(state.busy){label=tr('Tim menyusun gagasan…','Team is preparing ideas…');disabled=true;status=tr('Menyusun gagasan','Preparing ideas')}
+   if(state.busy){label=tr('Tim sedang bekerja…','Team is preparing ideas…');disabled=true;status=tr('Sedang bekerja','Preparing ideas')}
    else if(state.execStatus==='running'){label=tr('Guga sedang mengeksekusi…','Guga is executing…');disabled=true;status=tr('Eksekusi berjalan','Executing')}
    else if(state.execStatus==='done'){label=tr('✓ Eksekusi Final Selesai oleh Guga','✓ Final Execution Done by Guga');disabled=true;status=tr('Selesai','Done')}
    else if(state.decisionReady){label=tr('✓ OK, Eksekusi Final oleh Guga','✓ OK, Final Execution by Guga');status=tr('Laporan rincian siap — menunggu OK kamu','Detailed report ready — waiting for your OK')}
    else{label=tr('Eksekusi Final oleh Guga','Final Execution by Guga');disabled=true;status=tr('Beri 1 ide ke @Semua dulu','Give 1 idea to @All first')}
    const STEPS=['Guga menerima keputusan final tim','Menyusun rencana eksekusi','Membuat preview untuk dicek Yudi','Menyiapkan versi final setelah preview oke'];
    inner=`   <div class="teamReady">👥 <b>Tim 5 AI siap.</b> Beri <b>1 ide</b> — tim memberi <b>gagasan arah</b>, lalu Nova menyusun <b>Laporan Rincian</b> untuk kamu setujui. Mention satu nama untuk bertanya ke pekerja itu saja.</div>
-   <div class="day">${tr('Hari ini, 31 Des','Today, Dec 31')}</div>
-   ${state.workMsgs.map(m=>{if(m.me)return `<div class="wrow wme"><div class="wbub">${esc(m.text)}<div style="text-align:right;font-size:11px;opacity:.85">${m.time||''} ✓✓</div></div></div>`;const p=memberOf(m.who);if(m.idea)return ideaHTML(m);if(m.report)return reportHTML(m);return `<div class="wrow"><div class="wava" style="background:${p.color}">${ini(m.who)}</div><div class="wbub ${m.final?'finalBub':''}" style="background:${p.color}22"><div class="who">${esc(m.who)}<span class="wrole">${esc(p.role)}</span><span class="wtime">${m.time||''}</span></div>${m.final?'<span class="execTag">EKSEKUSI FINAL • AKUN INI</span><br>':''}${esc(m.text)}</div></div>`}).join('')}
-   ${state.busy?'<div class="typing" id="typing">Tim menyusun gagasan…</div>':''}
+   <div class="day">${'Hari ini, '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</div>
+   ${state.workMsgs.map(m=>{if(m.me)return `<div class="wrow wme"><div class="wbub">${esc(m.text)}<div style="text-align:right;font-size:11px;opacity:.85">${m.time||''} ✓✓</div></div></div>`;const p=memberOf(m.who);if(m.idea)return ideaHTML(m);if(m.report)return reportHTML(m);return `<div class="wrow"><div class="wava" style="background:${p.color}">${ini(m.who)}</div><div class="wbub ${m.final?'finalBub':''}" style="background:${p.color}22"><div class="who">${esc(m.who)}<span class="wrole">${esc(p.role)}</span><span class="wtime">${m.time||''}</span></div>${m.final?'<span class="execTag">EKSEKUSI FINAL • AKUN INI</span><br>':''}${esc(m.text).replace(/\n/g,'<br>')}</div></div>`}).join('')}
+   ${state.busy?'<div class="typing" id="typing">Tim sedang bekerja…</div>':''}
    <div class="actionBar"><div class="actionTop"><span><b>${tr('Laporan Rincian Tim AI','AI Team Detailed Report')}</b></span><span>${status}</span></div><button class="execBtn" id="execBtn" ${disabled?'disabled':''}>${label}</button>${state.decisionReady&&state.execStatus==='ready'?'<button class="sheetBtn" id="reviseBtn">✏️ Belum OK — revisi ide</button>':''}
    ${state.execStatus!=='ready'||state.execStep>0?`<div class="steps">${STEPS.map((x,i)=>`<div class="step ${i<state.execStep?'done':i===state.execStep&&state.execStatus==='running'?'':'wait'}"><span class="ic">${i<state.execStep?'✓':i+1}</span><span>${x}</span></div>`).join('')}</div>`:''}</div>
-   <div class="composerWrap"><div class="mchips">${['Semua',...state.team.map(m=>m.name)].map(n=>`<button class="mchip ${state.mention===n?'on':''}" data-mention="${esc(n)}">@${esc(n)}</button>`).join('')}</div><div class="composer"><input type="text" id="workInput" placeholder="${tr('Beri 1 ide untuk tim…','Give the team 1 idea…')}"><button class="send" id="workSend" aria-label="Kirim">➤</button></div></div>`;
+   ${state.decisionReady&&state.execStatus==='ready'&&!state.busy?'<div class="choiceRow"><button class="choiceBtn" data-choice="preview">👀 Preview dulu</button><button class="choiceBtn primary" data-choice="jadi">✓ Terima jadi aja</button><button class="choiceBtn" data-choice="revisi">✏️ Revisi dulu</button></div>':''}<div class="composerWrap"><div class="mchips">${['Semua',...state.team.map(m=>m.name)].map(n=>`<button class="mchip ${state.mention===n?'on':''}" data-mention="${esc(n)}">@${esc(n)}</button>`).join('')}</div><div class="composer"><input type="text" id="workInput" placeholder="${tr('Beri 1 ide untuk tim…','Give the team 1 idea…')}"><button class="send" id="workSend" aria-label="Kirim">➤</button></div></div>`;
   }
   if(state.workTab==='team'){
    inner=`<h3>${tr('Anggota AI','AI Members')} <span class="wrole">${state.team.length}</span></h3><div class="muted">${tr('Post ke @Semua dan semua yang aktif ikut berdiskusi. Tekan ✎ Edit Role untuk mengatur nama, jabatan, keahlian, dan instruksi kerja tiap pekerja. Laporan final dieksekusi Guga setelah kamu OK.','Post to @All and every active AI joins the discussion. Guga executes the final decision.')}</div>`+
@@ -600,21 +717,24 @@ function render(){
   const teamBack=$('teamBack');if(teamBack)teamBack.onclick=e=>{if(e.target.id==='teamBack'){state.editTeam=null;render()}};
   const resetTeam=$('resetTeam');if(resetTeam)resetTeam.onclick=()=>{state.team=[{name:'Aria',role:'Creative Director',desc:'Ahli konsep, nama, storytelling, dan brand',color:'#8b5cf6',on:true},{name:'Orion',role:'Tech Architect',desc:'Ahli arsitektur sistem, coding, performa, dan keamanan',color:'#0ea5e9',on:true},{name:'Lyra',role:'UI/UX Designer',desc:'Ahli UI/UX, alur pengguna, dan desain antarmuka',color:'#ec4899',on:true},{name:'Atlas',role:'Data Analyst',desc:'Ahli data, metrik, retensi, dan peluang pasar',color:'#f59e0b',on:true},{name:'Nova',role:'Project Lead',desc:'Pemimpin proyek: prioritas, keputusan, dan laporan final',color:'#22c55e',on:true}];state.editTeam=null;state.notice='Role tim dikembalikan ke bawaan.';render()};
   const addT=$('addTeam');if(addT)addT.onclick=()=>{const n=state.team.length+1;state.team.push({name:'Agen '+n,role:'AI Specialist',desc:'Agen tambahan di AI Workspace',color:'#06b6d4',on:true});render()};
-const runExec=async()=>{if(state.execStatus!=='ready')return;state.execStatus='running';state.execStep=0;state.workMsgs.push({who:'Guga',final:true,text:'Siap, keputusan final tim kuterima. Aku, Guga dari akun ini, langsung mengeksekusi sekarang — kamu tidak perlu menekan apa-apa lagi.',time:'09.35'});render();for(let i=0;i<4;i++){await wait(800);state.execStep=i+1;render()}state.execStatus='done';if(typeof logHistory==='function')logHistory('Eksekusi Final','Keputusan tim dieksekusi Guga');state.workMsgs.push({who:'Guga',final:true,text:'Eksekusi final selesai disiapkan: rencana tersusun dan preview siap kamu cek. Kalau ada yang mau diubah, cukup beri 1 perintah lagi, tim akan berpikir ulang sendiri.',time:'09.36'});render()};
+const runExec=async()=>{if(state.execStatus!=='ready')return;state.execStatus='running';state.execStep=0;state.workMsgs.push({who:'Guga',final:true,text:'Siap, keputusan final tim kuterima. Aku, Guga dari akun ini, langsung mengeksekusi sekarang — kamu tidak perlu menekan apa-apa lagi.',time:nowTime()});render();for(let i=0;i<4;i++){await wait(800);state.execStep=i+1;render()}state.execStatus='done';if(typeof logHistory==='function')logHistory('Eksekusi Final','Keputusan tim dieksekusi Guga');state.workMsgs.push({who:'Guga',final:true,text:'Eksekusi final selesai disiapkan: rencana tersusun dan preview siap kamu cek. Kalau ada yang mau diubah, cukup beri 1 perintah lagi, tim akan berpikir ulang sendiri.',time:nowTime()});render()};
   const execBtn=$('execBtn');if(execBtn)execBtn.onclick=()=>{if(state.decisionReady)runExec()};
   const reviseBtn=$('reviseBtn');if(reviseBtn)reviseBtn.onclick=()=>{const inp=$('workInput');if(inp){inp.value='Revisi: ';inp.focus()}};
+    document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=async()=>{const c=b.dataset.choice;const label=c==='preview'?'Preview dulu':c==='jadi'?'Terima jadi aja':'Revisi dulu';state.workMsgs.push({who:'Yudi',me:true,text:label,time:nowTime()});if(c==='jadi'){render();runExec();return}if(c==='revisi'){render();const inp=$('workInput');if(inp){inp.value='Revisi: ';inp.focus()}return}state.busy=true;render();await wait(600);state.busy=false;state.workMsgs.push({who:'Nova',text:'Siap, ini preview arahnya, Bos: '+(((state.workMsgs.filter(m=>m.idea||m.report).slice(-1)[0]||{}).data||{}).topic||'rencana tim')+' akan dibuat sesuai Laporan Rincian di atas. Cek dulu — kalau cocok tekan “Terima jadi aja”, kalau ada yang kurang tekan “Revisi dulu” dan tulis ubahannya.',time:nowTime()});render()});
   const sendBtn=$('workSend');
   if(sendBtn){const doSend=async()=>{const inp=$('workInput'),text=inp.value.trim();if(!text||state.busy)return;
    state.busy=true;state.decisionReady=false;state.execStatus='ready';state.execStep=0;state._forceBottom=true;
-   state.workMsgs.push({who:'Yudi',me:true,text:(state.mention==='Semua'?'@Semua ':'@'+state.mention+' ')+text,time:'09.35'});render();
+   state.workMsgs.push({who:'Yudi',me:true,text:(state.mention==='Semua'?'@Semua ':'@'+state.mention+' ')+text,time:nowTime()});render();
    await wait(900);
-   if(state.mention!=='Semua'){const m=state.team.find(x=>x.name===state.mention);
-    state.workMsgs.push({who:m.name,text:singleAnswer(m,text),time:'09.35'});}
+   const _dr=directResult(text);
+   if(_dr){state.workMsgs.push({who:'Nova',text:_dr,time:nowTime()});}
+   else if(state.mention!=='Semua'){const m=state.team.find(x=>x.name===state.mention);
+    state.workMsgs.push({who:m.name,text:singleAnswer(m,text),time:nowTime()});}
    else{const kind=classifyCommand(text);
-    if(kind!=='ide'){state.workMsgs.push({who:'Nova',text:directAnswer(kind,text),time:'09.35'});}
-    else{const data=analyzeIdea(text);
-     state.workMsgs.push({who:'Nova',idea:true,data,time:'09.35'});
-     state.workMsgs.push({who:'Nova',report:true,data,time:'09.35'});
+    if(kind!=='ide'){state.workMsgs.push({who:'Nova',text:directAnswer(kind,text),time:nowTime()});}
+    else{const data=analyzeIdea(text);state.workMsgs.push({who:'Nova',text:'Siap, kubuatkan '+data.topic+', Bos. Ini gagasan arah tim dan laporan rinciannya — habis ini kamu bisa pilih preview dulu atau terima jadi aja.',time:nowTime()});
+     state.workMsgs.push({who:'Nova',idea:true,data,time:nowTime()});
+     state.workMsgs.push({who:'Nova',report:true,data,time:nowTime()});
      state.decisionReady=true;}}
    state.busy=false;render()};
    sendBtn.onclick=doSend;$('workInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSend()});}
