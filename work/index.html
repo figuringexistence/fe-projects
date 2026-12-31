@@ -228,7 +228,7 @@ button,input,textarea,select{max-width:100%;font:inherit}
 }
 </style></head><body>
 <div class="app">
- <div class="top"><div class="brand">FE HUB</div><span style="display:flex;gap:8px"><a class="fsBtn" href="1.html" style="text-decoration:none">✨ Versi Baru</a><button class="fsBtn" id="fsBtn">Fullscreen</button></span></div>
+ <div class="top"><div class="brand">FE HUB</div></div>
  <div class="body" id="body"></div>
  <div class="nav" id="nav"></div>
 </div>
@@ -244,6 +244,7 @@ let state={editing:null,editName:'',editRole:'',editIcon:'',editColor:'',editAva
   {name:'Nova',role:'Project Lead',desc:'Merapikan timeline, prioritas fitur, dan keputusan',color:'#f97316',on:true}],
  workMsgs:[]};
 
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const THEMES={
  'Dark Lime':{bg:'#060a05',surface:'#10160c',surface2:'#16200f',border:'#26331d',border2:'#33451f',text:'#f2f7e9',muted:'#aebfa0',accent:'#a3e635',onAccent:'#162006',summary1:'#1c2b10'},
  'Midnight Blue':{bg:'#040914',surface:'#0a1424',surface2:'#0e1d33',border:'#1c3352',border2:'#274a73',text:'#eaf4ff',muted:'#9db8d6',accent:'#38bdf8',onAccent:'#04121f',summary1:'#0c2745'},
@@ -255,7 +256,7 @@ const avaInner=a=>a.customAvatar?`<img src="${a.customAvatar}" alt="">`:(typeof 
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
 function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts}))}catch(e){}}
-try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length&&!(saved.accounts.length===5&&saved.accounts[0].name==='Figuring existence'&&!saved.accounts.some(a=>a.loggedIn)))state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));}}catch(e){}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length&&saved.accounts.some(a=>a.loggedIn))state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -422,7 +423,7 @@ const replyFor=(m,topic,prev,round)=>{const t=topic.length>80?topic.slice(0,80)+
   const execBtn=$('execBtn');if(execBtn)execBtn.onclick=()=>{if(state.decisionReady)runExec()};
   const reviseBtn=$('reviseBtn');if(reviseBtn)reviseBtn.onclick=()=>{const inp=$('workInput');if(inp){inp.value='Revisi: ';inp.focus()}};
   const stopBtn=$('stopTeam');if(stopBtn)stopBtn.onclick=()=>{state.stopTeam=true};
-  const sendBtn=$('sendBtn');
+  const sendBtn=$('workSend');
   if(sendBtn){const doSend=async()=>{const inp=$('workInput'),text=inp.value.trim();if(!text||state.busy)return;state.busy=true;state.stopTeam=false;state.decisionReady=false;state.execStatus='ready';state.execStep=0;state.workMsgs.push({who:'Yudi',me:true,text:(state.mention==='Semua'?'@Semua ':'@'+state.mention+' ')+text,time:'09.35'});render();const targets=state.mention==='Semua'?state.team.filter(m=>m.on):state.team.filter(m=>m.name===state.mention);const rounds=state.mention==='Semua'?3:1;let prev='';for(let round=1;round<=rounds&&!state.stopTeam;round++){for(const m of targets){if(state.stopTeam)break;const ty=$('typing');if(ty)ty.innerHTML=`<b style="color:${m.color}">${esc(m.name)}</b> berpikir • Putaran ${round}/${rounds} •••`;await wait(700);if(state.stopTeam)break;state.workMsgs.push({who:m.name,text:replyFor(m,text,prev,round),time:'09.35'});prev=m.name;render()}}state.busy=false;state.decisionReady=!state.stopTeam&&state.mention==='Semua'&&targets.length>0;if(state.decisionReady){state.workMsgs.push({who:'Nova',report:true,topic:text,time:'09.35'});if(typeof logHistory==='function')logHistory('Laporan Final',text)}render()};sendBtn.onclick=doSend;$('workInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSend()});}
  }
  if(state.screen==='broadcast'){
