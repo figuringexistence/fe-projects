@@ -133,6 +133,9 @@ body{background:radial-gradient(600px 300px at 15% -5%,color-mix(in srgb,var(--a
 .sheetBtn{width:100%;border:1px solid var(--border2);border-radius:999px;padding:15px;background:transparent;color:var(--text);font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
 .nav button{position:relative}.nav .navIco{display:block;font-size:19px;line-height:1;margin-bottom:3px}
 .nav .badge{position:absolute;top:2px;right:calc(50% - 24px);background:var(--accent);color:var(--onAccent);border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:900;display:grid;place-items:center}
+
+.loginBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:17px;padding:16px;margin:12px 0 2px;background:linear-gradient(135deg,var(--accent),#22c55e);color:var(--onAccent);font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.loginNote{color:#9fb0d8;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}
 </style></head><body>
 <div class="app">
  <div class="top"><div class="brand">FE HUB</div><span style="display:flex;gap:8px"><a class="fsBtn" href="index.html" style="text-decoration:none">Versi Lama</a><button class="fsBtn" id="fsBtn">Fullscreen</button></span></div>
@@ -210,6 +213,7 @@ function switcherSheet(){
     <div><b>${esc(cur.name)}</b><small>${tr('Sisa Token Mingguan','Weekly Tokens Left')} : ${left(cur)}</small></div>
     <button class="switchClose" id="switchClose" aria-label="Tutup">×</button></div>
    <div class="switchAccounts">${state.accounts.map((a,i)=>`<button class="switchAcc ${(state.worker??0)===i?'on':''}" data-switch="${i}"><span class="ava" style="background:${a.color}">${avaInner(a)}</span><b>${esc(a.name)}</b><small>${left(a)}</small></button>`).join('')}</div>
+   <a class="loginBtn" href="https://muse.ai" target="_blank" rel="noopener">🌐 ${tr('Login muse.ai akun ini','Log in to muse.ai with this account')}</a>
    <div class="aksiLabel">${tr('AKSI','ACTIONS')}</div>
    <div class="aksiGrid">${acts.map(x=>`<button class="aksiBtn" data-aksi="${x[0]}"><span>${x[1]}</span>${x[2]}${x[3]?`<br><span class="pro" style="display:inline;font-size:12px;margin:0">${x[3]}</span>`:''}${x[0]==='approve'&&state.autoApprove?'<br><span class="pro" style="display:inline;font-size:12px;margin:0;color:#2ee59d">● '+tr('Aktif','On')+'</span>':''}</button>`).join('')}</div>
    ${state.apiBank?`<div class="apiBox"><b>Bank API Key</b><br>${tr('Tempat menyimpan API key tiap akun secara aman di perangkat. Di versi aplikasi, key disimpan terenkripsi dan tidak ditampilkan utuh.','A secure place to store each account API key on this device. In the app version, keys are stored encrypted and never shown in full.')}<br><br>${state.accounts.map(a=>esc(a.name)+' — ••••••••').join('<br>')}</div>`:''}
@@ -228,7 +232,7 @@ function render(){
  document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{state.screen=b.dataset.screen;state.notice='';render()});
  const b=$('body');
  if(state.screen==='accounts'){
-  b.innerHTML=`<div class="summary"><div class="ring"><div><strong>${state.accounts.length}/10</strong><small>${tr('akun','accounts')}</small></div></div><div><div class="sumTitle">AI</div><div class="lime">${state.accounts.length} ${tr('akun siap dipakai','accounts ready')}</div><div class="muted">${tr('Sesi tiap akun AI terpisah dan tersimpan di slotnya sendiri.','Each AI account session is separate and stored in its own slot.')}</div></div></div>
+  b.innerHTML=`<div class="summary"><div class="ring"><div><strong>${state.accounts.length}/10</strong><small>${tr('akun','accounts')}</small></div></div><div><div class="sumTitle">AI</div><div class="lime">${state.accounts.length} ${tr('akun siap dipakai','accounts ready')}</div><div class="muted">${tr('Login tiap akun lewat muse.ai, sesi tiap slot terpisah dan tersimpan sendiri.','Each account logs in via muse.ai, with a separate saved session per slot.')}</div></div></div>
   <div class="heroStats"><div class="heroStat"><b>${state.accounts.length}</b><span>${tr('Akun AI','AI Accounts')}</span></div><div class="heroStat"><b>5</b><span>${tr('AI Tim Aktif','Active Team AIs')}</span></div><div class="heroStat"><b>1</b><span>${tr('Eksekutor Final','Final Executor')}</span></div></div>
   <div class="two"><button class="bigBtn" id="goBroadcast">▶ Broadcast</button><button class="bigBtn" id="goTalk">AI Talk</button></div>
   <div class="quickRow"><button class="quick" id="qCmd"><span>⚡</span>${tr('Perintah Cepat','Quick Command')}</button><button class="quick" id="qTeam"><span>◉</span>${tr('Tim AI','AI Team')}</button><button class="quick" id="qAct"><span>≡</span>${tr('Aktivitas','Activity')}</button></div>
@@ -312,6 +316,8 @@ function render(){
   b.innerHTML=`<div class="workWrap">
    <button class="back" id="back">‹ ${tr('Kembali ke Daftar Akun','Back to Accounts')}</button>
    <div class="workHead"><div><div class="workTitle">${tr('Tim 5 AI — Proyek Baru','Team of 5 AI — New Project')}</div><div class="workOnline"><b>● ${active.length} AI online</b> · ${tr('Kolaborasi Aktif','Active Collaboration')} · ${tr('Akun','Account')} ${esc(a.name)}</div></div><div class="stack">${state.team.map(m=>`<span style="background:${m.color};opacity:${m.on?1:.35}">${ini(m.name)}</span>`).join('')}</div></div>
+   <a class="loginBtn" href="https://muse.ai" target="_blank" rel="noopener">🌐 ${tr('Login / Buka muse.ai','Log in / Open muse.ai')} — ${esc(a.name)}</a>
+   <div class="loginNote">${tr('Di aplikasi Android, muse.ai dibuka di dalam slot akun ini dengan sesi login terpisah dari akun lain.','In the Android app, muse.ai opens inside this account slot with a login session separate from other accounts.')}</div>
    <div class="workNav">${[['chat','Chat'],['team','AI Team'],['activity',tr('Aktivitas','Activity')],['settings',tr('Setelan','Settings')]].map(t=>`<button data-worktab="${t[0]}" class="${state.workTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
    ${inner}
    /div>`;
@@ -361,7 +367,7 @@ function render(){
  }
  if(state.screen==='sessions'){
   b.innerHTML=`<div class="pageTitle">${tr('SESI','SESSIONS')}</div><div class="pageSub">${tr('TAB AKTIF DAN COOKIE LOGIN','ACTIVE TABS AND LOGIN COOKIES')}</div>
-  <div class="card"><b>Sesi & Memori</b> <span class="active">● LIVE</span><div class="muted">Kelola tab aktif di RAM & cookie login tiap slot.</div></div>
+  <div class="card"><b>Sesi & Memori</b> <span class="active">● LIVE</span><div class="muted">Kelola tab aktif di RAM & cookie login muse.ai tiap slot akun.</div></div>
   <div class="card"><b>Tab Aktif di RAM</b><div class="muted">1 WebView terbuka. Menutup tab melepaskan memori tanpa menghapus cookie login akun.</div><button class="ghost" id="freeRam">Bebaskan</button>${state.notice?`<div class="notice">${esc(state.notice)}</div>`:''}</div>
   <div class="secHead"><h3>Cookie Login Tersimpan</h3><span>${state.accounts.length} profil</span></div>
   ${state.accounts.map(a=>`<div class="checkRow"><span class="lock">●</span><div class="grow"><b>${esc(a.name)}</b><div class="muted">${esc(a.opened)}</div></div></div>`).join('')}`;
