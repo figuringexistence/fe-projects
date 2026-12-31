@@ -306,7 +306,28 @@ function render(){
  }
 
  b.insertAdjacentHTML('beforeend',`<button class="fab" id="fabSwitch" aria-label="${tr('Ganti akun','Switch account')}">⇄</button>`+switcherSheet());
- const fab=$('fabSwitch');if(fab)fab.onclick=()=>{state.switcher=true;render()};
+ const fab=$('fabSwitch');
+ if(fab){
+  fab.style.touchAction='none';fab.style.cursor='grab';
+  try{const pos=JSON.parse(localStorage.getItem('feHubFabPos')||'null');
+   if(pos&&typeof pos.x==='number'){fab.style.left=Math.min(Math.max(8,pos.x),innerWidth-66)+'px';fab.style.top=Math.min(Math.max(8,pos.y),innerHeight-66)+'px';fab.style.right='auto';fab.style.bottom='auto'}}catch(e){}
+  let drag=null;
+  fab.addEventListener('pointerdown',e=>{const r=fab.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,moved:false};fab.setPointerCapture(e.pointerId);fab.style.cursor='grabbing'});
+  fab.addEventListener('pointermove',e=>{if(!drag)return;
+   if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>8)drag.moved=true;
+   if(!drag.moved)return;
+   const x=Math.min(Math.max(8,e.clientX-drag.dx),innerWidth-66);
+   const y=Math.min(Math.max(8,e.clientY-drag.dy),innerHeight-66);
+   fab.style.left=x+'px';fab.style.top=y+'px';fab.style.right='auto';fab.style.bottom='auto'});
+  fab.addEventListener('pointerup',e=>{if(!drag)return;const wasMoved=drag.moved;drag=null;fab.style.cursor='grab';
+   if(wasMoved){const r=fab.getBoundingClientRect();
+    const snapX=(r.left+r.width/2<innerWidth/2)?8:innerWidth-r.width-8;
+    fab.style.transition='left .22s ease';fab.style.left=snapX+'px';
+    setTimeout(()=>{fab.style.transition=''},240);
+    try{localStorage.setItem('feHubFabPos',JSON.stringify({x:snapX,y:r.top}))}catch(err){}
+    fab.dataset.dragged='1';setTimeout(()=>delete fab.dataset.dragged,80)}});
+  fab.onclick=()=>{if(fab.dataset.dragged)return;state.switcher=true;render()};
+ }
  const closeSwitch=()=>{state.switcher=false;state.apiBank=false;render()};
  if($('switchClose'))$('switchClose').onclick=closeSwitch;
  if($('switchSkip'))$('switchSkip').onclick=closeSwitch;
