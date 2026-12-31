@@ -89,10 +89,10 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <!-- QUOTES -->
   <section class="view active" id="view-quotes">
     <div class="card">
-      <div class="row between wrap"><div><div class="bold" style="font-size:17px">Quotes</div><div class="muted">Harga publik Binance untuk pratinjau chart &amp; AI. Harga eksekusi asli nanti dari Exness lewat bridge MT5.</div></div>
+      <div class="row between wrap"><div><div class="bold" style="font-size:17px">Quotes</div><div class="muted">Pair akun <b>Exness Standard Cent</b> (akhiran c, mata uang USC). Harga, chart, dan candle AI dikirim EA bridge dari MT5 kamu — bukan dari bursa lain.</div></div>
       <button class="btn ghost" id="refreshQuotes">↻ Refresh</button></div>
       <div style="height:10px"></div>
-      <input type="text" id="quoteSearch" placeholder="Cari pair… contoh ETH, XAU, EUR">
+      <input type="text" id="quoteSearch" placeholder="Cari pair cent… contoh ETHUSDc, XAUUSDc, EURUSDc">
     </div>
     <div id="quoteList"></div>
     <div class="muted" id="quoteTime"></div>
@@ -102,7 +102,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-chart">
     <div class="card">
       <div class="row between wrap">
-        <div><div class="bold" style="font-size:20px" id="chartSym">ETHUSDC</div><div class="muted" id="chartInfo">Memuat data…</div></div>
+        <div><div class="bold" style="font-size:20px" id="chartSym">ETHUSDc</div><div class="muted" id="chartInfo">Memuat data…</div></div>
         <div style="text-align:right"><div class="price" id="chartPrice">—</div><div class="small" id="chartChange">—</div></div>
       </div>
       <div style="height:10px"></div>
@@ -123,12 +123,12 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-ai">
     <div class="card">
       <div class="row between wrap">
-        <div><div class="bold" style="font-size:19px">🤖 AI Analisa</div><div class="muted" id="aiMeta">Mesin analisa indikator otomatis • bukan jaminan profit</div></div>
+        <div><div class="bold" style="font-size:19px">🤖 AI Analisa</div><div class="muted" id="aiMeta">Mesin analisa indikator dari candle MT5 Exness Cent • bukan jaminan profit</div></div>
         <button class="btn" id="aiRefresh">Analisa Ulang</button>
       </div>
       <div style="height:12px"></div>
       <div class="row between wrap">
-        <div><div class="muted">Sinyal gabungan <span id="aiSym">ETHUSDC</span> • <span id="aiTf">M15</span></div>
+        <div><div class="muted">Sinyal gabungan <span id="aiSym">ETHUSDc</span> • <span id="aiTf">M15</span></div>
         <div id="aiSignal" style="font-size:30px;font-weight:950">—</div></div>
         <div style="text-align:right"><div class="muted">Skor</div><div id="aiScore" style="font-size:30px;font-weight:950">—</div><div class="muted" id="aiConf">Keyakinan —</div></div>
       </div>
@@ -162,8 +162,8 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <!-- TRADE -->
   <section class="view" id="view-trade">
     <div class="card">
-      <div class="row between wrap"><div class="bold" style="font-size:17px">Akun Exness</div><span class="tag neutral" id="tradeStatus">Belum terhubung</span></div>
-      <div class="muted">Balance, equity, dan posisi hanya tampil dari data asli bridge MT5. Tidak ada saldo karangan.</div>
+      <div class="row between wrap"><div class="bold" style="font-size:17px">Akun Exness Standard Cent (USC)</div><span class="tag neutral" id="tradeStatus">Belum terhubung</span></div>
+      <div class="muted">Balance, equity, dan posisi dalam USC hanya tampil dari data asli bridge MT5. Tidak ada saldo karangan.</div>
       <div style="height:10px"></div>
       <div class="grid4">
         <div class="stat"><div class="muted">Balance</div><div class="v" id="stBalance">—</div></div>
@@ -179,7 +179,7 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
       <div style="height:12px"></div>
       <div class="grid2">
         <div><label>Pair</label><select id="ordSym"></select></div>
-        <div><label>Lot</label><input type="number" id="ordLot" value="0.10" step="0.01" min="0.01"></div>
+        <div><label>Lot cent</label><input type="number" id="ordLot" value="0.10" step="0.01" min="0.01"></div>
         <div><label>Stop Loss (harga, kosong = tanpa SL)</label><input type="number" id="ordSL" step="any" placeholder="Tanpa SL"></div>
         <div><label>Take Profit (harga, kosong = tanpa TP)</label><input type="number" id="ordTP" step="any" placeholder="Tanpa TP"></div>
       </div>
@@ -230,16 +230,16 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-ea">
     <div class="card">
       <div class="row between">
-        <div><div class="bold" style="font-size:18px">EA Auto Buy</div><div class="muted">Grid averaging ETHUSDC • jalan di MT5 lewat bridge</div></div>
+        <div><div class="bold" style="font-size:18px">EA Auto Buy</div><div class="muted">Grid averaging ETHUSDc • akun cent • jalan di MT5 lewat bridge</div></div>
         <label class="switch" title="Aktifkan EA"><input type="checkbox" id="eaOn"><span></span></label>
       </div>
       <div style="height:12px"></div>
       <div class="grid2">
-        <div><label>Pair</label><input type="text" id="eaSym" value="ETHUSDC"></div>
+        <div><label>Pair</label><input type="text" id="eaSym" value="ETHUSDc"></div>
         <div><label>Jarak grid ($)</label><input type="number" id="eaGrid" value="6" step="any" min="0.1"></div>
-        <div><label>Lot tiap entry</label><input type="number" id="eaLot" value="0.10" step="0.01" min="0.01"></div>
+        <div><label>Lot cent tiap entry</label><input type="number" id="eaLot" value="0.10" step="0.01" min="0.01"></div>
         <div><label>Maksimal entry</label><input type="number" id="eaMax" value="20" step="1" min="1" max="100"></div>
-        <div><label>TP per posisi ($)</label><input type="number" id="eaTP" value="1" step="any" min="0"></div>
+        <div><label>TP per posisi (USC, 100 = $1)</label><input type="number" id="eaTP" value="100" step="any" min="0"></div>
         <div><label>Stop Loss</label><select id="eaSL"><option value="none">Tanpa SL</option><option value="basket">Basket SL (nanti)</option></select></div>
       </div>
       <div style="height:12px"></div>
@@ -248,7 +248,10 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
     </div>
     <div class="card">
       <div class="row between wrap"><div class="bold" style="font-size:16px">Pratinjau Level Grid</div><span class="muted" id="gridBase">Harga dasar —</span></div>
-      <div class="muted">Dihitung dari harga publik ETHUSDC saat ini. Ini pratinjau level, bukan order.</div>
+      <div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu untuk melihat level grid. Setelah bridge terhubung, harga ini terisi otomatis dari Exness. Ini pratinjau level, bukan order.</div>
+      <div style="height:10px"></div>
+      <label>Harga entry awal ETHUSDc (dari MT5)</label>
+      <input type="number" id="eaBase" step="any" min="0" placeholder="Contoh: 1500">
       <div style="height:10px"></div>
       <div id="gridLevels"></div>
     </div>
@@ -279,9 +282,16 @@ let theme=store.get("feTradeTheme","dark");
 function applyTheme(){document.documentElement.dataset.theme=theme;store.set("feTradeTheme",theme);drawChart()}
 $("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme();toast(theme==="dark"?"Tema gelap aktif":"Tema terang aktif")};
 
-const CRYPTO=["ETHUSDC","BTCUSDC","SOLUSDC","BNBUSDC","XRPUSDC","DOGEUSDC","ADAUSDC","LINKUSDC"];
-const BRIDGE_ONLY=["XAUUSD","EURUSD","GBPUSD","USDJPY","USDCAD","AUDUSD"];
-let symbol=store.get("feTradeSymbol","ETHUSDC");
+const CENT_GROUPS=[
+ ["Crypto Cent",["ETHUSDc","BTCUSDc"]],
+ ["Logam Cent",["XAUUSDc","XAGUSDc"]],
+ ["Forex Cent",["EURUSDc","GBPUSDc","USDJPYc","USDCHFc","USDCADc","AUDUSDc","NZDUSDc","EURGBPc","EURJPYc","GBPJPYc","AUDJPYc","CADJPYc","CHFJPYc","EURAUDc","EURCADc","EURCHFc","EURNZDc","GBPAUDc","GBPCADc","GBPCHFc","GBPNZDc","AUDCADc","AUDCHFc","AUDNZDc","NZDJPYc","USDHKDc"]],
+ ["Energi Cent",["USOILc","UKOILc"]],
+ ["Indeks Cent",["USTECc","US30c","US500c"]]
+];
+const CENT_PAIRS=CENT_GROUPS.flatMap(g=>g[1]);
+let symbol=store.get("feTradeSymbol","ETHUSDc");
+if(!CENT_PAIRS.includes(symbol))symbol="ETHUSDc";
 let tf=store.get("feTradeTf","15m");
 const TFS=[["1m","M1"],["5m","M5"],["15m","M15"],["1h","H1"],["4h","H4"],["1d","D1"]];
 let quotes={},candles=[],hoverIdx=null,lastAnalysis=null;
@@ -300,33 +310,27 @@ document.querySelectorAll("#bottomNav button").forEach(b=>b.onclick=()=>showView
 function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll("#bottomNav button").forEach(x=>x.classList.toggle("on",x.dataset.view===v));window.scrollTo({top:0});if(v==="chart")drawChart();if(v==="ai")runAI(false);if(v==="ea")renderGrid()}
 
 /* ---------- Quotes ---------- */
-async function loadQuotes(){
-  try{
-    const syms=encodeURIComponent(JSON.stringify(CRYPTO));
-    const r=await fetch("https://api.binance.com/api/v3/ticker/24hr?symbols="+syms);
-    if(!r.ok)throw new Error(r.status);
-    const data=await r.json();
-    data.forEach(d=>quotes[d.symbol]={price:+d.lastPrice,change:+d.priceChangePercent,high:+d.highPrice,low:+d.lowPrice,vol:+d.quoteVolume});
-    $("quoteTime").textContent="Update "+new Date().toLocaleTimeString("id-ID")+" WIB • sumber harga publik Binance";
-  }catch(e){$("quoteTime").textContent="Harga publik gagal dimuat. Cek koneksi lalu tekan Refresh."}
+function loadQuotes(){
+  $("quoteTime").textContent="Harga bid/ask asli Exness Cent tampil setelah EA bridge MT5 terhubung lewat Firebase.";
   renderQuotes();updateChartHeader();renderGrid();
 }
 function renderQuotes(){
   const q=($("quoteSearch").value||"").toUpperCase();
   let html="";
-  CRYPTO.filter(s=>s.includes(q)).forEach(s=>{
-    const d=quotes[s];
-    html+='<button class="quote'+(s===symbol?" sel":"")+'" data-sym="'+s+'"><div style="flex:1"><div class="sym">'+s+'</div><div class="muted">Crypto • harga publik</div></div><div><div class="price">'+(d?fmt(d.price):"—")+'</div><div class="small '+(d&&d.change>=0?"green":"red")+'" style="text-align:right">'+(d?fmtPct(d.change)+" (24j)":"—")+'</div></div></button>';
+  CENT_GROUPS.forEach(([group,pairs])=>{
+    const list=pairs.filter(x=>x.toUpperCase().includes(q));
+    if(!list.length)return;
+    html+='<div class="muted bold" style="margin:12px 2px 7px;text-transform:uppercase;letter-spacing:.5px">'+group+'</div>';
+    list.forEach(sym=>{
+      const d=quotes[sym];
+      html+='<button class="quote'+(sym===symbol?" sel":"")+'" data-sym="'+sym+'"><div style="flex:1"><div class="sym">'+sym+'</div><div class="muted">Exness Standard Cent • USC</div></div><div><div class="price">'+(d?fmt(d.bid):"—")+'</div><div class="small muted" style="text-align:right">'+(d?"ask "+fmt(d.ask):"menunggu bridge")+'</div></div></button>';
+    });
   });
-  BRIDGE_ONLY.filter(s=>s.includes(q)).forEach(s=>{
-    html+='<button class="quote" data-bridge="'+s+'"><div style="flex:1"><div class="sym">'+s+'</div><div class="muted">Exness • tampil setelah bridge MT5 terhubung</div></div><div><div class="price">—</div><div class="small muted" style="text-align:right">bridge</div></div></button>';
-  });
-  $("quoteList").innerHTML=html||'<div class="card empty">Pair tidak ditemukan.</div>';
+  $("quoteList").innerHTML=html||'<div class="card empty">Pair cent tidak ditemukan.</div>';
   document.querySelectorAll("[data-sym]").forEach(b=>b.onclick=()=>selectSymbol(b.dataset.sym,true));
-  document.querySelectorAll("[data-bridge]").forEach(b=>b.onclick=()=>modal(b.dataset.bridge,"Pair ini diambil dari <b>Exness lewat EA bridge MT5</b>, jadi harga dan chart-nya tampil setelah bridge terhubung.<br><br>Untuk pratinjau AI sekarang, pakai pair crypto berharga publik seperti ETHUSDC.","Mengerti"));
 }
 $("quoteSearch").addEventListener("input",renderQuotes);
-$("refreshQuotes").onclick=()=>{loadQuotes();loadCandles();toast("Memperbarui harga…")};
+$("refreshQuotes").onclick=()=>{loadQuotes();toast("Menunggu data bridge MT5 — harga Exness Cent belum terhubung")};
 function selectSymbol(s,goChart){symbol=s;store.set("feTradeSymbol",s);$("ordSym").value=s;renderQuotes();updateChartHeader();loadCandles();if(goChart)showView("chart")}
 
 /* ---------- Chart ---------- */
@@ -337,16 +341,10 @@ function renderIndChips(){$("indRow").innerHTML=IND_DEFS.map(d=>'<button class="
   document.querySelectorAll("[data-ind]").forEach(b=>b.onclick=()=>{overlays[b.dataset.ind]=!overlays[b.dataset.ind];store.set("feTradeOverlays",overlays);renderIndChips();drawChart()})}
 renderIndChips();
 
-async function fetchKlines(sym,interval,limit){
-  const r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval="+interval+"&limit="+(limit||500));
-  if(!r.ok)throw new Error(r.status);
-  const d=await r.json();
-  return d.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}));
-}
 async function loadCandles(){
-  $("chartInfo").textContent="Memuat candle "+symbol+" "+tfLabel(tf)+"…";
-  try{candles=await fetchKlines(symbol,tf,500);hoverIdx=null;updateChartHeader();drawChart();runAI(false)}
-  catch(e){candles=[];$("chartInfo").textContent="Data candle gagal dimuat. Cek koneksi lalu Refresh.";drawChart()}
+  // Candle hanya dari EA bridge MT5 (CopyRates akun Exness Cent) lewat Firebase.
+  // Sebelum bridge terhubung tidak ada data pengganti dari bursa mana pun.
+  candles=[];hoverIdx=null;updateChartHeader();drawChart();runAI(false);
 }
 function tfLabel(t){const f=TFS.find(x=>x[0]===t);return f?f[1]:t}
 function updateChartHeader(){
@@ -354,7 +352,7 @@ function updateChartHeader(){
   const d=quotes[symbol],last=candles.length?candles[candles.length-1].c:(d?d.price:null);
   $("chartPrice").textContent=fmt(last);
   $("chartChange").innerHTML=d?'<span class="'+(d.change>=0?"green":"red")+'">'+fmtPct(d.change)+" (24j)</span>":"—";
-  if(candles.length)$("chartInfo").textContent=tfLabel(tf)+" • "+candles.length+" candle • harga publik Binance, bukan harga eksekusi Exness";
+  if(candles.length)$("chartInfo").textContent=tfLabel(tf)+" • "+candles.length+" candle • data MT5 Exness Cent";else $("chartInfo").textContent=tfLabel(tf)+" • menunggu candle "+symbol+" dari bridge MT5";
 }
 function emaSeries(vals,p){const k=2/(p+1);let out=[],prev=null;vals.forEach((v,i)=>{prev=prev===null?v:v*k+prev*(1-k);out.push(i<p-1?null:prev)});return out}
 function smaSeries(vals,p){let out=[];vals.forEach((v,i)=>{if(i<p-1){out.push(null);return}let s=0;for(let j=i-p+1;j<=i;j++)s+=vals[j];out.push(s/p)});return out}
@@ -367,7 +365,7 @@ function drawChart(){
   const cs=getComputedStyle(document.documentElement);
   const col=n=>cs.getPropertyValue(n).trim();
   ctx.clearRect(0,0,W,H);
-  if(!candles.length){ctx.fillStyle=col("--muted");ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("Data chart belum tersedia",W/2,H/2);return}
+  if(!candles.length){ctx.fillStyle=col("--muted");ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("Menunggu candle "+symbol+" dari bridge MT5 Exness Cent",W/2,H/2);return}
   const view=candles.slice(-90),off=candles.length-view.length;
   const closes=candles.map(c=>c.c);
   const ema20=emaSeries(closes,20),ema50=emaSeries(closes,50),sma20=smaSeries(closes,20);
@@ -536,7 +534,7 @@ function analyse(cs){
 }
 function signalClass(s){return s.includes("BUY")?"buy":s.includes("SELL")?"sell":"neutral"}
 async function runAI(force){
-  if(!candles.length){$("aiReasons").innerHTML="<li>Data candle belum tersedia. Buka menu Chart atau tekan Analisa Ulang setelah koneksi pulih.</li>";return}
+  if(!candles.length){$("aiReasons").innerHTML="<li>Menunggu candle <b>"+symbol+"</b> dari EA bridge MT5 akun Exness Cent. Begitu bridge terhubung, AI langsung menghitung EMA, RSI, MACD, Bollinger, Stochastic, ATR, ADX, volume, dan support/resistance dari data Exness asli.</li>";$("indTable").innerHTML="<tr><td colspan=\"4\" class=\"muted\">Indikator terisi otomatis setelah candle MT5 masuk.</td></tr>";$("mtfTable").innerHTML="<tr><td colspan=\"5\" class=\"muted\">Multi-timeframe menunggu data bridge MT5.</td></tr>";$("aiPlan").innerHTML="";return}
   const a=analyse(candles);if(!a)return;lastAnalysis=a;
   $("aiSym").textContent=symbol;$("aiTf").textContent=tfLabel(tf);
   $("aiMeta").textContent="Mesin analisa indikator otomatis • "+new Date().toLocaleTimeString("id-ID")+" WIB • bukan jaminan profit";
@@ -561,21 +559,11 @@ async function runAI(force){
   if(force)toast("Analisa "+symbol+" diperbarui: "+a.signal+" ("+(a.score>0?"+":"")+a.score+")");
   loadMTF();
 }
-let mtfBusy=false;
 async function loadMTF(){
-  if(mtfBusy)return;mtfBusy=true;
-  const list=[["15m","M15"],["1h","H1"],["4h","H4"],["1d","D1"]];
-  let html="";
-  for(const [iv,label] of list){
-    try{
-      const cs=iv===tf?candles:await fetchKlines(symbol,iv,500);
-      const a=analyse(cs);
-      if(a)html+="<tr><td><b>"+label+"</b></td><td>"+(a.score>0?"+":"")+a.score+'</td><td><span class="tag '+signalClass(a.signal)+'">'+a.signal+"</span></td><td>"+(a.rsi!==null?a.rsi.toFixed(0):"—")+"</td><td>"+(a.ema20>a.ema50?"Naik":"Turun")+"</td></tr>";
-    }catch(e){html+="<tr><td><b>"+label+"</b></td><td colspan='4' class='muted'>gagal dimuat</td></tr>"}
-  }
-  $("mtfTable").innerHTML=html;mtfBusy=false;
+  // Diisi dari candle multi-timeframe kiriman EA bridge MT5.
+  if(!candles.length)return;
 }
-$("aiRefresh").onclick=async()=>{toast("Menghitung ulang indikator…");await loadQuotes();await loadCandles();runAI(true)};
+$("aiRefresh").onclick=()=>{if(!candles.length){modal("AI menunggu data Exness","Candle <b>"+symbol+"</b> belum masuk karena EA bridge MT5 belum terhubung. AI tidak memakai data bursa lain — analisanya murni dari candle akun Exness Cent kamu.","Mengerti");return}runAI(true)};
 $("aiUsePlan").onclick=()=>{
   if(!lastAnalysis||!lastAnalysis.plan){toast("Jalankan analisa dulu");return}
   $("ordSym").value=symbol;
@@ -586,8 +574,8 @@ $("aiUsePlan").onclick=()=>{
 };
 
 /* ---------- Order (terkunci sampai bridge terhubung) ---------- */
-$("ordSym").innerHTML=CRYPTO.concat(BRIDGE_ONLY).map(s=>'<option value="'+s+'"'+(s===symbol?" selected":"")+">"+s+"</option>").join("");
-$("ordSym").onchange=e=>{if(CRYPTO.includes(e.target.value))selectSymbol(e.target.value,false)};
+$("ordSym").innerHTML=CENT_PAIRS.map(s=>'<option value="'+s+'"'+(s===symbol?" selected":"")+">"+s+"</option>").join("");
+$("ordSym").onchange=e=>selectSymbol(e.target.value,false);
 document.querySelectorAll("[data-order]").forEach(b=>b.onclick=()=>{
   const side=b.dataset.order,sym=$("ordSym").value||symbol,lot=$("ordLot").value||"0.10";
   const sl=$("ordSL").value,tp=$("ordTP").value;
@@ -618,30 +606,32 @@ if($("fbUrl").value)$("bridgeInfo").textContent="Status: URL tersimpan, menunggu
 
 /* ---------- EA Auto Buy ---------- */
 const eaSaved=store.get("feTradeEA",null);
-if(eaSaved){$("eaSym").value=eaSaved.sym;$("eaGrid").value=eaSaved.grid;$("eaLot").value=eaSaved.lot;$("eaMax").value=eaSaved.max;$("eaTP").value=eaSaved.tp;$("eaSL").value=eaSaved.sl}
-function eaSettings(){return{sym:$("eaSym").value.trim().toUpperCase()||"ETHUSDC",grid:+$("eaGrid").value||6,lot:+$("eaLot").value||0.1,max:Math.max(1,Math.min(100,+$("eaMax").value||20)),tp:+$("eaTP").value||1,sl:$("eaSL").value}}
+if(eaSaved){$("eaSym").value=(eaSaved.sym==="ETHUSDC"?"ETHUSDc":eaSaved.sym);$("eaGrid").value=eaSaved.grid;$("eaLot").value=eaSaved.lot;$("eaMax").value=eaSaved.max;$("eaTP").value=(eaSaved.tp===1?100:eaSaved.tp);$("eaSL").value=eaSaved.sl}
+function eaSettings(){return{sym:$("eaSym").value.trim()||"ETHUSDc",grid:+$("eaGrid").value||6,lot:+$("eaLot").value||0.1,max:Math.max(1,Math.min(100,+$("eaMax").value||20)),tp:+$("eaTP").value||100,sl:$("eaSL").value}}
 $("saveEA").onclick=()=>{store.set("feTradeEA",eaSettings());renderGrid();toast("Setting EA Auto Buy tersimpan")};
 ["eaGrid","eaLot","eaMax"].forEach(id=>$(id).addEventListener("input",renderGrid));
 $("eaOn").addEventListener("change",e=>{
   if(e.target.checked){e.target.checked=false;modal("EA belum bisa diaktifkan","EA Auto Buy jalan di <b>MT5 PC/VPS lewat bridge Firebase</b>. Selama bridge belum terhubung, EA tidak bisa diaktifkan dari sini dan tidak ada order yang dikirim.","Mengerti")}
 });
 function renderGrid(){
-  const s=eaSettings(),base=quotes.ETHUSDC?quotes.ETHUSDC.price:(candles.length&&symbol==="ETHUSDC"?candles[candles.length-1].c:null);
-  $("gridBase").textContent=base?"Harga dasar ETHUSDC "+fmt(base):"Harga dasar — (memuat)";
-  if(!base){$("gridLevels").innerHTML='<div class="muted">Menunggu harga ETHUSDC…</div>';return}
+  const s=eaSettings();
+  const bridgePrice=quotes.ETHUSDc?quotes.ETHUSDc.bid:null;
+  const base=bridgePrice||(+$("eaBase").value||null);
+  $("gridBase").textContent=base?("Harga dasar ETHUSDc "+fmt(base)+(bridgePrice?" (bridge MT5)":" (input manual)")):"Harga dasar — isi harga entry awal";
+  if(!base){$("gridLevels").innerHTML='<div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu, level grid langsung terhitung di sini.</div>';return}
   let html="";
   for(let i=0;i<s.max;i++){
-    const p=base-i*s.grid;
-    html+='<div class="level"><span>Entry '+(i+1)+(i===0?" (awal)":" • turun "+fmt(i*s.grid))+'</span><b>'+fmt(p)+'</b><span class="muted">'+s.lot.toFixed(2)+' lot • TP +$'+s.tp+"</span></div>";
+    const pr=base-i*s.grid;
+    html+='<div class="level"><span>Entry '+(i+1)+(i===0?" (awal)":" • turun "+fmt(i*s.grid))+'</span><b>'+fmt(pr)+'</b><span class="muted">'+s.lot.toFixed(2)+' lot cent • TP +'+s.tp+' USC</span></div>';
   }
   $("gridLevels").innerHTML=html;
 }
+$("eaBase").addEventListener("input",renderGrid);
 
 /* ---------- Mulai ---------- */
 applyTheme();
 loadQuotes().then(loadCandles);
-setInterval(()=>{loadQuotes()},30000);
-setInterval(()=>{if($("view-chart").classList.contains("active")||$("view-ai").classList.contains("active"))loadCandles()},60000);
+// Polling data bridge Firebase ditambahkan bersama EA bridge final.
 </script>
 </body>
 </html>
