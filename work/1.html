@@ -277,7 +277,7 @@ button,input,textarea,select{max-width:100%;font:inherit}
  <div class="nav" id="nav"></div>
 </div>
 <script>
-let state={editing:null,editName:'',editIcon:'',editColor:'',editAvatar:null,editCustom:null,editLoginUrl:'https://muse.ai',screen:'accounts',layout:'grid',selected:[0,1,2,3,4],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',switcher:false,autoApprove:false,apiBank:false,filter:'all',favorites:[0],panel:null,history:[],schedules:[],focus:false,
+let state={editing:null,editName:'',editIcon:'',editColor:'',editAvatar:null,editCustom:null,editLoginUrl:'https://muse.ai',screen:'accounts',layout:'grid',selected:[0,1,2,3,4],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',switcher:false,autoApprove:false,apiBank:false,filter:'all',favorites:[0],panel:null,history:[],schedules:[],focus:false,tasks:[],notes:'',
  accounts:[
   {name:'Figuring existence',avatar:0,icon:'🦊',role:'Guga • Eksekutor Final',last:'Terakhir aktif 09.04',color:'#a3e635',usage:44,opened:'42x dibuka • 09.04'},
   {name:'Yudianzer',avatar:2,icon:'🥷',role:'Pekerja AI 2',last:'Terakhir aktif kemarin',color:'#f97316',usage:0,opened:'14x dibuka • 30 Des, 23:02'},
@@ -310,8 +310,8 @@ const avaInner=a=>a.customAvatar?`<img src="${a.customAvatar}" alt="">`:(typeof 
 const logHistory=(title,detail)=>{state.history.unshift({title,detail,time:new Date().toLocaleString('id-ID')});state.history=state.history.slice(0,50)};
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
-function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites,history:state.history,schedules:state.schedules,team:state.team}))}catch(e){}}
-try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));if(Array.isArray(saved.favorites))state.favorites=saved.favorites;if(Array.isArray(saved.history))state.history=saved.history;if(Array.isArray(saved.schedules))state.schedules=saved.schedules;if(Array.isArray(saved.team)&&saved.team.length)state.team=saved.team;}}catch(e){}
+function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites,history:state.history,schedules:state.schedules,team:state.team,tasks:state.tasks,notes:state.notes}))}catch(e){}}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));if(Array.isArray(saved.favorites))state.favorites=saved.favorites;if(Array.isArray(saved.history))state.history=saved.history;if(Array.isArray(saved.schedules))state.schedules=saved.schedules;if(Array.isArray(saved.team)&&saved.team.length)state.team=saved.team;if(Array.isArray(saved.tasks))state.tasks=saved.tasks;if(typeof saved.notes==='string')state.notes=saved.notes;}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -400,6 +400,37 @@ function featurePanel(){
    $('importBtn').onclick=()=>$('importCfg').click();
    $('importCfg').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=>{try{const d=JSON.parse(txt);if(d.accounts)state.accounts=d.accounts;if(d.theme)state.theme=d.theme;if(d.lang)state.lang=d.lang;if(d.layout)state.layout=d.layout;if(d.favorites)state.favorites=d.favorites;if(d.history)state.history=d.history;if(d.schedules)state.schedules=d.schedules;state.panel=null;state.notice=tr('Backup berhasil dipulihkan.','Backup restored successfully.');render()}catch(err){alert(tr('File backup tidak valid.','Invalid backup file.'))}})}},0);
  }
+
+ if(state.panel==='tokens'){
+  const leftOf=a=>a.token==null?null:Math.max(0,100-a.token);
+  body=`<h3>🔋 ${tr('Peringatan Token','Token Alerts')}</h3><div class="muted">${tr('Sisa token mingguan tiap akun. Yang di bawah 20% ditandai merah — sebaiknya pindah ke akun lain dulu.','Weekly tokens left per account. Below 20% is flagged red — switch accounts first.')}</div>`+
+  state.accounts.map(a=>{const l=leftOf(a);return `<div class="histItem"><b>${esc(a.name)}</b><small>${l==null?tr('Belum login','Not logged in'):l+'% '+tr('tersisa','left')+(l<20?' ⚠️ '+tr('mau habis','running low'):'')}</small><div class="bar"><i style="width:${l||0}%;background:${l!=null&&l<20?'#ef4444':'var(--accent)'}"></i></div></div>`}).join('')+close;
+ }
+ if(state.panel==='tasks'){
+  body=`<h3>✅ ${tr('Antrian Tugas','Task Queue')}</h3><div class="muted">${tr('Tulis tugas untuk tim. Tekan ▶ untuk mengirim tugas teratas ke Broadcast.','Write tasks for the team. Press ▶ to send the top task to Broadcast.')}</div>
+  <input type="text" id="taskInput" placeholder="${tr('Contoh: Buat ide aplikasi berikutnya','Example: Next app idea')}" style="margin-top:12px">
+  <button class="galleryBtn" id="addTask">＋ ${tr('Tambah Tugas','Add Task')}</button>`+
+  (state.tasks.length?state.tasks.map((t,i)=>`<div class="histItem"><b>${i+1}. ${esc(t)}</b><button class="sheetBtn" data-runtask="${i}">▶ ${tr('Kirim ke Tim','Send to Team')}</button><button class="sheetBtn" data-deltask="${i}">✓ ${tr('Selesai / Hapus','Done / Delete')}</button></div>`).join(''):`<div class="histItem">${tr('Antrian kosong. Tambahkan tugas pertamamu.','Queue is empty. Add your first task.')}</div>`)+close;
+  setTimeout(()=>{$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(!v)return;state.tasks.push(v);render()};
+   document.querySelectorAll('[data-deltask]').forEach(x=>x.onclick=()=>{state.tasks.splice(+x.dataset.deltask,1);render()});
+   document.querySelectorAll('[data-runtask]').forEach(x=>x.onclick=()=>{state.broadcastText=state.tasks[+x.dataset.runtask];state.panel=null;state.screen='broadcast';render()})},0);
+ }
+ if(state.panel==='notes'){
+  body=`<h3>📝 ${tr('Catatan Proyek','Project Notes')}</h3><div class="muted">${tr('Catatan ini tersimpan di perangkat dan tetap ada saat kamu ganti akun.','These notes are saved on this device across accounts.')}</div>
+  <textarea id="notesInput" rows="8" style="margin-top:12px" placeholder="${tr('Tulis catatan penting di sini…','Write important notes here…')}">${esc(state.notes)}</textarea>
+  <button class="galleryBtn" id="saveNotes">💾 ${tr('Simpan Catatan','Save Notes')}</button>
+  <div class="muted" id="notesMsg" style="text-align:center;margin-top:9px"></div>`+close;
+  setTimeout(()=>{$('saveNotes').onclick=()=>{state.notes=$('notesInput').value;savePrefs();$('notesMsg').textContent=tr('Catatan tersimpan ✓','Notes saved ✓')}},0);
+ }
+ if(state.panel==='export'){
+  body=`<h3>📤 ${tr('Ekspor Laporan','Export Report')}</h3><div class="muted">${tr('Download Laporan Final, riwayat perintah, antrian tugas, dan catatan proyek sebagai satu file teks.','Download final reports, command history, task queue, and project notes as one text file.')}</div>
+  <button class="galleryBtn" id="exportReport">⬇ ${tr('Download Laporan (.txt)','Download Report (.txt)')}</button>
+  <button class="sheetBtn" id="copyReport">📋 ${tr('Salin Laporan','Copy Report')}</button>
+  <div class="muted" id="exportMsg" style="text-align:center;margin-top:9px"></div>`+close;
+  const reportText=()=>{const lines=['FE HUB — LAPORAN','Pencipta: Figuring Existence (@figuringexistence)','Tanggal: '+new Date().toLocaleString('id-ID'),'','== RIWAYAT PERINTAH & LAPORAN FINAL =='];(state.history.length?state.history:[{title:'(kosong)',detail:'',time:''}]).forEach(h=>lines.push('- ['+h.time+'] '+h.title+': '+h.detail));lines.push('','== ANTRIAN TUGAS ==');(state.tasks.length?state.tasks:['(kosong)']).forEach((t,i)=>lines.push((i+1)+'. '+t));lines.push('','== CATATAN PROYEK ==',state.notes||'(kosong)');return lines.join('\n')};
+  setTimeout(()=>{$('exportReport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.download='fe-hub-laporan.txt';a.click();$('exportMsg').textContent=tr('Laporan terdownload ✓','Report downloaded ✓')};
+   $('copyReport').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(reportText());$('exportMsg').textContent=tr('Laporan tersalin ✓','Report copied ✓')}},0);
+ }
  if(state.panel==='about'){
   body=`<div class="aboutHero"><div class="aboutLogo">FE</div><h3>FE Hub</h3><div class="muted">${tr('Pengelola banyak akun AI dalam satu aplikasi: login muse.ai, ChatGPT, Gemini, atau Claude per slot, Broadcast, AI Talk, dan Tim 5 AI dengan Eksekusi Final oleh Guga.','Multi AI account manager in one app: muse.ai, ChatGPT, Gemini, or Claude login per slot, Broadcast, AI Talk, and a Team of 5 AIs with final execution by Guga.')}</div></div>
   <div class="aboutRow"><span>${tr('Versi','Version')}</span><b>0.3</b></div>
@@ -439,6 +470,10 @@ function render(){
    <button class="featureBtn" data-panel="schedule"><span>⏰</span><b>${tr('Jadwal Broadcast','Scheduled Broadcast')}</b><small>${tr('Atur jam kirim perintah ke semua akun.','Set a time to send commands to all accounts.')}</small></button>
    <button class="featureBtn" id="focusBtn"><span>🎯</span><b>${tr('Mode Fokus','Focus Mode')}</b><small>${tr('Satu tampilan bersih tanpa menu bawah dan tombol melayang.','One clean view without bottom menu and floating button.')}</small></button>
    <button class="featureBtn" data-panel="backup"><span>💾</span><b>${tr('Backup Konfigurasi','Config Backup')}</b><small>${tr('Simpan dan pulihkan akun, avatar, tema, dan jadwal.','Save and restore accounts, avatars, theme, and schedules.')}</small></button>
+   <button class="featureBtn" data-panel="tokens"><span>🔋</span><b>${tr('Peringatan Token','Token Alerts')}</b><small>${tr('Akun yang tokennya mau habis ditandai, biar pindah akun tepat waktu.','Accounts running low are flagged so you switch in time.')}</small></button>
+   <button class="featureBtn" data-panel="tasks"><span>✅</span><b>${tr('Antrian Tugas','Task Queue')}</b><small>${tr('Tulis tugas berikutnya, tim mengerjakan satu per satu.','Queue next tasks, the team works through them.')}</small></button>
+   <button class="featureBtn" data-panel="notes"><span>📝</span><b>${tr('Catatan Proyek','Project Notes')}</b><small>${tr('Catatan penting tersimpan, tidak hilang saat ganti akun.','Important notes saved across accounts.')}</small></button>
+   <button class="featureBtn" data-panel="export"><span>📤</span><b>${tr('Ekspor Laporan','Export Report')}</b><small>${tr('Download Laporan Final dan riwayat sebagai file teks.','Download final reports and history as a text file.')}</small></button>
    <button class="featureBtn" data-panel="about"><span>ℹ️</span><b>${tr('Tentang','About')}</b><small>${tr('Versi, pencipta, dan info aplikasi FE Hub.','Version, creator, and FE Hub app info.')}</small></button>
   </div>
 <div class="ideaCard"><b>💡 ${tr('Saran fitur lanjutan','More feature ideas')}</b><ul style="margin:8px 0 0;padding-left:19px">
