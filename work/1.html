@@ -162,6 +162,35 @@ body.focusMode .nav,body.focusMode .fab,body.focusMode .top{display:none!importa
 .reportBub h4{margin:4px 0 8px;font-size:17px}
 .reportBub ul{margin:6px 0 10px;padding-left:19px}
 .reportBub li{margin:5px 0}
+
+/* Responsive fixes */
+html,body{max-width:100%;overflow-x:hidden}
+.switchBack{padding:10px}
+.switchBack>div{width:min(520px,100%);min-width:0;max-width:100%}
+.switchSheet{width:100%;max-width:100%;padding:16px;overflow:hidden}
+.switchHead{min-width:0}.switchHead>div{min-width:0}
+.switchHead b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switchAccounts{max-width:100%;-webkit-overflow-scrolling:touch}
+.switchAcc{min-width:78px;flex:0 0 auto}
+.switchAcc .ava{width:54px;height:54px}
+.aksiGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aksiBtn{min-width:0;padding:13px 2px;font-size:13px;overflow-wrap:break-word}
+.aksiBtn span{font-size:23px}
+.loginBtn{max-width:100%;padding:14px 10px;font-size:15px;text-align:center;overflow-wrap:anywhere}
+.panelBack{padding:10px}
+.panel{width:min(540px,100%);max-width:100%;padding:18px}
+@media (max-width:420px){
+ .switchSheet{border-radius:24px;padding:14px}
+ .switchHead b{font-size:17px}
+ .switchAcc{min-width:70px;padding:10px 4px}
+ .switchAcc .ava{width:48px;height:48px}
+ .switchAcc b{font-size:12px}
+ .aksiBtn{font-size:12px;padding:11px 1px}
+ .aksiBtn span{font-size:20px;margin-bottom:6px}
+ .loginBtn{font-size:14px}
+ .featureGrid{grid-template-columns:1fr 1fr;gap:9px}
+ .featureBtn{padding:13px}
+}
 </style></head><body>
 <div class="app">
  <div class="top"><div class="brand">FE HUB</div><span style="display:flex;gap:8px"><a class="fsBtn" href="index.html" style="text-decoration:none">Versi Lama</a><button class="fsBtn" id="fsBtn">Fullscreen</button></span></div>
