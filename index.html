@@ -34,7 +34,7 @@ footer{padding:0 20px 26px;color:#5f6368;font-size:13px}
 <div class="layout">
 <div class="side"><nav id="menu"></nav><div class="storage">Total 47,4 MB<div class="bar"><i style="width:40%"></i></div>10 file · 8 proyek</div></div>
 <main><h1>File aplikasi</h1><div class="sub">Versi terbaru tiap aplikasi — link download tetap, file diganti setiap ada update.</div>
-<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide">Tanggal &amp; jam upload</th><th data-s="size">Ukuran ↕</th><th></th></tr></thead>
+<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide" data-s="date">Tanggal &amp; jam upload ↕</th><th data-s="size">Ukuran ↕</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table>
 <p id="empty" class="sub" hidden>Tidak ada file yang cocok.</p></main></div>
 <footer>Figuring Existence · File APK/EXE final, diperbarui otomatis setiap aplikasi selesai dibuat/diupdate, lengkap dengan tanggal dan jam upload (WIB).</footer>
@@ -50,7 +50,11 @@ const FILES=[
 {name:"FEScreen.exe",parts:3,project:"FE Screen",type:"exe",status:"Windows v1.4.1",date:"31 Des 2026 · 12.06 WIB",size:6625792},
 {name:"FERemote-agent.exe",parts:3,project:"FE Remote",type:"exe",status:"Agent Windows",date:"30 Des 2026 · 22.00 WIB",size:4777472},
 {name:"FERemote-viewer.apk",parts:1,project:"FE Remote",type:"apk",status:"Viewer debug",date:"30 Des 2026 · 21.59 WIB",size:29505}];
-let filter="all",sortKey="name",asc=true;
+let filter="all",sortKey="date",asc=false;
+const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,Mei:4,Jun:5,Jul:6,Agu:7,Sep:8,Okt:9,Nov:10,Des:11};
+function dateValue(v){const m=String(v).match(/(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})(?:\s*·\s*(\d{1,2})\.(\d{2}))?/);
+ if(!m||!(m[2] in MONTHS))return 0;
+ return Date.UTC(+m[3],MONTHS[m[2]],+m[1],+(m[4]||0),+(m[5]||0));}
 const LABELS={apk:"APK Android",exe:"EXE Windows",zip:"ZIP",pdf:"PDF"};
 const types=[...new Set(FILES.map(f=>f.type))];
 document.getElementById("menu").innerHTML='<button data-f="all" class="active">Semua file</button>'+
@@ -59,7 +63,8 @@ const fmt=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" MB":Math.round
 function render(){
  const q=document.getElementById("q").value.toLowerCase();
  let list=FILES.filter(f=>(filter==="all"||f.type===filter)&&(f.name+" "+f.project).toLowerCase().includes(q));
- list.sort((a,b)=>asc?(a[sortKey]>b[sortKey]?1:-1):(a[sortKey]<b[sortKey]?1:-1));
+ list.sort((a,b)=>{const x=sortKey==="date"?dateValue(a.date):a[sortKey],y=sortKey==="date"?dateValue(b.date):b[sortKey];
+  return (x>y?1:x<y?-1:0)*(asc?1:-1);});
  document.getElementById("rows").innerHTML=list.map(f=>`<tr>
  <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span><span>${f.name}<span class="fdate">${f.date}</span></span></div></td>
  <td class="hide">${f.project}</td><td class="hide"><span class="badge">${f.status}</span></td>
@@ -70,7 +75,7 @@ document.getElementById("q").addEventListener("input",render);
 document.getElementById("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  document.querySelectorAll("#menu button").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.f;render();});
 document.querySelectorAll("th[data-s]").forEach(th=>th.addEventListener("click",()=>{
- if(sortKey===th.dataset.s)asc=!asc;else{sortKey=th.dataset.s;asc=true;}render();}));
+ if(sortKey===th.dataset.s)asc=!asc;else{sortKey=th.dataset.s;asc=sortKey!=="date";}render();}));
 render();
 document.addEventListener("click",async e=>{
  const a=e.target.closest("[data-dl]"); if(!a) return; e.preventDefault();
