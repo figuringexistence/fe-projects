@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FE Muse Hub — Versi Baru</title>
+<title>FE Hub — Versi Baru</title>
 <style>
 :root{--bg:#060a05;--surface:#10160c;--surface2:#16200f;--border:#26331d;--border2:#2c3b22;--text:#f2f7e9;--muted:#aebfa0;--accent:#a3e635;--onAccent:#162006;--summary1:#1c2b10}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -96,7 +96,7 @@ body{background:radial-gradient(600px 300px at 15% -5%,color-mix(in srgb,var(--a
 .ideaCard li{margin:5px 0}
 </style></head><body>
 <div class="app">
- <div class="top"><div class="brand">FE MUSE HUB</div><span style="display:flex;gap:8px"><a class="fsBtn" href="index.html" style="text-decoration:none">Versi Lama</a><button class="fsBtn" id="fsBtn">Fullscreen</button></span></div>
+ <div class="top"><div class="brand">FE HUB</div><span style="display:flex;gap:8px"><a class="fsBtn" href="index.html" style="text-decoration:none">Versi Lama</a><button class="fsBtn" id="fsBtn">Fullscreen</button></span></div>
  <div class="body" id="body"></div>
  <div class="nav" id="nav"></div>
 </div>
@@ -104,10 +104,10 @@ body{background:radial-gradient(600px 300px at 15% -5%,color-mix(in srgb,var(--a
 let state={editing:null,editName:'',editIcon:'',editColor:'',screen:'accounts',layout:'grid',selected:[0,1,2,3,4],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',filter:'all',favorites:[0],
  accounts:[
   {name:'Figuring existence',role:'Guga • Eksekutor Final',last:'Terakhir aktif 09.04',color:'#a3e635',usage:44,opened:'42x dibuka • 09.04'},
-  {name:'Yudianzer',role:'Pekerja Muse 2',last:'Terakhir aktif kemarin',color:'#f97316',usage:0,opened:'14x dibuka • 30 Des, 23:02'},
-  {name:'Akun 3',role:'Pekerja Muse 3',last:'Terakhir aktif kemarin',color:'#38bdf8',usage:null,opened:'3x dibuka • 30 Des, 16:47'},
-  {name:'Bloom haven',role:'Pekerja Muse 4',last:'Terakhir aktif kemarin',color:'#c084fc',usage:null,opened:'3x dibuka • 30 Des, 22:47'},
-  {name:'Akun 5',role:'Pekerja Muse 5',last:'Terakhir aktif kemarin',color:'#facc15',usage:null,opened:'1x dibuka • 30 Des, 16:54'}],
+  {name:'Yudianzer',role:'Pekerja AI 2',last:'Terakhir aktif kemarin',color:'#f97316',usage:0,opened:'14x dibuka • 30 Des, 23:02'},
+  {name:'Akun 3',role:'Pekerja AI 3',last:'Terakhir aktif kemarin',color:'#38bdf8',usage:null,opened:'3x dibuka • 30 Des, 16:47'},
+  {name:'Bloom haven',role:'Pekerja AI 4',last:'Terakhir aktif kemarin',color:'#c084fc',usage:null,opened:'3x dibuka • 30 Des, 22:47'},
+  {name:'Akun 5',role:'Pekerja AI 5',last:'Terakhir aktif kemarin',color:'#facc15',usage:null,opened:'1x dibuka • 30 Des, 16:54'}],
  chats:{},workTab:'chat',mention:'Semua',busy:false,decisionReady:true,execStatus:'ready',execStep:0,
  team:[
   {name:'Aria',role:'Creative Director',desc:'Ahli storytelling, konsep visual, dan brand',color:'#8b5cf6',on:true},
@@ -131,8 +131,8 @@ const THEMES={
  'Light Clean':{bg:'#f4f6f0',surface:'#ffffff',surface2:'#eef3e6',border:'#d8e2cc',border2:'#b9cba3',text:'#17210f',muted:'#5c6b4e',accent:'#65a30d',onAccent:'#ffffff',summary1:'#e3f0cf'}};
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
-function savePrefs(){try{localStorage.setItem('feMuseHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites}))}catch(e){}}
-try{const saved=JSON.parse(localStorage.getItem('feMuseHubPrefs')||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts;if(Array.isArray(saved.favorites))state.favorites=saved.favorites;}}catch(e){}
+function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites}))}catch(e){}}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('feAIHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map(a=>({...a,role:String(a.role||'').replace(/AI/g,'AI')}));if(Array.isArray(saved.favorites))state.favorites=saved.favorites;}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -143,7 +143,7 @@ function editModal(){
  const icons=[initials(state.editName||a.name),'★','⚡','☾','◆','●','▲','♥','✦','G','FE','AI'];
  const colors=['#a3e635','#f97316','#38bdf8','#c084fc','#facc15','#2dd4bf','#fb7185','#94a3b8'];
  return `<div class="modalBack" id="modalBack"><div class="modal">
-  <h3>Ganti Icon & Nama Akun</h3><div class="muted">Nama ini hanya label slot di aplikasi, tidak mengubah nama akun Muse aslinya.</div>
+  <h3>Ganti Icon & Nama Akun</h3><div class="muted">Nama ini hanya label slot di aplikasi, tidak mengubah nama akun AI aslinya.</div>
   <div class="editPreview"><span class="ava" style="background:${state.editColor}">${esc(state.editIcon)}</span><div><b>${esc(state.editName||a.name)}</b><div class="muted">${esc(a.role)}</div></div></div>
   <label>Nama akun</label><input type="text" id="editName" value="${esc(state.editName)}" maxlength="32" placeholder="Contoh: Pekerja 1">
   <label>Pilih icon</label><div class="iconGrid">${icons.map(x=>`<button class="iconPick ${state.editIcon===x?'sel':''}" data-icon="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -160,16 +160,16 @@ function render(){
  document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{state.screen=b.dataset.screen;state.notice='';render()});
  const b=$('body');
  if(state.screen==='accounts'){
-  b.innerHTML=`<div class="summary"><div class="ring"><div><strong>${state.accounts.length}/10</strong><small>${tr('akun','accounts')}</small></div></div><div><div class="sumTitle">Muse</div><div class="lime">${state.accounts.length} ${tr('akun siap dipakai','accounts ready')}</div><div class="muted">${tr('Sesi tiap akun Muse terpisah dan tersimpan di slotnya sendiri.','Each Muse account session is separate and stored in its own slot.')}</div></div></div>
-  <div class="heroStats"><div class="heroStat"><b>${state.accounts.length}</b><span>${tr('Akun Muse','Muse Accounts')}</span></div><div class="heroStat"><b>5</b><span>${tr('AI Tim Aktif','Active Team AIs')}</span></div><div class="heroStat"><b>1</b><span>${tr('Eksekutor Final','Final Executor')}</span></div></div>
-  <div class="two"><button class="bigBtn" id="goBroadcast">▶ Broadcast</button><button class="bigBtn" id="goTalk">Muse Talk</button></div>
+  b.innerHTML=`<div class="summary"><div class="ring"><div><strong>${state.accounts.length}/10</strong><small>${tr('akun','accounts')}</small></div></div><div><div class="sumTitle">AI</div><div class="lime">${state.accounts.length} ${tr('akun siap dipakai','accounts ready')}</div><div class="muted">${tr('Sesi tiap akun AI terpisah dan tersimpan di slotnya sendiri.','Each AI account session is separate and stored in its own slot.')}</div></div></div>
+  <div class="heroStats"><div class="heroStat"><b>${state.accounts.length}</b><span>${tr('Akun AI','AI Accounts')}</span></div><div class="heroStat"><b>5</b><span>${tr('AI Tim Aktif','Active Team AIs')}</span></div><div class="heroStat"><b>1</b><span>${tr('Eksekutor Final','Final Executor')}</span></div></div>
+  <div class="two"><button class="bigBtn" id="goBroadcast">▶ Broadcast</button><button class="bigBtn" id="goTalk">AI Talk</button></div>
   <div class="quickRow"><button class="quick" id="qCmd"><span>⚡</span>${tr('Perintah Cepat','Quick Command')}</button><button class="quick" id="qTeam"><span>◉</span>${tr('Tim AI','AI Team')}</button><button class="quick" id="qAct"><span>≡</span>${tr('Aktivitas','Activity')}</button></div>
-  <div class="searchRow"><input type="text" id="accSearch" placeholder="${tr('Cari akun Muse...','Search Muse accounts...')}"></div>
+  <div class="searchRow"><input type="text" id="accSearch" placeholder="${tr('Cari akun AI...','Search AI accounts...')}"></div>
   <div class="filterChips">${[['all',tr('Semua','All')],['fav','★ '+tr('Favorit','Favorites')],['ready',tr('Siap Pakai','Ready')],['new',tr('Belum Login','Not Logged In')]].map(f=>`<button class="fchip ${state.filter===f[0]?'on':''}" data-filter="${f[0]}">${f[1]}</button>`).join('')}</div>
-  <div class="secHead"><h3>${tr('Akun Muse','Muse Accounts')}</h3><span>${state.accounts.length} ${tr('terhubung','connected')}</span></div>
+  <div class="secHead"><h3>${tr('Akun AI','AI Accounts')}</h3><span>${state.accounts.length} ${tr('terhubung','connected')}</span></div>
   ${state.notice?`<div class="notice">${esc(state.notice)}</div>`:''}<div class="${state.layout}">${state.accounts.map((a,i)=>({a,i})).filter(x=>state.filter==='all'||(state.filter==='fav'&&state.favorites.includes(x.i))||(state.filter==='ready'&&x.a.usage!==null)||(state.filter==='new'&&x.a.usage===null)).map(x=>accountCard(x.a,x.i)).join('')}<button class="add" id="addAcc"><span>+</span>${tr('Tambahkan Akun','Add Account')}</button></div>
   <div class="notice">${tr('Klik kartu untuk masuk ke tampilan kerja. Klik icon akun atau tombol Edit untuk ganti icon dan rename.','Tap a card to open its workspace. Tap the account icon or Edit button to change its icon and name.')}</div><div class="secHead"><h3>${tr('Aktivitas Terbaru','Recent Activity')}</h3><span>${tr('hari ini','today')}</span></div>
-  ${[['G','#22c55e',tr('Guga siap eksekusi final','Guga ready for final execution'),tr('Keputusan Tim 5 Muse menunggu tombol eksekusi.','Team of 5 Muse decision is waiting for execution.')],['N','#f97316',tr('Nova menetapkan keputusan','Nova set the decision'),tr('MVP dipilih, owner tiap bagian sudah dibagi.','MVP chosen, owners assigned for each part.')],['★','#facc15',tr('Akun favorit dipin','Favorite account pinned'),tr('Tekan bintang di kartu untuk pin akun penting.','Tap the star on a card to pin important accounts.')]].map(x=>`<div class="feedItem"><span class="feedDot" style="background:${x[1]}">${x[0]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></div>`).join('')}
+  ${[['G','#22c55e',tr('Guga siap eksekusi final','Guga ready for final execution'),tr('Keputusan Tim 5 AI menunggu tombol eksekusi.','Team of 5 AI decision is waiting for execution.')],['N','#f97316',tr('Nova menetapkan keputusan','Nova set the decision'),tr('MVP dipilih, owner tiap bagian sudah dibagi.','MVP chosen, owners assigned for each part.')],['★','#facc15',tr('Akun favorit dipin','Favorite account pinned'),tr('Tekan bintang di kartu untuk pin akun penting.','Tap the star on a card to pin important accounts.')]].map(x=>`<div class="feedItem"><span class="feedDot" style="background:${x[1]}">${x[0]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></div>`).join('')}
   <div class="ideaCard"><b>💡 ${tr('Saran fitur berikutnya','Suggested next features')}</b><ul style="margin:8px 0 0;padding-left:19px">
   <li>${tr('Template perintah tugas (riset, coding, konten, laporan)','Task command templates (research, coding, content, reports)')}</li>
   <li>${tr('Jadwal Broadcast otomatis pagi/sore','Scheduled morning/evening broadcasts')}</li>
@@ -195,7 +195,7 @@ function render(){
    $('modalBack').onclick=e=>{if(e.target.id==='modalBack'){state.editing=null;render()}};
    $('saveEdit').onclick=()=>{const a=state.accounts[state.editing];a.name=nameInp.value.trim()||a.name;a.icon=state.editIcon;a.color=state.editColor;state.editing=null;state.notice=tr('Icon dan nama akun “'+a.name+'” berhasil disimpan.','Icon and name for “'+a.name+'” saved.');render()};}
 
-  $('addAcc').onclick=()=>{if(state.accounts.length>=10)return;const n=state.accounts.length+1;state.accounts.push({name:tr('Akun ','Account ')+n,role:tr('Pekerja Muse ','Muse Worker ')+n,last:tr('Belum login','Not logged in'),color:'#94a3b8',usage:null,opened:'Belum pernah dibuka'});render()};
+  $('addAcc').onclick=()=>{if(state.accounts.length>=10)return;const n=state.accounts.length+1;state.accounts.push({name:tr('Akun ','Account ')+n,role:tr('Pekerja AI ','AI Worker ')+n,last:tr('Belum login','Not logged in'),color:'#94a3b8',usage:null,opened:'Belum pernah dibuka'});render()};
  }
  if(state.screen==='worker'){
   const a=state.accounts[state.worker]||state.accounts[0];
@@ -234,11 +234,11 @@ function render(){
    <div class="card" style="background:#10182b;border-color:#263452"><b>Mode Gelap (Dark Navy)</b><div class="muted">Tema kontras nyaman di mata</div></div>
    <div class="wmember"><div class="grow"><b>Diskusi Otomatis Multi-AI</b><small>AI saling menanggapi saat post ke @Semua</small></div><button class="switch on"></button></div>
    <div class="wmember"><div class="grow"><b>Eksekusi Final oleh Guga</b><small>Hanya akun ini yang mengeksekusi keputusan final</small></div><button class="switch on"></button></div>
-   <div class="card" style="background:#10182b;border-color:#263452"><b>Muse Workspace</b><div class="muted">5+ agen AI + tombol Eksekusi Final oleh Guga</div></div>`;
+   <div class="card" style="background:#10182b;border-color:#263452"><b>AI Workspace</b><div class="muted">5+ agen AI + tombol Eksekusi Final oleh Guga</div></div>`;
   }
   b.innerHTML=`<div class="workWrap">
    <button class="back" id="back">‹ ${tr('Kembali ke Daftar Akun','Back to Accounts')}</button>
-   <div class="workHead"><div><div class="workTitle">${tr('Tim 5 Muse — Proyek Baru','Team of 5 Muse — New Project')}</div><div class="workOnline"><b>● ${active.length} AI online</b> · ${tr('Kolaborasi Aktif','Active Collaboration')} · ${tr('Akun','Account')} ${esc(a.name)}</div></div><div class="stack">${state.team.map(m=>`<span style="background:${m.color};opacity:${m.on?1:.35}">${ini(m.name)}</span>`).join('')}</div></div>
+   <div class="workHead"><div><div class="workTitle">${tr('Tim 5 AI — Proyek Baru','Team of 5 AI — New Project')}</div><div class="workOnline"><b>● ${active.length} AI online</b> · ${tr('Kolaborasi Aktif','Active Collaboration')} · ${tr('Akun','Account')} ${esc(a.name)}</div></div><div class="stack">${state.team.map(m=>`<span style="background:${m.color};opacity:${m.on?1:.35}">${ini(m.name)}</span>`).join('')}</div></div>
    <div class="workNav">${[['chat','Chat'],['team','AI Team'],['activity',tr('Aktivitas','Activity')],['settings',tr('Setelan','Settings')]].map(t=>`<button data-worktab="${t[0]}" class="${state.workTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
    ${inner}
    /div>`;
@@ -246,7 +246,7 @@ function render(){
   document.querySelectorAll('[data-worktab]').forEach(x=>x.onclick=()=>{state.workTab=x.dataset.worktab;render()});
   document.querySelectorAll('[data-mention]').forEach(x=>x.onclick=()=>{state.mention=x.dataset.mention;render()});
   document.querySelectorAll('[data-toggle]').forEach(x=>x.onclick=()=>{const m=state.team[+x.dataset.toggle];m.on=!m.on;render()});
-  const addT=$('addTeam');if(addT)addT.onclick=()=>{const n=state.team.length+1;state.team.push({name:'Agen '+n,role:'AI Specialist',desc:'Agen tambahan di Muse Workspace',color:'#06b6d4',on:true});render()};
+  const addT=$('addTeam');if(addT)addT.onclick=()=>{const n=state.team.length+1;state.team.push({name:'Agen '+n,role:'AI Specialist',desc:'Agen tambahan di AI Workspace',color:'#06b6d4',on:true});render()};
   const replyFor=(m,topic,prev)=>{const t=topic.length>90?topic.slice(0,90)+'…':topic;const map={Aria:`Aku tangkap arahnya: “${t}”. Dari sisi konsep, kita buat pesannya terasa manusiawi dan gampang diingat.`,Orion:`Menanggapi @Aria: konsep itu bisa jalan asal fondasinya ringan. Mulai dari struktur paling sederhana dulu.`,Lyra:`Setuju dengan @Orion soal sederhana. Pengguna harus paham manfaatnya dalam beberapa detik.`,Atlas:`Aku cek dari sisi data untuk @Lyra: ukur sejak awal mana yang paling sering dipakai, jangan menebak.`,Nova:`Keputusan final tim, merangkum @Aria, @Orion, @Lyra, dan @Atlas: ambil versi paling sederhana yang tetap terasa hidup, ukur hasilnya, lalu kembangkan yang terbukti dipakai. Tekan tombol Eksekusi Final oleh Guga di bawah.`};return map[m.name]||`Sebagai ${m.role}, aku menanggapi ${prev?'@'+prev:'diskusi ini'} untuk “${t}” dan menyesuaikan dengan keputusan tim.`};
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const execBtn=$('execBtn');
@@ -267,11 +267,11 @@ function render(){
   $('back').onclick=()=>{state.screen='accounts';render()};
   document.querySelectorAll('[data-template]').forEach(x=>x.onclick=()=>{state.broadcastText=x.dataset.template+': tolong laporkan status tugasmu saat ini.';render()});
   document.querySelectorAll('[data-check]').forEach(x=>x.onclick=()=>{const i=+x.dataset.check;state.broadcastText=$('bcText').value;state.selected=state.selected.includes(i)?state.selected.filter(y=>y!==i):[...state.selected,i];render()});
-  $('sendBc').onclick=()=>{const t=$('bcText').value.trim();state.notice=t?('Preview: pesan “'+t+'” siap dikirim ke '+state.selected.length+' akun Muse terpilih.'):'Tulis pesannya dulu, Bos.';state.broadcastText=t;render()};
+  $('sendBc').onclick=()=>{const t=$('bcText').value.trim();state.notice=t?('Preview: pesan “'+t+'” siap dikirim ke '+state.selected.length+' akun AI terpilih.'):'Tulis pesannya dulu, Bos.';state.broadcastText=t;render()};
   $('wakeAll').onclick=()=>{state.notice='Preview: semua slot akun dibangunkan dan siap menerima perintah.';render()};
  }
  if(state.screen==='talk'){
-  b.innerHTML=`<button class="back" id="back">‹ ${tr('Kembali','Back')}</button><div class="pageTitle">MUSE TALK</div><div class="pageSub">${tr('SEMUA AKUN DALAM SATU OBROLAN','ALL ACCOUNTS IN ONE CHAT')}</div>
+  b.innerHTML=`<button class="back" id="back">‹ ${tr('Kembali','Back')}</button><div class="pageTitle">AI TALK</div><div class="pageSub">${tr('SEMUA AKUN DALAM SATU OBROLAN','ALL ACCOUNTS IN ONE CHAT')}</div>
   <div class="card"><b>${tr('Ruang diskusi antar-akun','Cross-account discussion room')}</b><p class="muted">Bos memberi perintah ke @Semua, tiap akun menjawab dari slotnya, lalu akun Figuring existence mengeksekusi final.</p></div>
   ${state.accounts.map((a,i)=>`<div class="checkRow" data-talk="${i}"><span class="ava" style="background:${a.color}">${esc(a.icon||initials(a.name))}</span><div class="grow"><b>${esc(a.name)}</b><div class="muted">${esc(a.role)}</div></div><span class="active">● online</span></div>`).join('')}
   <button class="primary" id="startTalk">${tr('Mulai Obrolan @Semua','Start @All Chat')}</button>
@@ -301,7 +301,7 @@ function render(){
   <div class="secHead"><h3>${tr('Tema','Theme')}</h3><span>${esc(state.theme)}</span></div>
   <div class="themes">${[['Dark Lime','#a3e635'],['Midnight Blue','#38bdf8'],['Purple Galaxy','#c084fc'],['Aurora Dark','#2dd4bf'],['Light Clean','#65a30d']].map(t=>`<button class="theme ${state.theme===t[0]?'sel':''}" data-theme="${t[0]}"><b>${t[0]}</b><div class="swatches"><i style="background:${t[1]}"></i><i style="background:#26331d"></i><i style="background:#f2f7e9"></i></div></button>`).join('')}</div>
   <div class="card"><b>${tr('Jaga slot tetap hidup','Keep slots alive')}</b><div class="muted">${tr('Membantu Android tidak menutup slot hangat di latar belakang.','Helps Android keep warm slots running in the background.')}</div></div>
-  <div class="card"><b>${tr('Tentang FE Muse Hub','About FE Muse Hub')}</b><div class="muted">${tr('Versi preview fullscreen 0.2 — tema, bahasa, dan icon akun aktif.','Fullscreen preview version 0.2 — theme, language, and account icons are active.')}</div></div>`;
+  <div class="card"><b>${tr('Tentang FE Hub','About FE Hub')}</b><div class="muted">${tr('Versi preview fullscreen 0.2 — tema, bahasa, dan icon akun aktif.','Fullscreen preview version 0.2 — theme, language, and account icons are active.')}</div></div>`;
   document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>{state.lang=x.dataset.lang;render()});
   document.querySelectorAll('[data-layout]').forEach(x=>x.onclick=()=>{state.layout=x.dataset.layout;render()});
   document.querySelectorAll('[data-theme]').forEach(x=>x.onclick=()=>{state.theme=x.dataset.theme;render()});
