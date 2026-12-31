@@ -281,6 +281,26 @@ button,input,textarea,select{max-width:100%;font:inherit}
  .composerWrap{bottom:0}
 }
 @media (min-width:1600px){.body>*{max-width:1320px}.workWrap>*{max-width:1020px}}
+
+/* Responsif penuh menyesuaikan device */
+@media (min-width:700px) and (max-width:1023px){
+ .body{padding:20px 28px 28px}
+ .body>*{max-width:820px;margin-left:auto;margin-right:auto}
+ .top{padding-left:28px;padding-right:28px}
+ .nav{max-width:640px;margin-left:auto;margin-right:auto;width:calc(100% - 56px)}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .themes,.featureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .workWrap{margin:-20px -28px -28px;padding:20px 28px 24px}
+ .emptyState{min-height:64vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .emptyState .primary{width:auto;min-width:280px;padding-left:34px;padding-right:34px}
+}
+@media (min-width:481px) and (max-width:699px){
+ .body{padding:12px 20px 24px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workWrap{margin:-12px -20px -24px;padding:14px 20px 20px}
+}
+@media (min-width:1920px){.body>*{max-width:1440px}.app{grid-template-columns:300px minmax(0,1fr)}}
 </style></head><body>
 <div class="app">
  <div class="top"><div class="brand">FE HUB</div></div>
