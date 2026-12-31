@@ -4,7 +4,7 @@
 <style>
 :root{--bg:#060a05;--surface:#10160c;--surface2:#16200f;--border:#26331d;--border2:#2c3b22;--text:#f2f7e9;--muted:#aebfa0;--accent:#a3e635;--onAccent:#162006;--summary1:#1c2b10}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.app{height:100dvh;display:flex;flex-direction:column;max-width:100%;margin:auto;background:var(--bg)}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:100%;margin:auto;background:var(--bg)}
 @media(min-width:700px){.app{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
 .brand{font-size:20px;font-weight:900;letter-spacing:.4px}.brand b{color:var(--accent)}.bell{width:40px;height:40px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer}
@@ -245,10 +245,11 @@ button,input,textarea,select{max-width:100%;font:inherit}
 </style></head><body>
 <div class="app">
  <div class="top"><div class="brand">FE HUB</div></div>
- <div class="body" id="body"></div>
- <div class="nav" id="nav"></div>
+ <div class="body" id="body"><div style="text-align:center;padding:44px 12px 10px"><div style="width:84px;height:84px;margin:0 auto 16px;border-radius:24px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(145deg,#a3e635,#22c55e 45%,#7c3aed)">FE</div><div style="font-size:23px;font-weight:900">Belum ada akun</div><p class="muted" style="margin:10px auto 20px;max-width:340px">Tambahkan akun pertamamu, lalu login muse.ai / ChatGPT / Gemini / Claude di slotnya. Role terisi otomatis dan bisa di-edit.</p><button class="primary" id="addAccStatic">＋ Tambah Akun</button><p class="muted" id="loadNote" style="margin-top:14px">Memuat…</p></div></div>
+ <div class="nav" id="nav"><button class="on"><span class="navIco">👤</span>Akun</button><button><span class="navIco">📈</span>Monitor</button><button><span class="navIco">▦</span>Sesi</button><button><span class="navIco">⚙</span>Pengaturan</button></div>
 </div>
 <script>
+window.addEventListener('error',function(e){var n=document.getElementById('loadNote');if(n)n.textContent='Ada kendala memuat: '+(e.message||'error')+'. Coba refresh halaman.';});
 let state={editing:null,editName:'',editRole:'',editIcon:'',editColor:'',editAvatar:null,editCustom:null,editLoginUrl:'https://muse.ai',screen:'accounts',layout:'grid',selected:[],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',switcher:false,autoApprove:false,apiBank:false,
  accounts:[],
  chats:{},workTab:'chat',mention:'Semua',busy:false,editTeam:null,decisionReady:false,execStatus:'ready',execStep:0,
@@ -659,5 +660,5 @@ const runExec=async()=>{if(state.execStatus!=='ready')return;state.execStatus='r
  state._forceBottom=false;_lastRenderKey=_key;_prevMsgCount=state.workMsgs.length;
 }
 const _fs=$('fsBtn');if(_fs)_fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
-render();
+try{render()}catch(err){var b=document.getElementById('body');if(b)b.innerHTML='<div style="padding:30px 16px;text-align:center"><div style="font-size:22px;font-weight:900">Ada kendala memuat</div><p class="muted">'+String(err&&err.message||err)+'</p><button class="primary" onclick="location.reload()">Muat Ulang</button></div>'}
 </script></body></html>
