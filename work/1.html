@@ -176,7 +176,7 @@ let state={editing:null,editName:'',editIcon:'',editColor:'',editAvatar:null,edi
   {name:'Akun 3',avatar:5,icon:'🤖',role:'Pekerja AI 3',last:'Terakhir aktif kemarin',color:'#38bdf8',usage:null,opened:'3x dibuka • 30 Des, 16:47'},
   {name:'Bloom haven',avatar:1,icon:'🌸',role:'Pekerja AI 4',last:'Terakhir aktif kemarin',color:'#c084fc',usage:null,opened:'3x dibuka • 30 Des, 22:47'},
   {name:'Akun 5',avatar:9,icon:'🚀',role:'Pekerja AI 5',last:'Terakhir aktif kemarin',color:'#facc15',usage:null,opened:'1x dibuka • 30 Des, 16:54'}],
- chats:{},workTab:'chat',mention:'Semua',busy:false,decisionReady:true,execStatus:'ready',execStep:0,
+ chats:{},workTab:'chat',mention:'Semua',busy:false,editTeam:null,decisionReady:true,execStatus:'ready',execStep:0,
  team:[
   {name:'Aria',role:'Creative Director',desc:'Ahli konsep, nama, storytelling, dan brand',color:'#8b5cf6',on:true},
   {name:'Orion',role:'Tech Architect',desc:'Menyusun arsitektur sistem, API, dan risiko teknis',color:'#0ea5e9',on:true},
@@ -202,8 +202,8 @@ const avaInner=a=>a.customAvatar?`<img src="${a.customAvatar}" alt="">`:(typeof 
 const logHistory=(title,detail)=>{state.history.unshift({title,detail,time:new Date().toLocaleString('id-ID')});state.history=state.history.slice(0,50)};
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
-function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites,history:state.history,schedules:state.schedules}))}catch(e){}}
-try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));if(Array.isArray(saved.favorites))state.favorites=saved.favorites;if(Array.isArray(saved.history))state.history=saved.history;if(Array.isArray(saved.schedules))state.schedules=saved.schedules;}}catch(e){}
+function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts,favorites:state.favorites,history:state.history,schedules:state.schedules,team:state.team}))}catch(e){}}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));if(Array.isArray(saved.favorites))state.favorites=saved.favorites;if(Array.isArray(saved.history))state.history=saved.history;if(Array.isArray(saved.schedules))state.schedules=saved.schedules;if(Array.isArray(saved.team)&&saved.team.length)state.team=saved.team;}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -389,8 +389,8 @@ function render(){
    <div class="composer"><input type="text" id="workInput" placeholder="${tr('Ketik pesan atau @mention AI...','Type a message or @mention an AI...')}"><button class="send" id="workSend">➤</button></div>`;
   }
   if(state.workTab==='team'){
-   inner=`<h3>${tr('Anggota AI','AI Members')} <span class="wrole">${state.team.length}</span></h3><div class="muted">${tr('Post ke @Semua dan semua yang aktif ikut berdiskusi. Keputusan final dieksekusi Guga.','Post to @All and every active AI joins the discussion. Guga executes the final decision.')}</div>`+
-   state.team.map((m,i)=>`<div class="wmember"><div class="wava" style="background:${m.color};border-radius:14px">${ini(m.name)}</div><div class="grow"><b>${esc(m.name)}</b><span class="wrole">${esc(m.role)}</span><small>${esc(m.desc)}</small></div><button class="switch ${m.on?'on':''}" data-toggle="${i}"></button></div>`).join('')+
+   inner=`<h3>${tr('Anggota AI','AI Members')} <span class="wrole">${state.team.length}</span></h3><div class="muted">${tr('Post ke @Semua dan semua yang aktif ikut berdiskusi. Tekan ✎ Edit Role untuk mengatur nama, jabatan, keahlian, dan instruksi kerja tiap pekerja. Laporan final dieksekusi Guga setelah kamu OK.','Post to @All and every active AI joins the discussion. Guga executes the final decision.')}</div>`+
+   state.team.map((m,i)=>`<div class="wmember"><div class="wava" style="background:${m.color};border-radius:14px">${ini(m.name)}</div><div class="grow"><b>${esc(m.name)}</b><span class="wrole">${esc(m.role)}</span><small>${esc(m.desc)}</small>${m.instruction?`<small>📝 ${esc(m.instruction)}</small>`:''}<button class="sheetBtn" data-editteam="${i}" style="margin-top:8px;padding:9px">✎ Edit Role</button></div><button class="switch ${m.on?'on':''}" data-toggle="${i}"></button></div>`).join('')+
    `<div class="wmember"><div class="wava" style="background:#22c55e;border-radius:14px">G</div><div class="grow"><b>Guga</b><span class="wrole">Eksekutor Final</span><small>Akun ${esc(a.name)} — mengeksekusi keputusan tim</small></div><span class="wrole">${tr('Selalu aktif','Always active')}</span></div>
    <button class="ghost" id="addTeam">＋ Tambah Akun AI Baru (Agen ke-${state.team.length+1})</button>`;
   }
@@ -417,6 +417,12 @@ function render(){
   document.querySelectorAll('[data-worktab]').forEach(x=>x.onclick=()=>{state.workTab=x.dataset.worktab;render()});
   document.querySelectorAll('[data-mention]').forEach(x=>x.onclick=()=>{state.mention=x.dataset.mention;render()});
   document.querySelectorAll('[data-toggle]').forEach(x=>x.onclick=()=>{const m=state.team[+x.dataset.toggle];m.on=!m.on;render()});
+  document.querySelectorAll('[data-editteam]').forEach(x=>x.onclick=()=>{state.editTeam=+x.dataset.editteam;render()});
+  document.querySelectorAll('[data-rolepreset]').forEach(x=>x.onclick=()=>{$('teamRole').value=x.dataset.rolepreset});
+  const saveTeam=$('saveTeam');if(saveTeam)saveTeam.onclick=()=>{const m=state.team[state.editTeam];m.name=$('teamName').value.trim()||m.name;m.role=$('teamRole').value.trim()||m.role;m.desc=$('teamDesc').value.trim()||m.desc;m.instruction=$('teamInstruction').value.trim();state.editTeam=null;state.notice='Role '+m.name+' ('+m.role+') berhasil disimpan.';render()};
+  const cancelTeam=$('cancelTeam');if(cancelTeam)cancelTeam.onclick=()=>{state.editTeam=null;render()};
+  const teamBack=$('teamBack');if(teamBack)teamBack.onclick=e=>{if(e.target.id==='teamBack'){state.editTeam=null;render()}};
+  const resetTeam=$('resetTeam');if(resetTeam)resetTeam.onclick=()=>{state.team=[{name:'Aria',role:'Creative Director',desc:'Ahli konsep, nama, storytelling, dan brand',color:'#8b5cf6',on:true},{name:'Orion',role:'Tech Architect',desc:'Ahli arsitektur sistem, coding, performa, dan keamanan',color:'#0ea5e9',on:true},{name:'Lyra',role:'UI/UX Designer',desc:'Ahli UI/UX, alur pengguna, dan desain antarmuka',color:'#ec4899',on:true},{name:'Atlas',role:'Data Analyst',desc:'Ahli data, metrik, retensi, dan peluang pasar',color:'#f59e0b',on:true},{name:'Nova',role:'Project Lead',desc:'Pemimpin proyek: prioritas, keputusan, dan laporan final',color:'#22c55e',on:true}];state.editTeam=null;state.notice='Role tim dikembalikan ke bawaan.';render()};
   const addT=$('addTeam');if(addT)addT.onclick=()=>{const n=state.team.length+1;state.team.push({name:'Agen '+n,role:'AI Specialist',desc:'Agen tambahan di AI Workspace',color:'#06b6d4',on:true});render()};
 const replyFor=(m,topic,prev,round)=>{const t=topic.length>80?topic.slice(0,80)+'…':topic;
    const r1={Aria:`Aku mulai dari konsepnya. Untuk “${t}”, sudut paling menarik menurutku: buat manfaatnya terasa dalam 5 detik pertama, dengan bahasa santai yang gampang diingat. @Orion, menurutmu fondasi teknis paling ringannya apa?`,
@@ -497,7 +503,15 @@ const replyFor=(m,topic,prev,round)=>{const t=topic.length>80?topic.slice(0,80)+
  }
 
  document.body.classList.toggle('focusMode',!!state.focus);
- b.insertAdjacentHTML('beforeend',(state.focus?`<button class="exitFocus" id="exitFocus">🎯 ${tr('Keluar Mode Fokus','Exit Focus Mode')}</button>`:'')+featurePanel()+`<button class="fab" id="fabSwitch" aria-label="${tr('Ganti akun','Switch account')}"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2" fill="rgba(255,255,255,.25)"/><path d="M3.5 19c.7-2.6 2.4-4 4.5-4 1 0 1.9.3 2.6.9"/><path d="M15 5h5.5M18 2.5L20.5 5 18 7.5"/><path d="M20.5 13H15M18 10.5L15.5 13l2.5 2.5"/><circle cx="16.5" cy="17.5" r="2.4" fill="rgba(255,255,255,.25)"/></svg></button>`+switcherSheet());
+ b.insertAdjacentHTML('beforeend',(state.focus?`<button class="exitFocus" id="exitFocus">🎯 ${tr('Keluar Mode Fokus','Exit Focus Mode')}</button>`:'')+featurePanel()+(state.editTeam!==null&&state.team[state.editTeam]?(()=>{const m=state.team[state.editTeam];return `<div class="panelBack" id="teamBack"><div class="panel"><h3>✎ Edit Role — ${esc(m.name)}</h3><div class="muted">Atur cara pekerja ini bekerja di tim. Perubahan tersimpan di perangkat dan dipakai di diskusi berikutnya.</div>
+ <label style="display:block;font-weight:800;margin:14px 0 7px">Nama pekerja</label><input type="text" id="teamName" value="${esc(m.name)}">
+ <label style="display:block;font-weight:800;margin:14px 0 7px">Jabatan / Role</label><input type="text" id="teamRole" value="${esc(m.role)}" placeholder="Contoh: Ahli Marketing">
+ <label style="display:block;font-weight:800;margin:14px 0 7px">Keahlian</label><input type="text" id="teamDesc" value="${esc(m.desc)}" placeholder="Contoh: Ahli iklan, konten viral, dan penjualan">
+ <label style="display:block;font-weight:800;margin:14px 0 7px">Instruksi kerja khusus</label><input type="text" id="teamInstruction" value="${esc(m.instruction||'')}" placeholder="Contoh: Selalu beri 3 pilihan dan rekomendasi terbaik">
+ <div class="chips">${['Ahli Marketing','Ahli Coding','Ahli Desain','Ahli Data','Ahli Konten','Project Lead'].map(r=>`<button class="chip" data-rolepreset="${r}">${r}</button>`).join('')}</div>
+ <button class="galleryBtn" id="saveTeam">💾 Simpan Role</button>
+ <button class="sheetBtn" id="resetTeam">↺ Kembalikan Role Bawaan Tim</button>
+ <button class="sheetBtn" id="cancelTeam">× Batal</button></div></div>`})():'')+`<button class="fab" id="fabSwitch" aria-label="${tr('Ganti akun','Switch account')}"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2" fill="rgba(255,255,255,.25)"/><path d="M3.5 19c.7-2.6 2.4-4 4.5-4 1 0 1.9.3 2.6.9"/><path d="M15 5h5.5M18 2.5L20.5 5 18 7.5"/><path d="M20.5 13H15M18 10.5L15.5 13l2.5 2.5"/><circle cx="16.5" cy="17.5" r="2.4" fill="rgba(255,255,255,.25)"/></svg></button>`+switcherSheet());
  document.querySelectorAll('[data-panel]').forEach(x=>x.onclick=()=>{state.panel=x.dataset.panel;render()});
  const focusBtn=$('focusBtn');if(focusBtn)focusBtn.onclick=()=>{state.focus=true;render()};
  const exitFocus=$('exitFocus');if(exitFocus)exitFocus.onclick=()=>{state.focus=false;render()};
