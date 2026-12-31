@@ -552,8 +552,7 @@ function render(){
   b.innerHTML=`<div class="workWrap">
    <button class="back" id="back">‹ ${tr('Kembali ke Daftar Akun','Back to Accounts')}</button>
    <div class="workHead"><div><div class="workTitle">${tr('Tim 5 AI — Proyek Baru','Team of 5 AI — New Project')}</div><div class="workOnline"><b>● ${active.length} AI online</b> · ${tr('Kolaborasi Aktif','Active Collaboration')} · ${tr('Akun','Account')} ${esc(a.name)}</div></div><div class="stack">${state.team.map(m=>`<span style="background:${m.color};opacity:${m.on?1:.35}">${ini(m.name)}</span>`).join('')}</div></div>
-   <a class="loginBtn" href="${esc(a.loginUrl||'https://muse.ai')}" target="_blank" rel="noopener">🌐 ${tr('Login / Buka','Log in / Open')} ${esc((a.loginUrl||'https://muse.ai').replace(/^https?:\/\//,''))} — ${esc(a.name)}</a>
-   <div class="loginNote">${tr('Di aplikasi Android, muse.ai dibuka di dalam slot akun ini dengan sesi login terpisah dari akun lain.','In the Android app, muse.ai opens inside this account slot with a login session separate from other accounts.')}</div>
+   ${a.loggedIn?'':`<a class=\"loginBtn\" href=\"${esc(a.loginUrl||'https://muse.ai')}\" target=\"_blank\" rel=\"noopener\">🌐 ${tr('Login / Buka','Log in / Open')} ${esc((a.loginUrl||'https://muse.ai').replace(/^https?:\/\//,''))} — ${esc(a.name)}</a><div class=\"loginNote\">${tr('Login tiap slot lewat alamat ini dengan sesi terpisah dari akun lain.','Each slot logs in via this address with a separate session.')}</div>`}
    <div class="workNav">${[['chat','Chat'],['team','AI Team'],['activity',tr('Aktivitas','Activity')],['settings',tr('Setelan','Settings')]].map(t=>`<button data-worktab="${t[0]}" class="${state.workTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
    ${inner}
    /div>`;
