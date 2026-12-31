@@ -197,6 +197,7 @@ function editModal(){
   <button class="sheetBtn" id="deleteAvatar">🗑 ${tr('Hapus Custom Avatar','Delete Custom Avatar')}</button>
 <label>Nama akun</label><input type="text" id="editName" value="${esc(state.editName)}" maxlength="32" placeholder="Contoh: Pekerja 1">
   <label>${tr('Alamat login (custom)','Login address (custom)')}</label><input type="text" id="editLoginUrl" value="${esc(state.editLoginUrl)}" placeholder="https://muse.ai"><div class="muted" style="margin-top:7px">${tr('Bawaan: https://muse.ai — bisa diganti alamat lain untuk slot akun ini.','Default: https://muse.ai — can be changed for this account slot.')}</div>
+  <div class="chips">${[['muse.ai','https://muse.ai'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai']].map(p=>`<button class="chip" data-login-preset="${p[1]}">${p[0]}</button>`).join('')}</div>
   <label>Pilih icon</label><div class="iconGrid">${icons.map(x=>`<button class="iconPick ${state.editIcon===x?'sel':''}" data-icon="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <label>Warna icon</label><div class="colorGrid">${colors.map(c=>`<button class="colorPick ${state.editColor===c?'sel':''}" data-color="${c}" style="background:${c}" aria-label="Warna ${c}"></button>`).join('')}</div>
   <div class="modalBtns"><button class="ghost" id="cancelEdit" style="margin:0">× Batal</button><button class="primary" id="saveEdit" style="margin:0">Simpan</button></div>
@@ -269,6 +270,7 @@ function render(){
    $('galleryBtn').onclick=()=>$('avatarFile').click();
    $('avatarFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');const m=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);state.editName=nameInp.value;state.editCustom=c.toDataURL('image/jpeg',.85);render()};img.src=URL.createObjectURL(f)};
    $('deleteAvatar').onclick=()=>{state.editName=nameInp.value;state.editLoginUrl=$('editLoginUrl').value;state.editCustom=null;state.editAvatar=null;render()};
+   document.querySelectorAll('[data-login-preset]').forEach(x=>x.onclick=()=>{$('editLoginUrl').value=x.dataset.loginPreset});
    $('cancelEdit').onclick=()=>{state.editing=null;render()};
    $('modalBack').onclick=e=>{if(e.target.id==='modalBack'){state.editing=null;render()}};
    $('saveEdit').onclick=()=>{const a=state.accounts[state.editing];a.name=nameInp.value.trim()||a.name;a.icon=state.editIcon;a.color=state.editColor;a.avatar=state.editAvatar;a.customAvatar=state.editCustom;{let u=$('editLoginUrl').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;a.loginUrl=u||'https://muse.ai'}state.editing=null;state.notice=tr('Icon dan nama akun “'+a.name+'” berhasil disimpan.','Icon and name for “'+a.name+'” saved.');render()};}
