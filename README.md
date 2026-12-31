@@ -28,6 +28,7 @@ otomatis diupload ke sini menggantikan versi lama — link download-nya tetap sa
 | **Dompetku** | Android | Catatan keuangan pribadi multi-dompet (Kuliah/Kerja) | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **FE Screen** | Android + Windows | Hubungkan HP Android ke PC Windows: notifikasi, foto & file, clipboard, mirror layar | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **FE Remote** | Android + Windows | Remote PC dari HP, multi-monitor | [FE Files](https://figuringexistence.github.io/fe-projects/) |
+| **FE Hub** | Android | Pengelola banyak akun Muse dengan tim 5 pekerja AI | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 
 > Tombol **Download** di halaman FE Files selalu memberikan versi terbaru tiap aplikasi.
 
