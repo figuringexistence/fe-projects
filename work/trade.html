@@ -230,29 +230,32 @@ ul.reasons{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
   <section class="view" id="view-ea">
     <div class="card">
       <div class="row between">
-        <div><div class="bold" style="font-size:18px">EA Auto Buy</div><div class="muted">Grid averaging ETHUSDc • akun cent • jalan di MT5 lewat bridge</div></div>
-        <label class="switch" title="Aktifkan EA"><input type="checkbox" id="eaOn"><span></span></label>
+        <div><div class="bold" style="font-size:18px">EA Auto Buy — Entry Massal</div><div class="muted">Alat pasang banyak entry sekaligus: kamu tentukan pair, arah, harga awal, jarak, lot, dan jumlah entry. Eksekusi di MT5 lewat bridge.</div></div>
       </div>
       <div style="height:12px"></div>
       <div class="grid2">
-        <div><label>Pair</label><input type="text" id="eaSym" value="ETHUSDc"></div>
-        <div><label>Jarak grid ($)</label><input type="number" id="eaGrid" value="6" step="any" min="0.1"></div>
+        <div><label>Pair cent</label><input type="text" id="eaSym" value="ETHUSDc"></div>
+        <div><label>Arah entry</label><select id="eaDir"><option value="BUY">BUY — limit berjenjang ke bawah</option><option value="SELL">SELL — limit berjenjang ke atas</option></select></div>
+        <div><label>Jarak antar entry (harga)</label><input type="number" id="eaGrid" value="6" step="any" min="0.1"></div>
         <div><label>Lot cent tiap entry</label><input type="number" id="eaLot" value="0.10" step="0.01" min="0.01"></div>
-        <div><label>Maksimal entry</label><input type="number" id="eaMax" value="20" step="1" min="1" max="100"></div>
+        <div><label>Jumlah entry massal</label><input type="number" id="eaMax" value="20" step="1" min="1" max="100"></div>
         <div><label>TP per posisi (USC, 100 = $1)</label><input type="number" id="eaTP" value="100" step="any" min="0"></div>
         <div><label>Stop Loss</label><select id="eaSL"><option value="none">Tanpa SL</option><option value="basket">Basket SL (nanti)</option></select></div>
       </div>
       <div style="height:12px"></div>
-      <button class="btn" id="saveEA" style="width:100%">Simpan Setting EA</button>
-      <div class="muted" style="margin-top:8px">Setting tersimpan di perangkat ini. Mengaktifkan EA tetap terkunci sampai bridge MT5 terhubung.</div>
+      <div class="grid2"><button class="btn ghost" id="saveEA">Simpan Setting</button><button class="btn buy" id="placeMass">Pasang Entry Massal</button></div>
+      <div style="height:10px"></div>
+      <button class="btn ghost" id="cancelMass" style="width:100%">Hapus Semua Pending Entry Massal</button>
+      <div class="muted" style="margin-top:8px">Setting tersimpan di perangkat ini. Pasang/hapus entry massal terkunci sampai bridge MT5 terhubung — tidak ada order karangan.</div>
     </div>
     <div class="card">
-      <div class="row between wrap"><div class="bold" style="font-size:16px">Pratinjau Level Grid</div><span class="muted" id="gridBase">Harga dasar —</span></div>
+      <div class="row between wrap"><div class="bold" style="font-size:16px">Pratinjau Entry Massal</div><span class="muted" id="gridBase">Harga dasar —</span></div>
       <div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu untuk melihat level grid. Setelah bridge terhubung, harga ini terisi otomatis dari Exness. Ini pratinjau level, bukan order.</div>
       <div style="height:10px"></div>
       <label>Harga entry awal ETHUSDc (dari MT5)</label>
       <input type="number" id="eaBase" step="any" min="0" placeholder="Contoh: 1500">
       <div style="height:10px"></div>
+      <div class="grid4" id="gridSummary" style="margin-bottom:10px"></div>
       <div id="gridLevels"></div>
     </div>
   </section>
@@ -606,23 +609,36 @@ if($("fbUrl").value)$("bridgeInfo").textContent="Status: URL tersimpan, menunggu
 
 /* ---------- EA Auto Buy ---------- */
 const eaSaved=store.get("feTradeEA",null);
-if(eaSaved){$("eaSym").value=(eaSaved.sym==="ETHUSDC"?"ETHUSDc":eaSaved.sym);$("eaGrid").value=eaSaved.grid;$("eaLot").value=eaSaved.lot;$("eaMax").value=eaSaved.max;$("eaTP").value=(eaSaved.tp===1?100:eaSaved.tp);$("eaSL").value=eaSaved.sl}
-function eaSettings(){return{sym:$("eaSym").value.trim()||"ETHUSDc",grid:+$("eaGrid").value||6,lot:+$("eaLot").value||0.1,max:Math.max(1,Math.min(100,+$("eaMax").value||20)),tp:+$("eaTP").value||100,sl:$("eaSL").value}}
+if(eaSaved){$("eaSym").value=(eaSaved.sym==="ETHUSDC"?"ETHUSDc":eaSaved.sym);if(eaSaved.dir)$("eaDir").value=eaSaved.dir;$("eaGrid").value=eaSaved.grid;$("eaLot").value=eaSaved.lot;$("eaMax").value=eaSaved.max;$("eaTP").value=(eaSaved.tp===1?100:eaSaved.tp);$("eaSL").value=eaSaved.sl}
+function eaSettings(){return{sym:$("eaSym").value.trim()||"ETHUSDc",dir:$("eaDir").value,grid:+$("eaGrid").value||6,lot:+$("eaLot").value||0.1,max:Math.max(1,Math.min(100,+$("eaMax").value||20)),tp:+$("eaTP").value||100,sl:$("eaSL").value}}
 $("saveEA").onclick=()=>{store.set("feTradeEA",eaSettings());renderGrid();toast("Setting EA Auto Buy tersimpan")};
-["eaGrid","eaLot","eaMax"].forEach(id=>$(id).addEventListener("input",renderGrid));
-$("eaOn").addEventListener("change",e=>{
-  if(e.target.checked){e.target.checked=false;modal("EA belum bisa diaktifkan","EA Auto Buy jalan di <b>MT5 PC/VPS lewat bridge Firebase</b>. Selama bridge belum terhubung, EA tidak bisa diaktifkan dari sini dan tidak ada order yang dikirim.","Mengerti")}
-});
+["eaGrid","eaLot","eaMax","eaTP","eaSym"].forEach(id=>$(id).addEventListener("input",renderGrid));
+$("eaDir").addEventListener("change",renderGrid);
+$("placeMass").onclick=()=>{
+  const s=eaSettings(),base=+$("eaBase").value||null;
+  modal("Pasang Entry Massal "+s.dir+" "+s.sym,
+    s.max+" entry • lot cent "+s.lot.toFixed(2)+" tiap entry • jarak "+s.grid+" • TP "+s.tp+" USC per posisi"+(base?" • mulai harga "+fmt(base):"")+
+    "<br><br>⚠️ <b>Bridge MT5 belum terhubung</b>, jadi entry massal ini <b>tidak dipasang</b> ke Exness. Setelah EA bridge terhubung, tombol ini memasang semua pending entry sekaligus ke akun cent kamu dengan konfirmasi seperti ini.",
+    "Saya Mengerti");
+};
+$("cancelMass").onclick=()=>modal("Hapus Pending Entry Massal","⚠️ <b>Bridge MT5 belum terhubung</b>, jadi tidak ada pending order yang dihapus. Setelah terhubung, tombol ini menghapus semua pending entry massal dari EA ini saja, bukan posisi yang sudah terbuka.","Saya Mengerti");
 function renderGrid(){
   const s=eaSettings();
-  const bridgePrice=quotes.ETHUSDc?quotes.ETHUSDc.bid:null;
+  const bridgePrice=quotes[s.sym]?quotes[s.sym].bid:null;
   const base=bridgePrice||(+$("eaBase").value||null);
-  $("gridBase").textContent=base?("Harga dasar ETHUSDc "+fmt(base)+(bridgePrice?" (bridge MT5)":" (input manual)")):"Harga dasar — isi harga entry awal";
-  if(!base){$("gridLevels").innerHTML='<div class="muted">Isi harga entry awal ETHUSDc dari MT5 kamu, level grid langsung terhitung di sini.</div>';return}
+  const totalLot=s.lot*s.max,totalTP=s.tp*s.max,range=s.grid*Math.max(0,s.max-1);
+  $("gridSummary").innerHTML=
+    '<div class="stat"><div class="muted">Jumlah entry</div><div class="v">'+s.max+'</div></div>'+
+    '<div class="stat"><div class="muted">Total lot cent</div><div class="v">'+totalLot.toFixed(2)+'</div></div>'+
+    '<div class="stat"><div class="muted">Rentang harga</div><div class="v">'+fmt(range)+'</div></div>'+
+    '<div class="stat"><div class="muted">Total TP jika semua kena</div><div class="v">'+fmt(totalTP)+' USC</div></div>';
+  $("gridBase").textContent=base?("Harga awal "+s.sym+" "+fmt(base)+(bridgePrice?" (bridge MT5)":" (input manual)")):"Harga awal — isi harga entry awal";
+  if(!base){$("gridLevels").innerHTML='<div class="muted">Isi harga entry awal '+s.sym+' dari MT5 kamu, semua level entry massal langsung terhitung di sini.</div>';return}
+  const sign=s.dir==="SELL"?1:-1,type=s.dir==="SELL"?"Sell Limit":"Buy Limit";
   let html="";
   for(let i=0;i<s.max;i++){
-    const pr=base-i*s.grid;
-    html+='<div class="level"><span>Entry '+(i+1)+(i===0?" (awal)":" • turun "+fmt(i*s.grid))+'</span><b>'+fmt(pr)+'</b><span class="muted">'+s.lot.toFixed(2)+' lot cent • TP +'+s.tp+' USC</span></div>';
+    const pr=base+sign*i*s.grid;
+    html+='<div class="level"><span>Entry '+(i+1)+' • '+(i===0?"awal":type+" "+(sign>0?"naik ":"turun ")+fmt(i*s.grid))+'</span><b>'+fmt(pr)+'</b><span class="muted">'+s.lot.toFixed(2)+' lot cent • TP +'+s.tp+' USC</span></div>';
   }
   $("gridLevels").innerHTML=html;
 }
