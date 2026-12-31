@@ -233,13 +233,8 @@ button,input,textarea,select{max-width:100%;font:inherit}
  <div class="nav" id="nav"></div>
 </div>
 <script>
-let state={editing:null,editName:'',editIcon:'',editColor:'',editAvatar:null,editCustom:null,editLoginUrl:'https://muse.ai',screen:'accounts',layout:'grid',selected:[0,1,2,3,4],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',switcher:false,autoApprove:false,apiBank:false,
- accounts:[
-  {name:'Figuring existence',avatar:0,icon:'🦊',role:'Guga • Eksekutor Final',last:'Terakhir aktif 09.04',color:'#a3e635',usage:44,opened:'42x dibuka • 09.04'},
-  {name:'Yudianzer',avatar:2,icon:'🥷',role:'Pekerja AI 2',last:'Terakhir aktif kemarin',color:'#f97316',usage:0,opened:'14x dibuka • 30 Des, 23:02'},
-  {name:'Akun 3',avatar:5,icon:'🤖',role:'Pekerja AI 3',last:'Terakhir aktif kemarin',color:'#38bdf8',usage:null,opened:'3x dibuka • 30 Des, 16:47'},
-  {name:'Bloom haven',avatar:1,icon:'🌸',role:'Pekerja AI 4',last:'Terakhir aktif kemarin',color:'#c084fc',usage:null,opened:'3x dibuka • 30 Des, 22:47'},
-  {name:'Akun 5',avatar:9,icon:'🚀',role:'Pekerja AI 5',last:'Terakhir aktif kemarin',color:'#facc15',usage:null,opened:'1x dibuka • 30 Des, 16:54'}],
+let state={editing:null,editName:'',editRole:'',editIcon:'',editColor:'',editAvatar:null,editCustom:null,editLoginUrl:'https://muse.ai',screen:'accounts',layout:'grid',selected:[],broadcastText:'',notice:'',worker:null,theme:'Dark Lime',lang:'id',switcher:false,autoApprove:false,apiBank:false,
+ accounts:[],
  chats:{},workTab:'chat',mention:'Semua',busy:false,editTeam:null,decisionReady:true,execStatus:'ready',execStep:0,
  team:[
   {name:'Aria',role:'Creative Director',desc:'Ahli konsep, nama, storytelling, dan brand',color:'#8b5cf6',on:true},
@@ -247,13 +242,7 @@ let state={editing:null,editName:'',editIcon:'',editColor:'',editAvatar:null,edi
   {name:'Lyra',role:'UI/UX Designer',desc:'Fokus kenyamanan pengguna dan alur tampilan',color:'#ec4899',on:true},
   {name:'Atlas',role:'Data Analyst',desc:'Menganalisis metrik, tren pasar, dan prioritas data',color:'#10b981',on:true},
   {name:'Nova',role:'Project Lead',desc:'Merapikan timeline, prioritas fitur, dan keputusan',color:'#f97316',on:true}],
- workMsgs:[
-  {who:'Yudi',me:true,text:'@Semua Guys, aku kepikiran bikin aplikasi pengingat minum & kebiasaan harian khusus buat pekerja remote. Simpel tapi nggak ngebosenin. Menurut kalian gimana?',time:'08.52'},
-  {who:'Aria',text:'Suka banget idenya! Biar nggak kaku kayak alarm biasa, kita kasih persona “teman santai” di notifnya. Misalnya: “Ngoding terus nih, teguk air dulu biar otak nggak nge-lag.”',time:'08.53'},
-  {who:'Orion',text:'Setuju sama @Aria, tapi persona itu jangan bikin aplikasi berat. State simpan lokal dulu di perangkat biar hemat baterai dan tetap jalan offline, sinkronisasi opsional kalau user login.',time:'08.55'},
-  {who:'Lyra',text:'Nah, menyambung @Orion: tampilan utamanya cukup 1 widget lingkaran progres yang adem di mode gelap. Nggak usah kebanyakan menu biar orang langsung paham dalam 3 detik.',time:'08.54'},
-  {who:'Atlas',text:'Nambahin data buat @Lyra: pekerja remote biasanya paling sering lupa minum jam 10 pagi & 3 sore. Pengingat adaptif di jam rawan itu bakal bikin retensi naik jauh.',time:'08.56'},
-  {who:'Nova',text:'Keputusan final tim: minggu ini fokus MVP dulu — 1 layar utama (@Lyra), 10 copy notifikasi santai (@Aria), struktur offline-first (@Orion), dan tracking jam rawan (@Atlas). Kalau Yudi setuju, tekan tombol Eksekusi Final di bawah.',time:'08.57'}]};
+ workMsgs:[]};
 
 const THEMES={
  'Dark Lime':{bg:'#060a05',surface:'#10160c',surface2:'#16200f',border:'#26331d',border2:'#33451f',text:'#f2f7e9',muted:'#aebfa0',accent:'#a3e635',onAccent:'#162006',summary1:'#1c2b10'},
@@ -266,7 +255,7 @@ const avaInner=a=>a.customAvatar?`<img src="${a.customAvatar}" alt="">`:(typeof 
 const tr=(id,en)=>state.lang==='en'?en:id;
 function applyTheme(){const t=THEMES[state.theme]||THEMES['Dark Lime'];const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>r.setProperty('--'+k,v));document.documentElement.lang=state.lang;}
 function savePrefs(){try{localStorage.setItem('feHubPrefs',JSON.stringify({theme:state.theme,lang:state.lang,layout:state.layout,accounts:state.accounts}))}catch(e){}}
-try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length)state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));}}catch(e){}
+try{const saved=JSON.parse((localStorage.getItem('feHubPrefs')||localStorage.getItem('fe'+'Mu'+'seHubPrefs'))||'null');if(saved){if(THEMES[saved.theme])state.theme=saved.theme;if(saved.lang==='en'||saved.lang==='id')state.lang=saved.lang;if(saved.layout)state.layout=saved.layout;if(Array.isArray(saved.accounts)&&saved.accounts.length&&!(saved.accounts.length===5&&saved.accounts[0].name==='Figuring existence'&&!saved.accounts.some(a=>a.loggedIn)))state.accounts=saved.accounts.map((a,i)=>({...a,icon:a.icon||['🦊','🥷','🤖','🌸','🚀','⭐','🔥','💎','🌙','⚡'][i%10],avatar:(typeof a.avatar==='number'?a.avatar:[0,2,5,1,9,3,4,6,7,8][i%10]),role:String(a.role||'')}));}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -286,7 +275,7 @@ function editModal(){
   <button class="galleryBtn" id="galleryBtn">${tr('Ganti dari Galeri','Change from Gallery')}</button>
   <button class="sheetBtn" id="deleteAvatar">🗑 ${tr('Hapus Custom Avatar','Delete Custom Avatar')}</button>
 <label>Nama akun</label><input type="text" id="editName" value="${esc(state.editName)}" maxlength="32" placeholder="Contoh: Pekerja 1">
-  <label>${tr('Alamat login (custom)','Login address (custom)')}</label><input type="text" id="editLoginUrl" value="${esc(state.editLoginUrl)}" placeholder="https://muse.ai"><div class="muted" style="margin-top:7px">${tr('Bawaan: https://muse.ai — bisa diganti alamat lain untuk slot akun ini.','Default: https://muse.ai — can be changed for this account slot.')}</div>
+  <label>${tr('Role / pekerjaan akun','Account role / job')}</label><input type="text" id="editRole" value="${esc(state.editRole||a.role||'')}" maxlength="60" placeholder="Pekerja AI 1"><div class="muted" style="margin-top:7px">${tr('Role terisi otomatis saat akun ditambah dan bisa kamu ubah di sini.','The role is filled automatically when the account is added and can be changed here.')}</div><label>${tr('Alamat login (custom)','Login address (custom)')}</label><input type="text" id="editLoginUrl" value="${esc(state.editLoginUrl)}" placeholder="https://muse.ai"><div class="muted" style="margin-top:7px">${tr('Bawaan: https://muse.ai — bisa diganti alamat lain untuk slot akun ini.','Default: https://muse.ai — can be changed for this account slot.')}</div>
   <div class="chips">${[['muse.ai','https://muse.ai'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai']].map(p=>`<button class="chip" data-login-preset="${p[1]}">${p[0]}</button>`).join('')}</div>
   <label>Pilih icon</label><div class="iconGrid">${icons.map(x=>`<button class="iconPick ${state.editIcon===x?'sel':''}" data-icon="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <label>Warna icon</label><div class="colorGrid">${colors.map(c=>`<button class="colorPick ${state.editColor===c?'sel':''}" data-color="${c}" style="background:${c}" aria-label="Warna ${c}"></button>`).join('')}</div>
@@ -323,7 +312,11 @@ function render(){
  $('nav').innerHTML=tabs.map(t=>`<button data-screen="${t[0]}" class="${activeTab===t[0]?'on':''}"><span class="navIco">${t[1]}</span>${t[2]}${t[0]==='sessions'?'<span class="badge">1</span>':''}</button>`).join('');
  document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{state.screen=b.dataset.screen;state.notice='';render()});
  const b=$('body');
- if(state.screen==='accounts'){
+ if(state.screen==='accounts'&&state.accounts.length===0){
+  b.innerHTML=`<div style="text-align:center;padding:44px 12px 10px"><div style="width:84px;height:84px;margin:0 auto 16px;border-radius:24px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--accent),#22c55e 45%,#7c3aed)">FE</div><div style="font-size:23px;font-weight:900">${tr('Belum ada akun','No accounts yet')}</div><p class="muted" style="margin:10px auto 20px;max-width:340px">${tr('Tambahkan akun pertamamu, lalu login muse.ai / ChatGPT / Gemini / Claude di slotnya. Role terisi otomatis dan bisa di-edit.','Add your first account, then log in to muse.ai / ChatGPT / Gemini / Claude in its slot. The role is filled automatically and can be edited.')}</p><button class="primary" id="addAcc">＋ ${tr('Tambah Akun','Add Account')}</button></div>${editModal()}`;
+  $('addAcc').onclick=()=>{const n=1;state.accounts.push({name:tr('Akun ','Account ')+n,avatar:0,icon:'🦊',role:tr('Pekerja AI ','AI Worker ')+n,last:tr('Belum Login','Not logged in'),color:'#a3e635',usage:null,opened:'',loginUrl:'https://muse.ai'});state.selected=[0];render()};
+ }
+ else if(state.screen==='accounts'){
   b.innerHTML=`<div class="summary"><div class="ring"><div><strong>${state.accounts.length}/10</strong><small>${tr('akun','accounts')}</small></div></div><div><div class="sumTitle">AI</div><div class="lime">${state.accounts.length} ${tr('akun siap dipakai','accounts ready')}</div><div class="muted">${tr('Login tiap akun lewat muse.ai, sesi tiap slot terpisah dan tersimpan sendiri.','Each account logs in via muse.ai, with a separate saved session per slot.')}</div></div></div>
   <div class="two"><button class="bigBtn" id="goBroadcast">▶ Broadcast</button><button class="bigBtn" id="goTalk">AI Talk</button></div>
   <div class="secHead"><h3>${tr('Akun AI','AI Accounts')}</h3><span>${state.accounts.length} ${tr('terhubung','connected')}</span></div>
@@ -332,7 +325,7 @@ function render(){
   $('goBroadcast').onclick=()=>{state.screen='broadcast';render()};
   $('goTalk').onclick=()=>{state.screen='talk';render()};
   document.querySelectorAll('[data-acc]').forEach(x=>x.onclick=()=>{state.worker=+x.dataset.acc;state.screen='worker';render()});
-  document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=e=>{e.stopPropagation();const i=+x.dataset.edit,a=state.accounts[i];state.editing=i;state.editName=a.name;state.editIcon=a.icon||initials(a.name);state.editColor=a.color;state.editAvatar=(typeof a.avatar==='number'?a.avatar:null);state.editCustom=a.customAvatar||null;state.editLoginUrl=a.loginUrl||'https://muse.ai';render()});
+  document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=e=>{e.stopPropagation();const i=+x.dataset.edit,a=state.accounts[i];state.editing=i;state.editName=a.name;state.editRole=a.role||'';state.editIcon=a.icon||initials(a.name);state.editColor=a.color;state.editAvatar=(typeof a.avatar==='number'?a.avatar:null);state.editCustom=a.customAvatar||null;state.editLoginUrl=a.loginUrl||'https://muse.ai';render()});
   const nameInp=$('editName');
   if(nameInp){nameInp.oninput=()=>{state.editName=nameInp.value;const prev=document.querySelector('.editPreview b');if(prev)prev.textContent=state.editName||'Tanpa nama'};
    document.querySelectorAll('[data-icon]').forEach(x=>x.onclick=()=>{state.editName=nameInp.value;state.editLoginUrl=$('editLoginUrl').value;state.editIcon=x.dataset.icon;render()});
@@ -345,7 +338,7 @@ function render(){
    document.querySelectorAll('[data-login-preset]').forEach(x=>x.onclick=()=>{$('editLoginUrl').value=x.dataset.loginPreset});
    $('cancelEdit').onclick=()=>{state.editing=null;render()};
    $('modalBack').onclick=e=>{if(e.target.id==='modalBack'){state.editing=null;render()}};
-   $('saveEdit').onclick=()=>{const a=state.accounts[state.editing];a.name=nameInp.value.trim()||a.name;a.icon=state.editIcon;a.color=state.editColor;a.avatar=state.editAvatar;a.customAvatar=state.editCustom;{let u=$('editLoginUrl').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;a.loginUrl=u||'https://muse.ai'}state.editing=null;state.notice=tr('Icon dan nama akun “'+a.name+'” berhasil disimpan.','Icon and name for “'+a.name+'” saved.');render()};}
+   $('saveEdit').onclick=()=>{const a=state.accounts[state.editing];a.name=nameInp.value.trim()||a.name;const ri=$('editRole');if(ri)a.role=ri.value.trim()||a.role;a.icon=state.editIcon;a.color=state.editColor;a.avatar=state.editAvatar;a.customAvatar=state.editCustom;{let u=$('editLoginUrl').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;a.loginUrl=u||'https://muse.ai'}state.editing=null;state.notice=tr('Icon dan nama akun “'+a.name+'” berhasil disimpan.','Icon and name for “'+a.name+'” saved.');render()};}
 
   $('addAcc').onclick=()=>{if(state.accounts.length>=10)return;const n=state.accounts.length+1;state.accounts.push({name:tr('Akun ','Account ')+n,role:tr('Pekerja AI ','AI Worker ')+n,last:tr('Belum login','Not logged in'),color:'#94a3b8',usage:null,opened:'Belum pernah dibuka'});render()};
  }
