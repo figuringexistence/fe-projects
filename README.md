@@ -21,7 +21,7 @@ otomatis diupload ke sini menggantikan versi lama — link download-nya tetap sa
 
 | Aplikasi | Platform | Deskripsi | Download |
 |---|---|---|---|
-| **Browserku** | Android | Browser Android ringan dengan iklan AdMob | [FE Files](https://figuringexistence.github.io/fe-projects/) |
+| **FE Browser** | Android | Browser Android ringan dengan iklan AdMob | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Kurs Cal** | Android | Konverter kurs mata uang fiat & crypto | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Blok Poin** | Android | Game puzzle blok 8×8 tema kayu santai | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Dompetku** | Android | Catatan keuangan pribadi multi-dompet (Kuliah/Kerja) | [FE Files](https://figuringexistence.github.io/fe-projects/) |
