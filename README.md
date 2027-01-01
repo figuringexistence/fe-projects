@@ -21,7 +21,7 @@ otomatis diupload ke sini menggantikan versi lama — link download-nya tetap sa
 
 | Aplikasi | Platform | Deskripsi | Download |
 |---|---|---|---|
-| **FE Browser** | Android | Browser Android ringan dengan iklan AdMob, DNS Anti Blokir di Setelan (v2.4 menu Log di menu strip 3 untuk melihat error, mode aman bawaan, redirect ditahan minta izin, unduhan tersimpan + APK otomatis instal) | [FE Files](https://figuringexistence.github.io/fe-projects/) |
+| **FE Browser** | Android | Browser Android ringan dengan iklan AdMob, DNS Anti Blokir di Setelan (v2.5 perbaikan instalasi + menu Log di menu strip 3 untuk melihat error, mode aman bawaan, redirect ditahan minta izin, unduhan tersimpan + APK otomatis instal) | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Kurs Cal** | Android | Konverter kurs mata uang fiat & crypto | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Blok Poin** | Android | Game puzzle blok 8×8 tema kayu santai | [FE Files](https://figuringexistence.github.io/fe-projects/) |
 | **Dompetku** | Android | Catatan keuangan pribadi multi-dompet (Kuliah/Kerja) | [FE Files](https://figuringexistence.github.io/fe-projects/) |
