@@ -3,38 +3,56 @@
 <title>FE Files — Figuring Existence</title>
 <meta name="description" content="Download aplikasi buatan Figuring Existence: APK Android dan EXE Windows.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f4f9;color:#1f1f1f}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f4f9;color:#1f1f1f;color-scheme:light}
 header{display:flex;align-items:center;gap:16px;padding:14px 20px;flex-wrap:wrap}
 .logo{font-size:22px;font-weight:600}.logo span{color:#0b57d0}
-.search{flex:1;min-width:200px;max-width:640px;background:#e9eef6;border-radius:999px;padding:11px 18px;border:none;font-size:15px;outline:none}
+.search{flex:1;min-width:0;max-width:640px;background:#e9eef6;border-radius:999px;padding:11px 18px;border:none;font-size:15px;outline:none}
 .layout{display:flex;gap:20px;padding:0 20px 30px;align-items:flex-start}
 .side{width:210px;flex:none}nav{display:flex;flex-direction:column;gap:2px}
 nav button{text-align:left;border:none;background:none;padding:9px 16px;border-radius:999px;font-size:14px;cursor:pointer;color:#444746}
 nav button.active{background:#c2e7ff;font-weight:600;color:#001d35}
 nav h4{margin:16px 16px 6px;font-size:12px;color:#5f6368;text-transform:uppercase;letter-spacing:.5px}
 .storage{margin:16px;font-size:13px;color:#444746}.bar{height:6px;background:#dde3ea;border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:#0b57d0;border-radius:3px}
-main{flex:1;background:#fff;border-radius:16px;padding:8px 20px 16px;min-width:0}
+main{flex:1;background:#fff;border-radius:16px;padding:8px 20px 16px;min-width:0;max-width:100%}
 h1{font-size:20px;font-weight:500;padding:14px 0 4px}.sub{color:#5f6368;font-size:13px;padding-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:#444746;font-weight:500;padding:10px 8px;border-bottom:1px solid #e1e5ea;cursor:pointer;white-space:nowrap}
 td{padding:11px 8px;border-bottom:1px solid #eef1f4;vertical-align:middle}
 tr:hover td{background:#f8fafd}
-.name{font-weight:500;display:flex;align-items:center;gap:12px}.fdate{display:none;color:#5f6368;font-size:12px;font-weight:400;margin-top:2px}@media(max-width:820px){.fdate{display:block}}
+.name{font-weight:500;display:flex;align-items:center;gap:12px;min-width:0}.name>span:last-child{min-width:0;overflow-wrap:anywhere}.fdate{display:none;color:#5f6368;font-size:12px;font-weight:400;margin-top:2px}@media(max-width:820px){.fdate{display:block}}
 .ic{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
 .apk{background:#188038}.exe{background:#0b57d0}
 .badge{font-size:12px;background:#e9eef6;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.dl{background:#0b57d0;color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.dl{--p:0%;display:inline-block;min-width:118px;text-align:center;background:linear-gradient(90deg,#0842a0 var(--p),#0b57d0 var(--p));color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s linear}.dl.busy{pointer-events:none}.dl.done{background:#188038}.dl.fail{background:#b3261e}
 .dl:hover{background:#0842a0}
 .work{flex:none;background:#fff;color:#0b57d0;text-decoration:none;padding:9px 18px;border:1px solid #c2e7ff;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}.work:hover{background:#c2e7ff;color:#001d35}
 footer{padding:0 20px 26px;color:#5f6368;font-size:13px}
-@media(max-width:820px){.layout{flex-direction:column}.side{width:100%}nav{flex-direction:row;flex-wrap:wrap}nav h4,.storage{display:none}.hide{display:none}main{width:100%;padding:8px 12px 14px}}
+@media(max-width:820px){
+header{padding:12px 12px 8px;gap:8px}.logo{font-size:20px;margin-right:auto}
+.work{padding:7px 13px;font-size:13px}
+.search{order:4;flex:1 1 100%;max-width:none;width:100%}
+.layout{flex-direction:column;padding:0 12px 24px;gap:10px}.side{width:100%;min-width:0}
+nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}nav button{flex:none;white-space:nowrap}
+nav h4,.storage{display:none}.hide{display:none}
+main{width:100%;padding:6px 12px 12px;border-radius:14px}
+h1{font-size:19px}.sub{font-size:12.5px}
+table{table-layout:fixed;width:100%}
+th,td{padding:10px 4px}
+th:first-child,td:first-child{width:auto}
+.size-col{display:none}
+td:last-child,th:last-child{width:112px}
+.name{gap:9px;font-size:13.5px}.ic{width:32px;height:32px}
+.dl{min-width:0;width:104px;padding:8px 4px;font-size:12.5px}
+footer{padding:0 12px 22px}
+}
 </style></head><body>
 <header><div class="logo">FE <span>Files</span></div><a class="work" href="work/">Work</a><a class="work" href="work/trade.html">📈 Trade</a>
 <input class="search" id="q" type="search" placeholder="Cari file atau proyek…" aria-label="Cari file"></header>
 <div class="layout">
 <div class="side"><nav id="menu"></nav><div class="storage">Total 35,1 MB<div class="bar"><i style="width:28%"></i></div>9 file · 7 proyek</div></div>
 <main><h1>File aplikasi</h1><div class="sub">Versi terbaru tiap aplikasi — link download tetap, file diganti setiap ada update.</div>
-<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide" data-s="date">Tanggal &amp; jam upload ↕</th><th data-s="size">Ukuran ↕</th><th></th></tr></thead>
+<table><thead><tr><th data-s="name">Nama ↕</th><th class="hide">Proyek</th><th class="hide">Status</th><th class="hide" data-s="date">Tanggal &amp; jam upload ↕</th><th class="size-col" data-s="size">Ukuran ↕</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table>
 <p id="empty" class="sub" hidden>Tidak ada file yang cocok.</p></main></div>
 <footer>Figuring Existence · File APK/EXE final, diperbarui otomatis setiap aplikasi selesai dibuat/diupdate, lengkap dengan tanggal dan jam upload (WIB).</footer>
@@ -56,10 +74,10 @@ function render(){
  list.sort((a,b)=>{const x=sortKey==="date"?dateValue(a.date):a[sortKey],y=sortKey==="date"?dateValue(b.date):b[sortKey];
   return (x>y?1:x<y?-1:0)*(asc?1:-1);});
  document.getElementById("rows").innerHTML=list.map(f=>`<tr>
- <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span><span>${f.name}<span class="fdate">${f.date}</span></span></div></td>
+ <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span><span>${f.name}<span class="fdate">${f.date} · ${fmt(f.size)}</span></span></div></td>
  <td class="hide">${f.project}</td><td class="hide"><span class="badge">${f.status}</span></td>
- <td class="hide">${f.date}</td><td>${fmt(f.size)}</td>
- <td><a class="dl" href="files/${f.name}.part001" data-dl="${f.name}" data-parts="${f.parts}">Download</a></td></tr>`).join("");
+ <td class="hide">${f.date}</td><td class="size-col">${fmt(f.size)}</td>
+ <td><a class="dl" href="files/${f.name}.part001" data-dl="${f.name}" data-parts="${f.parts}" data-size="${f.size}">Download</a></td></tr>`).join("");
  document.getElementById("empty").hidden=list.length>0;}
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -67,20 +85,41 @@ document.getElementById("menu").addEventListener("click",e=>{const b=e.target.cl
 document.querySelectorAll("th[data-s]").forEach(th=>th.addEventListener("click",()=>{
  if(sortKey===th.dataset.s)asc=!asc;else{sortKey=th.dataset.s;asc=sortKey!=="date";}render();}));
 render();
+function dlPct(received,totalB64){if(!totalB64)return 0;return Math.min(99,Math.floor(received/totalB64*100));}
 document.addEventListener("click",async e=>{
- const a=e.target.closest("[data-dl]"); if(!a) return; e.preventDefault();
- const name=a.dataset.dl,total=+a.dataset.parts,old=a.textContent;
+ const a=e.target.closest("[data-dl]"); if(!a||a.classList.contains("busy")) return; e.preventDefault();
+ const name=a.dataset.dl,total=+a.dataset.parts,size=+a.dataset.size||0;
+ const totalB64=size?Math.ceil(size/3)*4:0;
+ a.classList.add("busy");a.classList.remove("done","fail");
+ const show=p=>{a.style.setProperty("--p",p+"%");a.textContent="Mengunduh "+p+"%";};
+ show(0);
  try{
-  let b64="";
-  for(let i=1;i<=total;i++){a.textContent="Mengunduh "+i+"/"+total+"…";
-   const r=await fetch("files/"+name+".part"+String(i).padStart(3,"0"));
-   if(!r.ok) throw new Error(r.status); b64+=(await r.text()).trim();}
-  a.textContent="Menyiapkan file…";
+  const chunks=new Array(total);let received=0,next=1;
+  async function worker(){
+   while(next<=total){const i=next++;
+    const r=await fetch("files/"+name+".part"+String(i).padStart(3,"0"));
+    if(!r.ok) throw new Error(r.status);
+    let text="";
+    if(r.body&&r.body.getReader){
+     const reader=r.body.getReader(),dec=new TextDecoder();
+     for(;;){const{done,value}=await reader.read();if(done)break;
+      received+=value.length;text+=dec.decode(value,{stream:true});show(dlPct(received,totalB64));}
+     text+=dec.decode();
+    }else{text=await r.text();received+=text.length;show(dlPct(received,totalB64));}
+    chunks[i-1]=text.trim();}
+  }
+  await Promise.all(Array.from({length:Math.min(6,total)},worker));
+  const b64=chunks.join("");
   const bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:name.toLowerCase().endsWith(".apk")?"application/vnd.android.package-archive":name.toLowerCase().endsWith(".exe")?"application/x-msdownload":"application/octet-stream"}));
   const t=document.createElement("a");t.href=url;t.download=name;document.body.appendChild(t);t.click();t.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),4000);a.textContent=old;
- }catch(err){a.textContent="Gagal, coba lagi";setTimeout(()=>a.textContent=old,2500);}
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  a.style.setProperty("--p","100%");a.classList.add("done");a.textContent="Selesai ✓";
+  setTimeout(()=>{a.classList.remove("busy","done");a.style.setProperty("--p","0%");a.textContent="Download";},2200);
+ }catch(err){
+  a.classList.remove("busy");a.classList.add("fail");a.style.setProperty("--p","0%");
+  a.textContent="Gagal, coba lagi";a.title="Download gagal: "+err.message;
+  setTimeout(()=>{a.classList.remove("fail");a.textContent="Download";},3500);}
 });
 </script></body></html>
