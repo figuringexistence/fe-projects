@@ -77,7 +77,7 @@ function render(){
  <td><div class="name"><span class="ic ${f.type}">${f.type.toUpperCase()}</span><span>${f.name}<span class="fdate">${f.date} · ${fmt(f.size)}</span></span></div></td>
  <td class="hide">${f.project}</td><td class="hide"><span class="badge">${f.status}</span></td>
  <td class="hide">${f.date}</td><td class="size-col">${fmt(f.size)}</td>
- <td><a class="dl" href="files/${f.name}.part001" data-dl="${f.name}" data-parts="${f.parts}" data-size="${f.size}">Download</a></td></tr>`).join("");
+ <td><a class="dl" href="files/${f.name}.part001" data-dl="${f.name}" data-parts="${f.parts}" data-size="${f.size}" data-ver="${(f.sha256||f.size)}">Download</a></td></tr>`).join("");
  document.getElementById("empty").hidden=list.length>0;}
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -88,7 +88,7 @@ render();
 function dlPct(received,totalB64){if(!totalB64)return 0;return Math.min(99,Math.floor(received/totalB64*100));}
 document.addEventListener("click",async e=>{
  const a=e.target.closest("[data-dl]"); if(!a||a.classList.contains("busy")) return; e.preventDefault();
- const name=a.dataset.dl,total=+a.dataset.parts,size=+a.dataset.size||0;
+ const name=a.dataset.dl,total=+a.dataset.parts,size=+a.dataset.size||0,ver=a.dataset.ver||"";
  const totalB64=size?Math.ceil(size/3)*4:0;
  a.classList.add("busy");a.classList.remove("done","fail");
  const show=p=>{a.style.setProperty("--p",p+"%");a.textContent="Mengunduh "+p+"%";};
@@ -97,7 +97,7 @@ document.addEventListener("click",async e=>{
   const chunks=new Array(total);let received=0,next=1;
   async function worker(){
    while(next<=total){const i=next++;
-    const r=await fetch("files/"+name+".part"+String(i).padStart(3,"0"));
+    const r=await fetch("files/"+name+".part"+String(i).padStart(3,"0")+"?v="+encodeURIComponent(ver),{cache:"no-store"});
     if(!r.ok) throw new Error(r.status);
     let text="";
     if(r.body&&r.body.getReader){
